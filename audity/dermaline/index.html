@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Audit webu Dermaline Clinic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="KonWeb audit: kde web ztrácí poptávky, interaktivní ukázka řešení a doporučený balíček.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: jeden tok shora dolů. Verdikt → živá ukázka v telefonu → 3 propojené problémy → kalkulačka ztrát → balíčky → 15min hovor. Styl KonWeb: světlý editoriál, jediný akcent smaragd. */
+:root {
+  --bg: #FAF9F6; --paper: #FFFFFF; --ink: #111111; --stone: #57534E; --faint: #A8A29E;
+  --rule: #E4E1DA; --accent: #047857; --accent-deep: #065F46; --mist: #E8F5EF; --alert: #9F2D1F; --alert-mist: #F8EAE7;
+  --on-accent: #FFFFFF; --old-bg: #EDEBE6; --old-ink: #3F3A36;
+  color-scheme: light;
+  --font: Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1080px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { text-wrap: balance; margin: 0; letter-spacing: -0.03em; line-height: 1.1; }
+h1 { font-size: clamp(32px, 7vw, 54px); font-weight: 800; }
+h2 { font-size: clamp(26px, 5vw, 40px); font-weight: 700; }
+h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+p { margin: 0; }
+.muted { color: var(--stone); }
+.num { font-variant-numeric: tabular-nums; }
+section { padding-block: 56px; }
+section + section { border-top: 1px solid var(--rule); }
+.lead { font-size: 18px; color: var(--stone); max-width: 62ch; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tap { transition: transform .12s ease, background-color .2s, border-color .2s, color .2s; }
+.tap:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { .blob, *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Lišta */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; }
+.brand { font-weight: 800; letter-spacing: -0.03em; font-size: 18px; }
+.brand span { color: var(--accent); }
+.bar-meta { font-size: 13px; color: var(--stone); text-align: right; line-height: 1.3; }
+.sample { background: var(--mist); color: var(--accent-deep); font-size: 13px; font-weight: 600; text-align: center; padding: 8px 16px; }
+
+/* Hero */
+.hero { padding-block: 40px 48px; }
+.hero-grid { display: grid; gap: 28px; }
+.client { font-size: 14px; color: var(--stone); font-weight: 600; }
+.client b { color: var(--ink); }
+.hero h1 { margin-top: 10px; }
+.hero .lead { margin-top: 16px; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; }
+.fact { background: var(--paper); padding: 16px 14px; min-width: 0; }
+.fact strong { display: block; font-size: clamp(24px, 5vw, 34px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
+.fact span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.35; color: var(--stone); }
+.facts-note { font-size: 12px; color: var(--faint); margin-top: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 0 24px; border-radius: 14px; border: 0; font-weight: 700; font-size: 17px; text-decoration: none; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-deep); }
+.btn-ghost { background: transparent; border: 1.5px solid var(--rule); color: var(--ink); }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.hero-ctas .btn { flex: 1 1 220px; }
+
+/* Ukázka */
+.demo-grid { display: grid; gap: 32px; margin-top: 28px; align-items: start; }
+.switch { display: inline-grid; grid-template-columns: 1fr 1fr; background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 4px; width: 100%; max-width: 360px; }
+.switch button { border: 0; background: transparent; min-height: 46px; border-radius: 10px; font-weight: 700; font-size: 15px; color: var(--stone); }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.switch button[data-mode="po"][aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.phone-col { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.phone { width: 100%; max-width: 340px; aspect-ratio: 340 / 660; border-radius: 42px; background: #0B0B0B; padding: 12px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); position: relative; }
+.screen { width: 100%; height: 100%; border-radius: 31px; overflow: hidden; position: relative; background: #fff; color: #111; font-size: 14px; line-height: 1.45; }
+.notch { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 92px; height: 24px; border-radius: 20px; background: #0B0B0B; z-index: 5; }
+.scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.scroll::-webkit-scrollbar { display: none; }
+
+/* Telefon: dnešní web (úmyslně neutrální, jen pro srovnání) */
+.old { background: #F3F1EC; color: #3F3A36; min-height: 100%; padding-top: 48px; }
+.old-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #fff; border-bottom: 1px solid #ddd; }
+.old-logo { font-weight: 700; font-size: 13px; color: #5d6b78; }
+.old-burger { width: 22px; height: 14px; border-top: 2px solid #777; border-bottom: 2px solid #777; position: relative; }
+.old-burger::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; border-top: 2px solid #777; }
+.old-slider { height: 150px; background: linear-gradient(135deg, #b9c6cf, #8fa3b0); display: flex; align-items: flex-end; padding: 12px; color: #fff; font-weight: 700; font-size: 15px; position: relative; }
+.old-dots { position: absolute; bottom: 8px; right: 12px; display: flex; gap: 4px; }
+.old-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.6); }
+.old-body { padding: 14px; display: grid; gap: 10px; font-size: 12.5px; }
+.old-body h4 { margin: 4px 0 0; font-size: 15px; color: #2f3a44; }
+.old-list { margin: 0; padding-left: 18px; }
+.old-foot { padding: 14px; font-size: 11px; color: #8a8580; border-top: 1px solid #ddd; }
+.old-link { color: #5d7fa0; text-decoration: underline; }
+.pin { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #9F2D1F; color: #fff; font-weight: 800; font-size: 13px; display: grid; place-items: center; box-shadow: 0 0 0 4px rgba(159,45,31,.22); z-index: 3; animation: pulse 2s infinite; border: 0; }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 4px rgba(159,45,31,.22); } 50% { box-shadow: 0 0 0 9px rgba(159,45,31,.08); } }
+.loader { position: absolute; inset: 0; background: #F3F1EC; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #6b6560; font-size: 13px; text-align: center; padding: 24px; }
+.loader-track { width: 70%; height: 5px; background: #ddd8d0; border-radius: 4px; overflow: hidden; }
+.loader-fill { height: 100%; width: 0; background: #9F2D1F; }
+.loader b { font-size: 28px; color: #3F3A36; font-variant-numeric: tabular-nums; }
+
+/* Telefon: návrh */
+.new { background: #FAF9F6; color: #111; min-height: 100%; padding-top: 48px; }
+.new-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; }
+.new-logo { font-weight: 800; font-size: 14px; letter-spacing: -0.02em; }
+.new-call { font-size: 12px; font-weight: 700; color: #047857; border: 1.5px solid #047857; border-radius: 99px; padding: 4px 10px; background: none; }
+.new-hero { padding: 6px 16px 14px; }
+.new-hero h5 { margin: 0; font-size: 23px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 800; }
+.new-hero p { margin-top: 8px; font-size: 13px; color: #57534E; }
+.trust { display: flex; gap: 8px; padding: 0 16px 12px; flex-wrap: wrap; }
+.trust span { font-size: 11px; font-weight: 700; background: #fff; border: 1px solid #E4E1DA; border-radius: 99px; padding: 4px 9px; }
+.guide { margin: 0 12px 16px; background: #fff; border: 1px solid #E4E1DA; border-radius: 20px; padding: 14px; }
+.g-prog { display: flex; gap: 4px; margin-bottom: 12px; }
+.g-prog i { flex: 1; height: 4px; border-radius: 4px; background: #E4E1DA; transition: background .3s; }
+.g-prog i.on { background: #047857; }
+.g-q { font-weight: 800; font-size: 16px; letter-spacing: -0.02em; line-height: 1.2; }
+.g-opts { display: grid; gap: 8px; margin-top: 12px; }
+.g-opt { text-align: left; border: 1.5px solid #E4E1DA; background: #FAF9F6; border-radius: 14px; padding: 12px; min-height: 48px; font-weight: 600; font-size: 14px; color: #111; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.g-opt:hover { border-color: #047857; }
+.g-opt small { color: #A8A29E; font-weight: 500; }
+.g-back { border: 0; background: none; color: #57534E; font-size: 12px; font-weight: 600; padding: 8px 0 0; }
+.g-res-tag { font-size: 11px; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: .06em; }
+.g-res h6 { margin: 6px 0 0; font-size: 18px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; }
+.g-res p { font-size: 12.5px; color: #57534E; margin-top: 6px; }
+.g-ther { display: flex; gap: 10px; align-items: center; margin-top: 12px; padding: 10px; background: #E8F5EF; border-radius: 12px; }
+.g-av { width: 38px; height: 38px; border-radius: 50%; background: #047857; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; flex: none; }
+.g-ther b { display: block; font-size: 13px; }
+.g-ther span { font-size: 11.5px; color: #065F46; }
+.g-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.g-slot { border: 1.5px solid #E4E1DA; background: #fff; border-radius: 10px; padding: 8px 4px; font-size: 12px; font-weight: 700; line-height: 1.2; color: #111; }
+.g-slot small { display: block; font-weight: 500; color: #57534E; font-size: 10.5px; }
+.g-slot[aria-pressed="true"] { border-color: #047857; background: #047857; color: #fff; }
+.g-slot[aria-pressed="true"] small { color: #E8F5EF; }
+.g-cta { width: 100%; margin-top: 10px; min-height: 48px; border: 0; border-radius: 14px; background: #047857; color: #fff; font-weight: 800; font-size: 15px; }
+.g-cta:disabled { background: #A8A29E; }
+.g-done { text-align: center; padding: 10px 4px; }
+.g-check { width: 56px; height: 56px; border-radius: 50%; background: #047857; color: #fff; display: grid; place-items: center; margin: 4px auto 10px; animation: pop .4s cubic-bezier(.2,.9,.3,1.4) both; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.in { animation: inR .35s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes inR { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+.new-sec { padding: 0 16px 18px; font-size: 12.5px; color: #57534E; }
+.new-sec b { color: #111; display: block; font-size: 14px; margin-bottom: 4px; }
+
+/* Panel vedle telefonu */
+.side { display: grid; gap: 16px; min-width: 0; }
+.race { background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; padding: 20px; display: grid; gap: 14px; }
+.race-row { display: grid; gap: 6px; }
+.race-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; gap: 8px; }
+.race-top span:last-child { font-variant-numeric: tabular-nums; }
+.race-track { height: 10px; background: var(--old-bg); border-radius: 99px; overflow: hidden; }
+.race-fill { height: 100%; border-radius: 99px; transition: width .5s cubic-bezier(.2,.7,.2,1); }
+.race-old .race-fill { background: var(--alert); }
+.race-new .race-fill { background: var(--accent); }
+.race-note { font-size: 13px; color: var(--stone); }
+.hint { background: var(--mist); border-radius: 18px; padding: 18px 20px; font-size: 15px; color: var(--ink); }
+.hint b { color: var(--accent-deep); }
+.pinlist { display: grid; gap: 10px; }
+.pinitem { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
+.pinitem i { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--alert); color: var(--paper); font-style: normal; font-weight: 800; font-size: 12px; display: grid; place-items: center; margin-top: 2px; }
+
+/* Problémy */
+.chain { display: grid; gap: 0; margin-top: 28px; }
+.prob { background: var(--paper); border: 1px solid var(--rule); border-radius: 20px; padding: 22px; display: grid; gap: 14px; }
+.prob-head { display: flex; gap: 14px; align-items: flex-start; }
+.prob-n { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--alert-mist); color: var(--alert); font-weight: 800; display: grid; place-items: center; }
+.prob-cols { display: grid; gap: 12px; }
+.prob-cols div { min-width: 0; }
+.lbl { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
+.prob-cols p { font-size: 15.5px; }
+.fix p { color: var(--accent-deep); font-weight: 600; }
+.link { display: flex; align-items: center; gap: 12px; padding: 12px 0 12px 17px; color: var(--alert); font-size: 14px; font-weight: 700; }
+.link::before { content: ""; width: 2px; height: 34px; background: repeating-linear-gradient(var(--alert) 0 4px, transparent 4px 8px); flex: none; }
+.sum { margin-top: 0; background: var(--alert-mist); border-radius: 20px; padding: 22px; }
+.sum h3 { color: var(--alert); }
+.sum p { margin-top: 8px; font-size: 16px; }
+
+/* Kalkulačka */
+.calc { display: grid; gap: 24px; margin-top: 28px; }
+.sliders { display: grid; gap: 22px; background: var(--paper); border: 1px solid var(--rule); border-radius: 20px; padding: 22px; min-width: 0; }
+.sl label { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 600; }
+.sl output { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sl input { width: 100%; margin-top: 10px; accent-color: var(--accent); height: 28px; }
+.sl small { display: block; color: var(--faint); font-size: 12.5px; }
+.result { background: var(--accent); color: var(--on-accent); border-radius: 20px; padding: 26px 22px; display: grid; gap: 18px; align-content: start; }
+.result .big { font-size: clamp(40px, 9vw, 60px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.result .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; border-top: 1px solid color-mix(in srgb, var(--on-accent) 25%, transparent); padding-top: 16px; }
+.result .row b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.result small, .result .row span { font-size: 13px; opacity: .85; }
+
+/* Balíčky */
+.pk-grid { display: grid; gap: 14px; margin-top: 28px; }
+.pk { background: var(--paper); border: 1px solid var(--rule); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.pk.rec { border: 2px solid var(--accent); box-shadow: 0 18px 40px -26px color-mix(in srgb, var(--accent) 70%, transparent); }
+.pk-tag { align-self: flex-start; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 800; border-radius: 99px; padding: 4px 10px; }
+.pk-for { font-size: 14.5px; color: var(--stone); }
+.pk ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+.pk li { display: flex; gap: 10px; }
+.pk li::before { content: ""; flex: none; width: 16px; height: 16px; margin-top: 4px; border-radius: 50%; background: var(--mist); box-shadow: inset 0 0 0 4px var(--accent); }
+.solves { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--stone); align-items: center; }
+.chip { font-size: 12px; font-weight: 700; border-radius: 99px; padding: 3px 9px; }
+.chip.y { background: var(--mist); color: var(--accent-deep); }
+.chip.n { background: var(--old-bg); color: var(--faint); text-decoration: line-through; }
+.pk-price { font-size: 14px; font-weight: 700; }
+
+/* Hovor */
+.call { background: linear-gradient(150deg, #065F46, #047857 55%, #0b8a65); color: #fff; border-radius: 24px; padding: 30px 22px; display: grid; gap: 24px; }
+.call h2 { color: #fff; }
+.call .lead { color: rgba(255,255,255,.85); }
+.agenda { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: a; }
+.agenda li { counter-increment: a; display: flex; gap: 12px; font-size: 16px; }
+.agenda li::before { content: counter(a); flex: none; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.16); display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.slot { border: 1.5px solid rgba(255,255,255,.35); background: rgba(255,255,255,.06); color: #fff; border-radius: 12px; min-height: 52px; font-weight: 700; font-size: 15px; }
+.slot[aria-pressed="true"] { background: #fff; color: #065F46; border-color: #fff; }
+.call .btn-primary { background: #fff; color: #065F46; width: 100%; }
+.call .btn-primary:disabled { opacity: .5; }
+.confirm { background: rgba(255,255,255,.1); border-radius: 14px; padding: 16px; font-size: 15px; }
+.foot { padding-block: 28px 40px; font-size: 13px; color: var(--faint); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+
+/* ===== Vzhled KonWeb: bloby, podtržení, průsvitné smaragdové plochy ===== */
+.blob { position: absolute; border-radius: 9999px; filter: blur(60px); pointer-events: none; z-index: 0; }
+@keyframes drift1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-6%, 8%) scale(1.12); } }
+@keyframes drift2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(8%, -6%) scale(.92); } }
+.blob-a { animation: drift1 18s ease-in-out infinite; } .blob-b { animation: drift2 22s ease-in-out infinite; }
+.hero { position: relative; overflow: hidden; }
+.hero > .wrap { position: relative; z-index: 1; }
+h1 em, h2 em { font-style: normal; position: relative; z-index: 0; color: inherit; }
+h1 em::before, h2 em::before { content: ""; position: absolute; z-index: -1; left: .02em; right: .02em; bottom: -.04em; height: max(3px, .06em); background: linear-gradient(90deg, rgba(4,120,87,.85), rgba(4,120,87,.35)); border-radius: 2px; transform-origin: left center; animation: markIn 1s .4s cubic-bezier(.65,0,.25,1) both; }
+@keyframes markIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero h1 { font-weight: 700; }
+.client b { color: var(--accent); }
+.facts { background: rgba(255,255,255,.55); border-color: rgba(4,120,87,.18); backdrop-filter: blur(10px); gap: 1px; box-shadow: 0 30px 60px -40px rgba(4,120,87,.5); }
+.fact { background: rgba(255,255,255,.88); }
+.btn { border-radius: 10px; min-height: 52px; font-weight: 600; }
+.btn-ghost { border-color: rgba(4,120,87,.3); }
+.hint { background: rgba(4,120,87,.07); border: 1px solid rgba(4,120,87,.18); }
+.race, .prob, .sliders, .pk { border-radius: 16px; }
+.lift { transition: transform .2s ease, box-shadow .2s ease; }
+@media (hover: hover) { .lift:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(4,120,87,.35); } }
+.grad, .result, .pk.rec { background: linear-gradient(135deg, rgba(6,78,59,.97), rgba(4,120,87,.92)); color: #fff; position: relative; overflow: hidden; }
+.result { border-radius: 16px; }
+.pk.rec { border: 0; }
+.pk.rec .pk-for, .pk.rec .pk-price { color: rgba(255,255,255,.85); }
+.pk.rec li::before { background: rgba(255,255,255,.15); box-shadow: inset 0 0 0 4px #A7F3D0; }
+.pk.rec .pk-tag { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); color: #fff; }
+.pk.rec .solves { border-color: rgba(255,255,255,.2); color: rgba(255,255,255,.8); }
+.pk.rec .chip.y { background: rgba(255,255,255,.18); color: #fff; }
+.pk.rec::after, .result::after { content: ""; position: absolute; right: -90px; top: -90px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(110,231,183,.35), rgba(110,231,183,0) 70%); pointer-events: none; }
+section#hovor { background: linear-gradient(135deg, rgba(6,78,59,.97), rgba(3,40,31,.99)); position: relative; overflow: hidden; border-top: 0; color: #fff; }
+section#hovor > .wrap { position: relative; z-index: 1; }
+.call { background: none; padding: 0; border-radius: 0; }
+.call-card { background: rgba(255,255,255,.93); color: var(--ink); border-radius: 16px; padding: 22px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); display: grid; gap: 12px; align-content: start; backdrop-filter: blur(8px); }
+.call-card .slot { border-color: var(--rule); background: var(--paper); color: var(--ink); }
+.call-card .slot[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.call-card .btn-primary { background: var(--accent); color: #fff; }
+.call-card .btn-primary:disabled { opacity: .45; }
+.call-card .confirm { background: var(--mist); color: var(--accent-deep); }
+
+/* Telefon: péče z e-shopu a košík */
+.new-icons { display: flex; gap: 8px; align-items: center; }
+.new-cart { position: relative; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #E4E1DA; display: grid; place-items: center; color: #111; }
+.new-cart b { position: absolute; top: -5px; right: -5px; min-width: 17px; height: 17px; border-radius: 9px; background: #047857; color: #fff; font-size: 10px; display: grid; place-items: center; padding: 0 4px; }
+.new-cart.bump { animation: pop .4s cubic-bezier(.2,.9,.3,1.4); }
+.g-care { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #E4E1DA; }
+.g-care-t { font-size: 12px; font-weight: 800; color: #111; }
+.g-prod { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; padding: 6px 0; border-bottom: 1px solid #F0EEE9; }
+.g-prod span { color: #57534E; display: block; font-size: 11px; }
+.g-prod b { white-space: nowrap; }
+.g-set { width: 100%; margin-top: 8px; min-height: 42px; border-radius: 12px; border: 1.5px solid #047857; background: #fff; color: #047857; font-weight: 800; font-size: 13px; }
+.g-set.added { background: #E8F5EF; }
+
+/* AI asistent */
+.ai-grid { display: grid; gap: 28px; margin-top: 28px; align-items: start; }
+.chat { background: var(--paper); border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; width: 100%; max-width: 460px; margin-inline: auto; box-shadow: 0 30px 60px -36px rgba(4,120,87,.5); }
+.chat-head { display: flex; gap: 12px; align-items: center; padding: 14px 16px; background: linear-gradient(135deg, rgba(6,78,59,.97), rgba(4,120,87,.92)); color: #fff; }
+.chat-av { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.18); display: grid; place-items: center; font-weight: 800; flex: none; }
+.chat-head b { display: block; font-size: 15px; line-height: 1.2; }
+.chat-head small { font-size: 12px; opacity: .85; display: flex; align-items: center; gap: 6px; }
+.chat-head small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6EE7B7; }
+.chat-cart { margin-left: auto; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); border-radius: 99px; padding: 4px 10px; white-space: nowrap; }
+.chat-body { height: 380px; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); overscroll-behavior: contain; }
+.msg { max-width: 86%; padding: 10px 13px; border-radius: 16px; font-size: 14.5px; line-height: 1.45; animation: inUp .3s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes inUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.msg.bot { background: var(--paper); border: 1px solid var(--rule); border-bottom-left-radius: 4px; align-self: flex-start; }
+.msg.me { background: var(--accent); color: #fff; border-bottom-right-radius: 4px; align-self: flex-end; }
+.typing { display: inline-flex; gap: 4px; padding: 14px 14px; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); animation: blink 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
+.prod { display: flex; gap: 10px; align-items: center; border: 1px solid var(--rule); border-radius: 12px; padding: 8px 10px; margin-top: 8px; background: var(--bg); }
+.prod div { min-width: 0; }
+.prod b { display: block; font-size: 13.5px; }
+.prod span { font-size: 12px; color: var(--stone); }
+.prod-add { margin-left: auto; flex: none; border: 0; background: var(--accent); color: #fff; border-radius: 8px; padding: 7px 10px; font-weight: 700; font-size: 12.5px; }
+.prod-add.added { background: var(--mist); color: var(--accent-deep); }
+.msg-cta { display: inline-block; margin-top: 8px; border: 0; background: var(--accent); color: #fff; border-radius: 8px; padding: 8px 12px; font-weight: 700; font-size: 13px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; border-top: 1px solid var(--rule); background: var(--paper); }
+.chip-q { border: 1.5px solid rgba(4,120,87,.3); background: var(--mist); color: var(--accent-deep); border-radius: 99px; padding: 7px 12px; font-size: 13.5px; font-weight: 700; min-height: 40px; text-align: left; }
+.chip-q:disabled { opacity: .45; }
+.chat-input { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--rule); background: var(--paper); }
+.chat-input input { flex: 1; min-width: 0; border: 1.5px solid var(--rule); border-radius: 10px; padding: 0 12px; min-height: 46px; font: inherit; font-size: 15px; background: var(--bg); color: var(--ink); }
+.chat-input button { border: 0; background: var(--accent); color: #fff; border-radius: 10px; min-width: 46px; font-weight: 800; }
+.ai-points { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ai-points li { display: flex; gap: 12px; background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; font-size: 15.5px; }
+.ai-points li b { display: block; }
+.ai-points li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; background: var(--mist); box-shadow: inset 0 0 0 5px var(--accent); }
+@media (min-width: 860px) { .ai-grid { grid-template-columns: 460px 1fr; gap: 56px; } .chat { margin: 0; } }
+
+@media (min-width: 860px) {
+  section { padding-block: 80px; }
+  .hero { padding-block: 64px 72px; }
+  .hero-grid { grid-template-columns: 1.25fr 1fr; align-items: end; gap: 48px; }
+  .demo-grid { grid-template-columns: 360px 1fr; gap: 56px; }
+  .phone-col { position: sticky; top: 80px; }
+  .prob-cols { grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .calc { grid-template-columns: 1.3fr 1fr; }
+  .pk-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+  .call { grid-template-columns: 1fr 1fr; padding: 44px; gap: 44px; }
+}
+</style>
+</head>
+<body>
+
+<div class="sample" id="sampleBanner">Ukázka šablony na smyšleném klientovi. U skutečného auditu tento pruh zmizí.</div>
+<header class="bar"><div class="wrap">
+  <div class="brand">KonWeb</div>
+  <div class="bar-meta"><span id="barClient"></span><br><span id="barDate"></span></div>
+</div></header>
+
+<main>
+  <section class="hero">
+    <div aria-hidden="true" class="blob blob-a" style="width:46vw;height:46vw;max-width:560px;max-height:560px;right:-12%;top:-18%;background:radial-gradient(circle, rgba(4,120,87,.28), rgba(4,120,87,0) 70%)"></div>
+    <div aria-hidden="true" class="blob blob-b" style="width:38vw;height:38vw;max-width:460px;max-height:460px;left:-14%;top:30%;background:radial-gradient(circle, rgba(110,231,183,.6), rgba(110,231,183,0) 70%)"></div>
+    <div class="wrap hero-grid">
+    <div>
+      <p class="client" id="heroClient"></p>
+      <h1 id="verdict"></h1>
+      <p class="lead" id="summary"></p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary tap" href="#ukazka">Vyzkoušet návrh v telefonu</a>
+        <a class="btn btn-ghost tap" href="#hovor">Domluvit 15 minut</a>
+      </div>
+    </div>
+    <div>
+      <div class="facts" id="facts"></div>
+      <p class="facts-note" id="factsNote"></p>
+    </div>
+  </div></section>
+
+  <section id="ukazka"><div class="wrap">
+    <h2 id="demoTitle"></h2>
+    <p class="lead" style="margin-top:12px" id="demoLead"></p>
+    <div class="demo-grid">
+      <div class="phone-col">
+        <div class="switch" role="group" aria-label="Přepnout verzi webu">
+          <button class="tap" data-mode="dnes" aria-pressed="false" id="btnDnes">Váš web dnes</button>
+          <button class="tap" data-mode="po" aria-pressed="true" id="btnPo">Po úpravě</button>
+        </div>
+        <div class="phone"><div class="notch"></div><div class="screen" id="screen"></div></div>
+      </div>
+      <div class="side">
+        <div class="race">
+          <div class="race-row race-old">
+            <div class="race-top"><span>Dnes k objednání</span><span id="oldStat"></span></div>
+            <div class="race-track"><div class="race-fill" id="oldFill" style="width:100%"></div></div>
+          </div>
+          <div class="race-row race-new">
+            <div class="race-top"><span>Po úpravě</span><span id="newStat">0 klepnutí · 0 s</span></div>
+            <div class="race-track"><div class="race-fill" id="newFill" style="width:2%"></div></div>
+          </div>
+          <p class="race-note" id="raceNote">Projděte si návrh v telefonu. Počítáme klepnutí a čas, než se dostanete k rezervaci.</p>
+        </div>
+        <div class="hint" id="hint"></div>
+        <div>
+          <p class="lbl" style="margin-bottom:10px">Co uvidíte ve verzi „dnes“</p>
+          <div class="pinlist" id="pinlist"></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="problemy"><div class="wrap">
+    <h2>Tři problémy, které se <em>sčítají</em></h2>
+    <p class="lead" style="margin-top:12px">Každý zvlášť by byl drobnost. Dohromady tvoří řetěz, na jehož konci zákazník volá konkurenci.</p>
+    <div class="chain" id="chain"></div>
+  </div></section>
+
+  <section id="asistent"><div class="wrap">
+    <h2 id="aiTitle"></h2>
+    <p class="lead" style="margin-top:12px" id="aiLead"></p>
+    <div class="ai-grid">
+      <div class="chat" aria-label="Ukázka AI asistenta">
+        <div class="chat-head"><div class="chat-av" id="aiAv"></div><div><b id="aiName"></b><small id="aiRole"></small></div><span class="chat-cart" id="aiCart">Košík 0</span></div>
+        <div class="chat-body" id="chatBody" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form class="chat-input" id="chatForm"><input id="chatInput" placeholder="Zeptejte se vlastními slovy…" autocomplete="off"><button aria-label="Odeslat">→</button></form>
+      </div>
+      <ul class="ai-points" id="aiPoints"></ul>
+    </div>
+  </div></section>
+
+  <section id="kalkulacka"><div class="wrap">
+    <h2>Kolik vás to stojí <em>měsíčně</em></h2>
+    <p class="lead" style="margin-top:12px">Orientační výpočet. Posuňte čísla podle svých statistik a průměrné hodnoty zákazníka.</p>
+    <div class="calc">
+      <div class="sliders">
+        <div class="sl"><label for="sVisits">Návštěvy z mobilu za měsíc <output id="oVisits"></output></label><input type="range" id="sVisits" min="200" max="10000" step="100"><small>Nejčastěji z placených reklam a map.</small></div>
+        <div class="sl"><label for="sNow">Kolik z nich se dnes ozve <output id="oNow"></output></label><input type="range" id="sNow" min="0.2" max="5" step="0.1"><small id="nowHint"></small></div>
+        <div class="sl"><label for="sGoal">Realistický cíl po úpravě <output id="oGoal"></output></label><input type="range" id="sGoal" min="0.5" max="8" step="0.1"><small>Běžné pro weby s jasnou cestou k objednání v tomto oboru.</small></div>
+        <div class="sl"><label for="sValue">Průměrná hodnota zákazníka <output id="oValue"></output></label><input type="range" id="sValue" min="500" max="50000" step="500"><small id="valueHint"></small></div>
+      </div>
+      <div class="result">
+        <small>Navíc za měsíc ze stejné návštěvnosti</small>
+        <div class="big" id="rCount"></div>
+        <div class="row">
+          <div><b id="rMonth"></b><span>obrat navíc měsíčně</span></div>
+          <div><b id="rYear"></b><span>obrat navíc ročně</span></div>
+        </div>
+        <small>Bez vyšších výdajů za reklamu. Jde jen o to, kolik lidí, kteří už na web přišli, dojde až k objednání.</small>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="balicky"><div class="wrap">
+    <h2>Doporučené <em>řešení</em></h2>
+    <p class="lead" style="margin-top:12px" id="pkLead"></p>
+    <div class="pk-grid" id="packages"></div>
+  </div></section>
+
+  <section id="hovor"><div aria-hidden="true" class="blob blob-b" style="width:520px;height:520px;right:-10%;bottom:-40%;background:radial-gradient(circle, rgba(4,120,87,.35), rgba(4,120,87,0) 70%)"></div><div class="wrap">
+    <div class="call">
+      <div>
+        <h2>15 minut, které vám ukážou, kde začít</h2>
+        <p class="lead" style="margin-top:12px">Projdeme audit na vašem webu. Nezávazně, bez prodejní prezentace.</p>
+        <ul class="agenda" id="agenda" style="margin-top:20px"></ul>
+      </div>
+      <div class="call-card">
+        <p style="font-weight:700">Vyberte, kdy se vám to hodí</p>
+        <div class="slots" id="slots"></div>
+        <button class="btn btn-primary tap" id="confirmBtn" disabled>Vybrat termín</button>
+        <div class="confirm" id="confirmBox" hidden></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+<footer class="wrap foot"><span id="footL"></span><span>Připravil KonWeb</span></footer>
+
+<script>
+/* ===== DATA AUDITU: pro každého klienta se mění jen tento objekt ===== */
+const AUDIT = {
+  sample: false,
+  client: "Dermaline Clinic",
+  url: "dermalineclinic.cz",
+  segment: "estetická medicína, Praha 1",
+  date: "29. 11. 2026",
+  verdict: 'Máte lékaře, ceny, rezervaci i e-shop. Klientka z mobilu ale <em>nic z toho nevidí</em>.',
+  summary: "Silné stránky kliniky jsou schované. Rezervace je až 20. položka v menu, ceny jen v ceníku a první obrazovka neříká, s čím vám pomůžete. E-shop se SkinCeuticals stojí úplně stranou. Stačí poskládat to, co už máte, do jedné cesty: přání klientky, ošetření, termín a péče domů.",
+  facts: [
+    { v: "20.", t: "položka v menu je tlačítko Rezervovat" },
+    { v: "0", t: "výzev k akci na první obrazovce" },
+    { v: "3,6 s", t: "než se ukáže hlavní obsah, i na rychlém připojení" }
+  ],
+  factsNote: "Měřeno 29. 11. 2026 na mobilu (375 px), ruční průchod webem a měření prohlížeče.",
+  oldPath: { steps: 4, label: "4+ kroků · odchod na cizí web", compare: "musí klientka otevřít menu, sjet na 20. položku a pokračovat na cizím webu, kde vybírá výkon podle odborných názvů." },
+  demoTitle: "Takhle by to mohlo fungovat u vás",
+  demoLead: "Vlevo je první obrazovka vašeho webu, jak ji dnes vidí klientka z mobilu. Přepněte na „Po úpravě“ a zkuste si vybrat ošetření. Je to zjednodušená ukázka s vašimi skutečnými výkony a cenami, ne hotový web.",
+  hint: "<b>Tohle je rozcestník.</b> Klientka nemusí vědět, co je Profhilo nebo Sculptra. Řekne, co chce zlepšit, a hned vidí vhodné ošetření, cenu, lékařku a volný termín.",
+  pins: [
+    { n: 1, t: "První obrazovka: dvě ikony menu, prázdné místo, logo a nápis „Nově otevřena“. Žádná nabídka ani tlačítko.", top: 108, left: 140 },
+    { n: 2, t: "Výkony mají jen odborné názvy (Profhilo, Sculptra, Polynukleotidy). Klientka hledá řešení vrásek, ne název přípravku.", top: 64, left: 46 },
+    { n: 3, t: "Telefon v hlavičce nejde vytočit klepnutím. Rezervace je schovaná v menu.", top: 64, left: 224 }
+  ],
+  problems: [
+    { title: "První obrazovka neprodává", seen: "Nahoře jsou dvě ikony menu, prázdný pruh, logo a nadpis „Estetická klinika Dermaline, nově otevřena“. Žádné ošetření, cena ani tlačítko. Telefon nejde vytočit klepnutím.", cost: "Klientka z reklamy nebo Instagramu během pár sekund nepozná, že jste ta správná klinika. „Nově otevřena“ s rokem 2024 v patičce navíc působí neaktuálně.", fix: "Úvod s jasnou nabídkou, lékaři a tlačítkem Rezervovat na dosah palce." },
+    { title: "Nabídka mluví jazykem lékaře, ne klientky", seen: "Homepage nemá přehled ošetření. V menu je 10 výkonů pod odbornými názvy. Ceny jsou kvalitně zpracované, ale jen v ceníku.", cost: "Klientka ví, že chce méně vrásek nebo plnější rty. Neví, co vybrat, a nejistota je hlavní důvod, proč estetickou medicínu odloží.", fix: "Rozcestník „Co chcete zlepšit“, který doporučí výkon, ukáže cenu a délku zotavení." },
+    { title: "Rezervace a e-shop žijí každý zvlášť", seen: "Rezervace je až 20. položka v menu a vede na cizí web. E-shop se SkinCeuticals běží na jiné adrese, třídí produkty podle složek (retinol, kyselina glykolová) a na kliniku ani rezervaci neodkazuje. Na mobilu se načítá 4,5 s.", cost: "Rozhodnuté klientky ztrácíte na posledním metru. A po ošetření, kdy je o domácí péči největší zájem, klientka neví, co si koupit, tak to koupí jinde nebo vůbec.", fix: "Rezervace na konci každé cesty a k ošetření rovnou sada péče do košíku." }
+  ],
+  links: ["a kdo zůstane, neví, co si vybrat", "a kdo si vybere, nenajde rezervaci ani péči domů"],
+  chainSum: { title: "Výsledek: rozhodnuté klientky odcházejí ke konkurenci o ulici vedle", text: "V Praze 1 má klientka na výběr z desítek klinik. Vyhrává ta, u které se nejrychleji zorientuje a objedná. Proto nestačí opravit jen úvod nebo jen menu. Všechny tři kroky musí navazovat." },
+  calc: { visits: 1500, now: 0.6, goal: 1.8, value: 6000, nowHint: "Odhad. Upravte podle počtu rezervací z webu za měsíc.", valueHint: "Podle vašeho ceníku stojí většina ošetření 4 000 až 8 000 Kč." },
+  demo: {
+    brand: "Dermaline",
+    shop: true,
+    loadSeconds: 3.6,
+    loadCaption: "Než se ukáže hlavní obsah",
+    oldScreen: d => `<div class="old" style="background:#fff">
+      <div class="old-head" style="border:0"><span style="display:grid;gap:4px;width:30px"><i style="height:4px;background:#9b8466;display:block"></i><i style="height:4px;background:#9b8466;display:block"></i><i style="height:4px;background:#9b8466;display:block"></i></span><span style="font-size:12px;color:#222">+420 602 601 262</span><span style="font-size:11px">CZ · EN</span></div>
+      <div style="height:70px"></div>
+      <div style="background:#9b8466;height:34px;display:grid;place-items:center"><span style="width:24px;height:22px;background:#222;border-radius:4px;display:block"></span></div>
+      <div style="height:110px;background:linear-gradient(90deg,#fff 40%,#f1e9e1);display:flex;align-items:center;padding:12px;gap:10px"><span style="font-family:Georgia,serif;font-style:italic;font-size:22px;color:#222">Dermaline</span><span style="font-size:9px;color:#9b8466;margin-top:30px">PRO VAŠI KRÁSU</span></div>
+      <div style="height:90px"></div>
+      <div style="text-align:center;font-size:27px;line-height:1.1;color:#111;padding:0 14px;letter-spacing:.01em">ESTETICKÁ KLINIKA DERMALINE</div>
+      <div style="text-align:center;font-family:Georgia,serif;color:#9b8466;font-size:18px;margin-top:16px">Nově otevřena v centru Prahy</div>
+      <div class="old-body" style="text-align:center;font-family:Georgia,serif;font-size:12.5px;margin-top:10px"><p>Je vedena zkušeným plastickým chirurgem MUDr. Viktorem Fikerem, který má rozsáhlé zkušenosti ze zahraničí…</p><p>Nechirurgické výkony provádí MUDr. Laila Al-Asbahee…</p><p>Domluvíte se u nás pěti jazyky.</p></div>
+      <div style="height:120px;background:#111;margin:10px 0"></div>
+      <div class="old-foot">DERMALINECLINIC.CZ · PRO VAŠI KRÁSU<br>Vodičkova 38, Praha 1 · © 2024</div>
+      <div style="position:sticky;bottom:0;background:#f4f4f4;border-top:1px solid #ddd;padding:10px 12px;font-size:10px;color:#777;display:flex;gap:8px;align-items:center">Tento web používá soubory cookie…<span style="background:#f0d23c;color:#222;padding:6px 12px;border-radius:4px;font-weight:700">Souhlasím</span></div>
+    </div>`,
+    headline: "Přirozeně krásná. Bez skalpelu a bez čekání.",
+    sub: "Řekněte nám, co chcete zlepšit. Doporučíme ošetření, ukážeme cenu a najdeme termín u lékařky.",
+    trust: ["Vede plastický chirurg", "Vodičkova, Praha 1", "Domluvíte se 5 jazyky"],
+    steps: [
+      { q: "Co byste chtěla zlepšit?", opts: [["Vrásky a jemné linky", "nejčastější"], ["Rty a kontury obličeje", ""], ["Unavená pleť bez jasu", ""], ["Řídnoucí vlasy", ""], ["Nadměrné pocení", ""]] },
+      { q: "Máte už zkušenost s estetickou medicínou?", opts: [["Ne, bylo by to poprvé", ""], ["Ano, už jsem něco podstoupila", ""]] },
+      { q: "Kdy se vám to hodí?", opts: [["Ještě tento týden", ""], ["Odpoledne po práci", ""], ["Je mi to jedno", "nejdřívější termín"]] }
+    ],
+    firstTimeNote: "Poprvé? Začneme krátkou konzultací. Lékařka vše vysvětlí a nic nemusíte rozhodnout hned.",
+    results: {
+      0: { title: "Aplikace botulotoxinu", text: "Uvolní svaly, které vrásky tvoří. Výsledek je vidět do několika dnů a vydrží 3 až 6 měsíců.", meta: "Od 4 000 Kč za oblast · 30 minut · do práce hned", ther: ["LA", "MUDr. Laila Al-Asbahee", "Nechirurgické výkony, kurzy ve Velké Británii"], upsell: "Pohlídáme vám termín dalšího ošetření, až účinek začne slábnout.", care: { title: "Doporučená péče doma (SkinCeuticals)", items: [["Hydrating B5", "hydratační sérum s kyselinou hyaluronovou", 2200], ["Ultra Facial Defense SPF 50", "denní ochrana před sluncem", 1300]] } },
+      1: { title: "Dermální výplně", text: "Jemně doplní objem rtů, lícních kostí nebo brady. Cílem je přirozený výsledek, ne nafouknutý vzhled.", meta: "Rty od 7 000 Kč · lícní kosti od 7 000 Kč", ther: ["LA", "MUDr. Laila Al-Asbahee", "Nechirurgické výkony, kurzy ve Velké Británii"], upsell: "", care: { title: "Doporučená péče doma (SkinCeuticals)", items: [["Antioxidant Lip Repair", "obnovující krém na rty", 1200], ["Hydrating B5", "hydratační sérum s kyselinou hyaluronovou", 2200]] } },
+      2: { title: "Profhilo nebo mikrojehličkování", text: "Pleť hloubkově hydratuje a vrátí jí pevnost a jas. Doporučíme podle stavu pleti při konzultaci.", meta: "Mikrojehličkování od 3 000 Kč · Profhilo 7 000 Kč", ther: ["LA", "MUDr. Laila Al-Asbahee", "Nechirurgické výkony, kurzy ve Velké Británii"], upsell: "", care: { title: "Péče po ošetření (SkinCeuticals)", items: [["Phyto Corrective PDRN serum", "regenerace pleti po zákrocích", 2100], ["Ultra Facial Defense SPF 50", "ochrana před sluncem", 1300], ["Gentle Cleanser", "jemné čištění", 1200]] } },
+      3: { title: "Plazmaterapie vlasů (PRP)", text: "Vlastní krevní plazma podpoří vlasové cibulky a růst nových vlasů.", meta: "PRP vlasy 4 000 Kč", ther: ["LA", "MUDr. Laila Al-Asbahee", "Nechirurgické výkony, kurzy ve Velké Británii"], upsell: "" },
+      4: { title: "Léčba nadměrného pocení", text: "Aplikace botulotoxinu do podpaží zastaví nadměrné pocení na několik měsíců.", meta: "10 000 Kč · zotavení ihned", ther: ["LA", "MUDr. Laila Al-Asbahee", "Nechirurgické výkony, kurzy ve Velké Británii"], upsell: "" }
+    },
+    slotStep: 2,
+    slots: { 0: [["Čt", "10:00"], ["Pá", "13:30"], ["So", "9:00"]], 1: [["Po", "17:00"], ["Út", "18:00"], ["St", "17:30"]], 2: [["Zítra", "11:00"], ["Čt", "10:00"], ["Pá", "13:30"]] },
+    doneText: "Potvrzení s adresou a pokyny před ošetřením přijde e-mailem."
+  },
+  assistant: {
+    title: "Recepce, která odpoví <em>v pěti jazycích</em>",
+    lead: "Takhle by mohl fungovat AI asistent na vašem webu i v e-shopu. Klepněte na otázku nebo napište vlastní. Ukázka zná jen pár odpovědí z vašeho webu a ceníku. Skutečný asistent odpovídá ze všech vašich podkladů.",
+    avatar: "D", name: "Asistentka Dermaline", role: "Odpovídá hned, i večer a o víkendu",
+    intro: "Dobrý den, jsem asistentka kliniky Dermaline. Poradím s výběrem ošetření, cenou, péčí po zákroku i volným termínem.",
+    qa: [
+      { q: "Kolik stojí botox na čelo?", keys: ["botox", "botul", "celo", "vrask"], a: "Jedna oblast, třeba čelo, stojí 4 000 Kč, dvě oblasti 6 500 Kč. Zákrok trvá asi 30 minut a do práce můžete hned. Účinek je vidět do několika dnů a vydrží 3 až 6 měsíců.", cta: "Najít volný termín" },
+      { q: "Bolí to?", keys: ["boli", "bolest"], a: "Aplikace je málo bolestivá, používá se supertenká jehla. Pokud jste citlivější, lékařka před ní nanese znecitlivující krém.", cta: "Domluvit konzultaci" },
+      { q: "Co používat po mikrojehličkování?", keys: ["mikrojeh", "microneed", "po osetr", "pece", "krem"], a: "Po ošetření pleť potřebuje zklidnit a chránit před sluncem. Z našeho e-shopu se k tomu hodí:", products: [["Phyto Corrective PDRN serum", "regenerace po zákrocích", 2100], ["Ultra Facial Defense SPF 50", "ochrana před sluncem", 1300]] },
+      { q: "Do you speak English?", keys: ["english", "speak", "anglic"], a: "Of course. Our team speaks Czech, English, German, Italian and Arabic. Would you like to book a consultation in English?", cta: "Book a consultation" },
+      { q: "Kde vás najdu?", keys: ["kde", "adres", "najdu"], a: "Jsme ve Vodičkově 38, Praha 1, kousek od Václavského náměstí.", cta: "Rezervovat termín" }
+    ],
+    fallback: "Na tohle v ukázce odpověď nemám. Skutečný asistent by odpověděl z vašeho webu, ceníku a e-shopu, nebo dotaz předal recepci i s kontaktem.",
+    ctaReply: "V ostré verzi se tady otevře rezervace s předvybraným ošetřením. Klientka nemusí nic hledat znovu.",
+    points: [["Mluví jazyky vašich klientek", "Česky, anglicky, německy, italsky i arabsky. Pro kliniku v Praze 1 velká výhoda."], ["Prodává péči z e-shopu", "K ošetření doporučí konkrétní přípravky a vloží je do košíku."], ["Vede k rezervaci", "Na ceny a průběh odpoví hned a každou odpověď zakončí termínem."], ["Ulehčí recepci", "Opakované dotazy vyřeší sám, složité předá i s kontextem."]]
+  },
+  packages: [
+    { name: "Základ", for: "Rychlá oprava toho, co stojí nejvíc klientek.", items: ["Nová první obrazovka s nabídkou a tlačítkem Rezervovat", "Klikací telefon a rezervace vždy na dosah palce", "Úklid: aktuální texty, jedno menu, rychlejší načítání"], solves: [1, 3] },
+    { name: "Doporučený konverzní balíček", rec: true, for: "Spojí to, co už máte, do jedné cesty od přání klientky po termín.", items: ["Vše ze Základu", "Rozcestník „Co chcete zlepšit“ s cenami a lékařkou", "Rezervace navázaná na konec každé cesty",
+      "Ke každému ošetření sada péče z e-shopu", "Lékaři s fotkou a recenze, které už máte na Estheticonu", "Měření, kolik návštěv končí rezervací"], solves: [1, 2, 3] },
+    { name: "Komplexní systém", for: "Když chcete naplno využít Prahu 1 a vracející se klientky.", items: ["Vše z Doporučeného balíčku", "Web v jazycích, kterými mluvíte (EN, DE, IT, AR)", "E-shop podle typu pleti a ošetření, ne podle složek", "Připomínka dalšího ošetření po 3–6 měsících", "AI asistent, který odpoví na dotazy i večer"], solves: [1, 2, 3] }
+  ],
+  pkLead: "Tři úrovně podle toho, kolik toho chcete vyřešit najednou. Cenu stanovíme po hovoru podle rozsahu.",
+  agenda: ["Projdeme audit na vašem webu a ověříme čísla rezervací.", "Řekneme si, která úprava vám přivede nejvíc klientek nejrychleji.", "Dostanete jasný rozsah a termín. Rozhodnutí je na vás."],
+  callSlots: ["Po 9:00", "Po 14:00", "Út 10:30", "St 16:00", "Čt 9:30", "Pá 11:00"]
+};
+
+/* ===== Vykreslení ===== */
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString("cs-CZ");
+const A = AUDIT;
+$("sampleBanner").hidden = !A.sample;
+$("barClient").textContent = "Audit webu " + A.url;
+$("barDate").textContent = A.date;
+$("heroClient").innerHTML = "Audit pro <b>" + A.client + "</b> · " + A.segment;
+$("verdict").innerHTML = A.verdict;
+$("summary").textContent = A.summary;
+$("facts").innerHTML = A.facts.map(f => `<div class="fact"><strong class="num">${f.v}</strong><span>${f.t}</span></div>`).join("");
+$("factsNote").textContent = A.factsNote;
+$("demoTitle").textContent = A.demoTitle;
+$("demoLead").textContent = A.demoLead;
+$("hint").innerHTML = A.hint;
+$("pinlist").innerHTML = A.pins.map(p => `<div class="pinitem"><i>${p.n}</i><span>${p.t}</span></div>`).join("");
+$("oldStat").textContent = A.oldPath.label;
+$("pkLead").textContent = A.pkLead;
+$("footL").textContent = A.client + " · " + A.date;
+
+// Řetěz problémů
+let ch = "";
+A.problems.forEach((p, i) => {
+  ch += `<article class="prob lift"><div class="prob-head"><div class="prob-n">${i + 1}</div><h3>${p.title}</h3></div>
+    <div class="prob-cols"><div><p class="lbl">Co jsme viděli</p><p>${p.seen}</p></div>
+    <div><p class="lbl">Kolik to stojí</p><p>${p.cost}</p></div>
+    <div class="fix"><p class="lbl">Řešení</p><p>${p.fix}</p></div></div></article>`;
+  ch += i < A.problems.length - 1 ? `<div class="link">${A.links[i] || ""}</div>` : `<div class="link"></div>`;
+});
+ch += `<div class="sum"><h3>${A.chainSum.title}</h3><p>${A.chainSum.text}</p></div>`;
+$("chain").innerHTML = ch;
+
+// Balíčky
+$("packages").innerHTML = A.packages.map(p => `<article class="pk lift${p.rec ? " rec" : ""}">
+  ${p.rec ? '<span class="pk-tag">Doporučujeme</span>' : ""}
+  <h3>${p.name}</h3><p class="pk-for">${p.for}</p>
+  <ul>${p.items.map(i => `<li>${i}</li>`).join("")}</ul>
+  <div class="solves">Řeší problém ${A.problems.map((_, i) => `<span class="chip ${p.solves.includes(i + 1) ? "y" : "n"}">${i + 1}</span>`).join("")}</div>
+  <p class="pk-price">Cena po 15min hovoru</p></article>`).join("");
+
+// Kalkulačka
+const S = { visits: $("sVisits"), now: $("sNow"), goal: $("sGoal"), value: $("sValue") };
+Object.keys(S).forEach(k => S[k].value = A.calc[k]);
+$("nowHint").textContent = A.calc.nowHint;
+$("valueHint").textContent = A.calc.valueHint;
+function calc() {
+  const v = +S.visits.value, n = +S.now.value, g = Math.max(+S.goal.value, n), val = +S.value.value;
+  $("oVisits").textContent = fmt(v);
+  $("oNow").textContent = n.toFixed(1).replace(".", ",") + " %";
+  $("oGoal").textContent = g.toFixed(1).replace(".", ",") + " %";
+  $("oValue").textContent = fmt(val) + " Kč";
+  const extra = v * (g - n) / 100;
+  $("rCount").textContent = "+" + fmt(extra) + " zákazníků";
+  $("rMonth").textContent = fmt(extra * val) + " Kč";
+  $("rYear").textContent = fmt(extra * val * 12) + " Kč";
+}
+Object.values(S).forEach(s => s.addEventListener("input", calc));
+calc();
+
+// Agenda + výběr termínu hovoru
+$("agenda").innerHTML = A.agenda.map(a => `<li>${a}</li>`).join("");
+let callSlot = null;
+$("slots").innerHTML = A.callSlots.map(s => `<button class="slot tap" aria-pressed="false">${s}</button>`).join("");
+$("slots").addEventListener("click", e => {
+  const b = e.target.closest(".slot"); if (!b) return;
+  $("slots").querySelectorAll(".slot").forEach(x => x.setAttribute("aria-pressed", "false"));
+  b.setAttribute("aria-pressed", "true"); callSlot = b.textContent;
+  $("confirmBtn").disabled = false; $("confirmBtn").textContent = "Chci hovor: " + callSlot;
+});
+$("confirmBtn").addEventListener("click", () => {
+  $("confirmBox").hidden = false;
+  $("confirmBox").innerHTML = `Stačí odpovědět na e-mail, ve kterém jste audit dostali, a napsat <b>„${callSlot}“</b>. Termín potvrdíme do pár hodin.`;
+});
+
+/* ===== Košík (sdílený telefon + asistent) ===== */
+let cart = 0;
+function addCart(n) {
+  cart += n;
+  const c = $("newCart"); if (c) { c.querySelector("b").textContent = cart; c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }
+  if ($("aiCart")) $("aiCart").textContent = "Košík " + cart;
+}
+
+/* ===== AI asistent ===== */
+(function () {
+  const ai = A.assistant; if (!ai) { $("asistent").hidden = true; return; }
+  $("aiTitle").innerHTML = ai.title; $("aiLead").textContent = ai.lead;
+  $("aiAv").textContent = ai.avatar; $("aiName").textContent = ai.name; $("aiRole").textContent = ai.role;
+  $("aiPoints").innerHTML = ai.points.map(p => `<li><span><b>${p[0]}</b>${p[1]}</span></li>`).join("");
+  if (!A.demo.shop) $("aiCart").hidden = true;
+  const body = $("chatBody"), used = new Set();
+  const add = (cls, html) => { const m = document.createElement("div"); m.className = "msg " + cls; m.innerHTML = html; body.appendChild(m); body.scrollTop = body.scrollHeight; return m; };
+  const chips = () => { $("chips").innerHTML = ai.qa.map((q, i) => used.has(i) ? "" : `<button class="chip-q tap" data-i="${i}">${q.q}</button>`).join(""); };
+  function answer(qa) {
+    const t = add("bot", '<span class="typing"><i></i><i></i><i></i></span>'); t.style.padding = "0";
+    setTimeout(() => {
+      t.style.padding = "";
+      let h = qa.a;
+      if (qa.products) h += qa.products.map((p, k) => `<div class="prod"><div><b>${p[0]}</b><span>${p[1]} · ${fmt(p[2])} Kč</span></div><button class="prod-add tap" data-add="1">Do košíku</button></div>`).join("");
+      if (qa.cta) h += `<br><button class="msg-cta tap" data-cta="1">${qa.cta}</button>`;
+      t.innerHTML = h; body.scrollTop = body.scrollHeight;
+    }, 900);
+  }
+  function ask(text, qa) { add("me", text); answer(qa || { a: ai.fallback }); chips(); }
+  $("chips").addEventListener("click", e => { const b = e.target.closest(".chip-q"); if (!b) return; const i = +b.dataset.i; used.add(i); ask(ai.qa[i].q, ai.qa[i]); });
+  body.addEventListener("click", e => {
+    const b = e.target.closest(".prod-add"); if (b && !b.classList.contains("added")) { b.classList.add("added"); b.textContent = "Přidáno"; addCart(1); return; }
+    const c = e.target.closest(".msg-cta"); if (c) { c.disabled = true; add("bot", ai.ctaReply); }
+  });
+  $("chatForm").addEventListener("submit", e => {
+    e.preventDefault(); const v = $("chatInput").value.trim(); if (!v) return; $("chatInput").value = "";
+    const low = v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const i = ai.qa.findIndex(q => (q.keys || []).some(k => low.includes(k)));
+    if (i >= 0) used.add(i);
+    ask(v.replace(/</g, "&lt;"), i >= 0 ? ai.qa[i] : null);
+  });
+  add("bot", ai.intro); chips();
+})();
+
+/* ===== Telefon ===== */
+const screen = $("screen");
+let mode = "po", st = { step: 0, ans: [], taps: 0, t0: null, slot: null, done: false }, timer = null;
+
+function setMode(m) {
+  mode = m;
+  $("btnDnes").setAttribute("aria-pressed", m === "dnes");
+  $("btnPo").setAttribute("aria-pressed", m === "po");
+  m === "dnes" ? renderOld() : renderNew();
+}
+$("btnDnes").onclick = () => setMode("dnes");
+$("btnPo").onclick = () => setMode("po");
+
+function renderOld() {
+  clearInterval(timer);
+  const d = A.demo;
+  screen.innerHTML = `<div class="scroll">${d.oldScreen(d)}${A.pins.map(p => `<button class="pin" style="top:${p.top}px;left:${p.left}px" aria-label="Problém ${p.n}" data-pin="${p.n}">${p.n}</button>`).join("")}</div>
+  <div class="loader" id="loader"><b id="ldN">0,0 s</b><div class="loader-track"><div class="loader-fill" id="ldF"></div></div><span>${d.loadCaption || "Takhle dlouho čeká zákazník z reklamy"}<br>(zrychleno 3×)</span></div>`;
+  screen.querySelectorAll(".pin").forEach(b => b.onclick = () => document.getElementById("problemy").scrollIntoView({ behavior: "smooth" }));
+  const total = d.loadSeconds || 3, dur = total / 3 * 1000, t0 = performance.now();
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { $("loader").remove(); return; }
+  (function tick(now) {
+    const ld = $("loader"); if (!ld || mode !== "dnes") return;
+    const p = Math.min((now - t0) / dur, 1);
+    $("ldN").textContent = (p * total).toFixed(1).replace(".", ",") + " s";
+    $("ldF").style.width = p * 100 + "%";
+    if (p < 1) requestAnimationFrame(tick); else setTimeout(() => ld.remove(), 350);
+  })(t0);
+}
+
+function tap() {
+  if (!st.t0) { st.t0 = Date.now(); timer = setInterval(updRace, 250); }
+  st.taps++; updRace();
+}
+function updRace() {
+  const s = st.t0 ? Math.round(((st.doneAt || Date.now()) - st.t0) / 1000) : 0;
+  $("newStat").textContent = st.taps + " klepnutí · " + s + " s";
+  $("newFill").style.width = Math.max(2, Math.min(100, st.taps / A.oldPath.steps * 100)) + "%";
+}
+function resetGuide() { clearInterval(timer); st = { step: 0, ans: [], taps: 0, t0: null, slot: null, done: false }; updRace(); $("raceNote").textContent = "Projděte si návrh v telefonu. Počítáme klepnutí a čas, než se dostanete k rezervaci."; }
+
+function renderNew() {
+  const d = A.demo;
+  screen.innerHTML = `<div class="scroll"><div class="new">
+    <div class="new-head"><span class="new-logo">${d.brand}</span><span class="new-icons"><button class="new-call" tabindex="-1">Zavolat</button>${d.shop ? `<span class="new-cart" id="newCart"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1.5 11h-11z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>${cart}</b></span>` : ""}</span></div>
+    <div class="new-hero"><h5>${d.headline}</h5><p>${d.sub}</p></div>
+    <div class="trust">${d.trust.map(t => `<span>${t}</span>`).join("")}</div>
+    <div class="guide" id="guide"></div>
+    <div class="new-sec"><b>Proč k nám</b>Vždy začínáme vyšetřením. Platíte jen za terapie, které dávají smysl.</div>
+  </div></div>`;
+  renderGuide();
+}
+
+function renderGuide() {
+  const d = A.demo, g = $("guide"); if (!g) return;
+  const n = d.steps.length;
+  const prog = `<div class="g-prog">${Array.from({ length: n + 1 }, (_, i) => `<i class="${i <= st.step ? "on" : ""}"></i>`).join("")}</div>`;
+  if (st.done) {
+    g.innerHTML = `<div class="g-done in"><div class="g-check"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div>
+      <h6 style="margin:0;font-size:18px;font-weight:800">Hotovo, termín je váš</h6>
+      <p style="font-size:12.5px;color:#57534E;margin-top:6px">${st.slot}. ${d.doneText || "Potvrzení a připomínku pošleme SMS."}</p>
+      <button class="g-back" id="gAgain">Zkusit znovu</button></div>`;
+    $("gAgain").onclick = () => { resetGuide(); renderGuide(); };
+    return;
+  }
+  if (st.step < n) {
+    const s = d.steps[st.step];
+    g.innerHTML = prog + `<div class="in"><div class="g-q">${s.q}</div><div class="g-opts">${s.opts.map((o, i) => `<button class="g-opt tap" data-i="${i}">${o[0]}${o[1] ? `<small>${o[1]}</small>` : ""}</button>`).join("")}</div>
+      ${st.step > 0 ? '<button class="g-back" id="gBack">← Zpět</button>' : ""}</div>`;
+    g.querySelectorAll(".g-opt").forEach(b => b.onclick = () => { tap(); st.ans[st.step] = +b.dataset.i; st.step++; renderGuide(); });
+    if ($("gBack")) $("gBack").onclick = () => { st.step--; renderGuide(); };
+    return;
+  }
+  const r = d.results[st.ans[0]] || d.results[0];
+  const slots = d.slots[st.ans[d.slotStep ?? 2]] || Object.values(d.slots)[0];
+  g.innerHTML = prog + `<div class="g-res in"><span class="g-res-tag">Doporučujeme</span><h6>${r.title}</h6><p>${r.text}</p>${r.meta ? `<p style="font-weight:700;color:#111;margin-top:8px">${r.meta}</p>` : ""}${st.ans[1] === 0 && d.firstTimeNote ? `<p>${d.firstTimeNote}</p>` : ""}
+    <div class="g-ther"><div class="g-av">${r.ther[0]}</div><div><b>${r.ther[1]}</b><span>${r.ther[2]}</span></div></div>
+    <div class="g-slots">${slots.map(s => `<button class="g-slot tap" aria-pressed="false" data-s="${s[0]} ${s[1]}">${s[1]}<small>${s[0]}</small></button>`).join("")}</div>
+    <button class="g-cta tap" id="gCta" disabled>Vyberte termín</button>${r.upsell ? `<p style="font-size:11.5px;color:#57534E;margin-top:8px">${r.upsell}</p>` : ""}
+    ${r.care ? `<div class="g-care"><div class="g-care-t">${r.care.title}</div>${r.care.items.map(i => `<div class="g-prod"><div>${i[0]}<span>${i[1]}</span></div><b>${fmt(i[2])} Kč</b></div>`).join("")}<button class="g-set tap" id="gSet">Přidat sadu do košíku · ${fmt(r.care.items.reduce((a, i) => a + i[2], 0))} Kč</button></div>` : ""}
+    <button class="g-back" id="gBack">← Zpět</button></div>`;
+  if ($("gSet")) $("gSet").onclick = () => { if ($("gSet").classList.contains("added")) return; tap(); addCart(r.care.items.length); $("gSet").classList.add("added"); $("gSet").textContent = "V košíku. Zaplatíte s ošetřením nebo online."; };
+  g.querySelectorAll(".g-slot").forEach(b => b.onclick = () => {
+    tap(); g.querySelectorAll(".g-slot").forEach(x => x.setAttribute("aria-pressed", "false"));
+    b.setAttribute("aria-pressed", "true"); st.slot = b.dataset.s;
+    $("gCta").disabled = false; $("gCta").textContent = "Rezervovat " + st.slot;
+  });
+  $("gCta").onclick = () => {
+    tap(); st.done = true; st.doneAt = Date.now(); clearInterval(timer); updRace();
+    const s = Math.max(1, Math.round((st.doneAt - st.t0) / 1000));
+    $("raceNote").innerHTML = `<b>Hotovo za ${st.taps} klepnutí a ${s} s.</b> Dnes ${A.oldPath.compare}`;
+    renderGuide();
+  };
+  $("gBack").onclick = () => { st.step--; renderGuide(); };
+}
+
+setMode("po");
+</script>
+
+</body>
+</html>

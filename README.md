@@ -1,0 +1,31 @@
+# KonWeb – web
+
+Celý web je jeden soubor `index.html` (React 18 + Tailwind přes CDN, font Manrope z Google Fonts). Nepotřebuje žádný build ani server, stačí ho nahrát na libovolný statický hosting.
+
+## Spuštění na vlastní doméně (Cloudflare Pages)
+
+1. Přihlaste se na dash.cloudflare.com → **Workers & Pages** → **Create** → záložka **Pages**.
+2. Buď **Upload assets** (nahrajete složku s `index.html`), nebo **Connect to Git** (vyberete GitHub repozitář s tímto souborem; build command nechte prázdný, output directory `/`).
+3. Po nasazení v projektu otevřete **Custom domains** → **Set up a custom domain** a zadejte svou doménu. Pokud je doména u Cloudflare, DNS se nastaví samo; jinak Cloudflare ukáže záznam (CNAME), který přidáte u registrátora.
+
+Funguje stejně i na Netlify, Vercelu nebo běžném webhostingu (nahrát `index.html` do kořene webu).
+
+## Formuláře
+
+Poptávky z obou formulářů chodí přes službu FormSubmit na e-mail nastavený v konstantě `LEAD_EMAIL` v `index.html`.
+
+- Po nasazení odešlete jednu zkušební poptávku. FormSubmit pošle aktivační e-mail, ten potvrďte (zkontrolujte i spam). Teprve pak začnou poptávky chodit.
+- Změna e-mailu: upravte řádek `const LEAD_EMAIL = '...'`.
+
+## Úpravy textů
+
+Texty jsou přímo v `index.html` (otázky rozcestníku v `QUESTIONS`, služby v `SERVICES`, souvislosti v `C_PROBLEM` / `C_SOURCE` / `C_GOAL`).
+
+## Audity klientů
+
+Složka `audity/` obsahuje interaktivní audity klientských webů, každý jako samostatný `index.html`:
+
+- `audity/dermaline/` – audit dermalineclinic.cz, po nasazení na `<doména>/audity/dermaline/`
+- `audity/sablona/` – šablona na smyšleném klientovi
+
+Nový audit: zkopírujte `audity/sablona/` do `audity/<klient>/` a upravte jen objekt `const AUDIT = { ... }`. Stránky auditů mají `noindex`, takže se neobjeví ve vyhledávačích. Repozitář je ale veřejný, kód auditů si tedy na GitHubu může přečíst kdokoli.

@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF9F6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KonWeb: Z vizitky na výsledky">
+<meta property="og:description" content="Weby na míru pro zaběhnuté firmy. Jeden plynulý rozcestník místo bloudění po desítkách stránek.">
+<meta property="og:locale" content="cs_CZ">
+<title>KonWeb</title>
+<meta name="description" content="KonWeb: jeden chytrý rozcestník místo bloudění po desítkách stránek. Pro zaběhlé firmy, kliniky, služby a e-shopy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ivory: '#FAF9F6', paper: '#FFFFFF', ink: '#111111', stone: '#57534E', rule: '#E4E1DA',
+          forest: '#047857', forestdeep: '#065F46', mist: '#E8F5EF', alert: '#9F2D1F', faint: '#A8A29E'
+        },
+        fontFamily: {
+          display: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          sans: ['Manrope', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif']
+        }
+      }
+    }
+  };
+</script>
+<style>
+  /* Layout: jeden tok shora dolů. Filozofie → rozcestník (vše v jednom panelu) → Před a Po. Jediný akcent: lesní zelená. */
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(64px + env(safe-area-inset-top, 0px) + 16px); }
+  body { background: #FAF9F6; color: #111111; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: #FAF9F6; }
+  .wrap { max-width: 1120px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  .display { font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 700; letter-spacing: -0.03em; }
+  .num { font-variant-numeric: tabular-nums; }
+  .sticky-top { top: env(safe-area-inset-top, 0px); }
+  .num-t { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid #047857; outline-offset: 3px; border-radius: 4px; }
+  @keyframes inR { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+  @keyframes inL { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+  @keyframes inUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .in-r { animation: inR .42s cubic-bezier(.2,.7,.2,1) both; }
+  .in-l { animation: inL .42s cubic-bezier(.2,.7,.2,1) both; }
+  .in-up { animation: inUp .45s cubic-bezier(.2,.7,.2,1) both; }
+  .pop { animation: popIn .32s cubic-bezier(.2,.9,.3,1.4) both; }
+  .tap { transition: transform .12s ease, background-color .2s, border-color .2s; -webkit-tap-highlight-color: transparent; }
+  .tap:active { transform: scale(.975); }
+  @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+  .shimmer { background: linear-gradient(90deg, #E8F5EF 25%, #D3EEE2 50%, #E8F5EF 75%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+  @keyframes tickIn { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+  .tick-in { animation: tickIn .35s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes drift1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-6%, 8%) scale(1.12); } }
+  @keyframes drift2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(8%, -6%) scale(.92); } }
+  .blob { position: absolute; border-radius: 9999px; filter: blur(60px); pointer-events: none; }
+  .blob-a { animation: drift1 18s ease-in-out infinite; }
+  .blob-b { animation: drift2 22s ease-in-out infinite; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee { animation: marquee 38s linear infinite; }
+  .marquee-wrap:hover .marquee { animation-play-state: paused; }
+  .lift { transition: transform .2s ease, box-shadow .2s ease, border-color .2s, background-color .2s; }
+  @media (hover: hover) { .lift:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(4,120,87,.35); } }
+  .mark-word { position: relative; z-index: 0; white-space: nowrap; }
+  .mark-word::before { content: ""; position: absolute; z-index: -1; left: 0.02em; right: 0.02em; bottom: -0.02em; height: max(2px, 0.055em); background: linear-gradient(90deg, rgba(4,120,87,.85), rgba(4,120,87,.35)); border-radius: 2px; transform: scaleX(1); transform-origin: left center; animation: markIn 1s .4s cubic-bezier(.65,0,.25,1) both; }
+  @keyframes markIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .hero-chart { -webkit-mask-image: linear-gradient(to left, #000 80%, rgba(0,0,0,.35)); mask-image: linear-gradient(to left, #000 80%, rgba(0,0,0,.35)); }
+  @keyframes hcLine { 0% { stroke-dashoffset: 1; opacity: 1; } 46% { stroke-dashoffset: 0; opacity: 1; } 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes hcArea { 0%, 30% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes hcBar { 0% { transform: scaleY(0); } 12%, 88% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+  .hc-line { stroke-dasharray: 1; animation: hcLine 7s cubic-bezier(.4,0,.2,1) infinite; }
+  .hc-area { animation: hcArea 7s ease infinite; }
+  .hc-bar { transform-box: fill-box; transform-origin: bottom; animation: hcBar 7s cubic-bezier(.2,.7,.2,1) infinite; }
+  .phone-zoom { zoom: .64; }
+  @media (min-width: 640px) { .phone-zoom { zoom: 1; } }
+  .bar { transition: width .45s cubic-bezier(.2,.7,.2,1); }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes popIn { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+  @keyframes pulse { 0% { transform: scale(1); opacity: .45; } 100% { transform: scale(2.4); opacity: 0; } }
+  .draw-now .ln, .reveal-in .draw .ln { stroke-dasharray: 1; animation: draw 1.5s cubic-bezier(.4,0,.2,1) both; }
+  .draw-now .ln.late, .reveal-in .draw .ln.late { animation-delay: .9s; animation-duration: .8s; }
+  .draw-now .dot, .reveal-in .draw .dot { transform-box: fill-box; transform-origin: center; animation: popIn .4s 1.6s cubic-bezier(.2,.7,.2,1) both; }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.2s ease-out infinite; }
+  .reveal-pre { opacity: 0; transform: translateY(22px); }
+  .reveal-in { opacity: 1; transform: none; transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .stagger > * { animation: inUp .55s cubic-bezier(.2,.7,.2,1) both; }
+  .stagger > *:nth-child(2) { animation-delay: .08s; } .stagger > *:nth-child(3) { animation-delay: .16s; } .stagger > *:nth-child(4) { animation-delay: .24s; }
+  .mark-late::before { animation: none; transition: transform 1s .45s cubic-bezier(.65,0,.25,1); }
+  .reveal-pre .mark-late::before { transform: scaleX(0); }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .in-r, .in-l, .in-up, .stagger > *, .ln, .dot, .pulse, .pop, .shimmer, .tick-in, .blob-a, .blob-b, .marquee, .mark-word::before { animation: none !important; } .tap:active { transform: none; } .reveal-pre { opacity: 1; transform: none; } * { transition: none !important; } }
+  input::placeholder { color: #8A857E; }
+  ::selection { background: #047857; color: #FFFFFF; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+
+<script type="text/babel" data-presets="react">
+const { useState, useRef, useMemo, useEffect } = React;
+
+/* ================= Otázky ================= */
+const QUESTIONS = [
+  { id: 'problem', label: 'Problém', q: 'Jaký problém nyní se svým webem nebo prezentací řešíte?', options: [
+    { v: 'zakaznici', t: 'Získávání zákazníků a poptávek', d: 'Málo poptávek, nebo lidé přijdou a nikam to nevede' },
+    { v: 'prezentace', t: 'Prezentace a úroveň firmy', d: 'Web neodpovídá úrovni firmy, působí zastarale nebo neuspořádaně' },
+    { v: 'rucni', t: 'Ruční práce, opakující se dotazy a zatížení týmu / recepce', d: 'Nepřehledný web, pořád dokola ty samé dotazy a zdržování' },
+    { v: 'obchod', t: 'Nedotažený obchod a nízká hodnota objednávek', d: 'Zájemci skončí u nejmenší věci nebo to nedotáhnou do plné hodnoty' } ] },
+  { id: 'offer', label: 'Nabídka', q: 'Co hlavně prodáváte / doručujete?', options: [
+    { v: 'sluzba', t: 'Službu / práci na míru / odbornou péči' },
+    { v: 'produkt', t: 'Produkty / zboží' },
+    { v: 'kombinace', t: 'Kombinaci obojího' } ] },
+  { id: 'source', label: 'Zdroj', q: 'Jak se k vám dnes lidé nejčastěji dostávají?', options: [
+    { v: 'reklamy', t: 'Přes reklamy / sociální sítě' },
+    { v: 'doporuceni', t: 'Přes doporučení nebo stálé klienty' },
+    { v: 'vyhledavani', t: 'Přes vyhledávání' },
+    { v: 'neresime', t: 'Různě, spíš to moc neřešíme' } ] },
+  { id: 'goal', label: 'Cíl', q: 'Co byste chtěli zlepšit v prezentaci, směru a fungování?', options: [
+    { v: 'objem', t: 'Zvýšit objem poptávek a rezervací' },
+    { v: 'vzhled', t: 'Zlepšit vzhled, prezentaci a srozumitelnost webu' },
+    { v: 'ulehceni', t: 'Ulehčit si ruční práci a dotazy', d: 'Chytrý rozcestník / asistence' },
+    { v: 'komplex', t: 'Komplexně posunout celý web a obchod na vyšší úroveň', d: 'Včetně vyšší hodnoty objednávek' } ] }
+];
+
+/* ================= Souvislosti ================= */
+const C_PROBLEM = {
+  zakaznici: { title: 'Zájem se nemění v poptávku', leak: 'poptávky', punch: {
+    sluzba: 'Člověk z webu nepozná, že řešíte právě jeho situaci, a místo poptávky odejde.',
+    produkt: 'Nevidí hned to pravé ani cestu k nákupu, a tak nakoupí jinde.',
+    kombinace: 'Produkty a služby se míchají bez jasného rozcestí, takže člověk nepokračuje nikudy.' } },
+  prezentace: { title: 'Web podráží důvěru dřív, než začne prodávat', leak: 'důvěra', punch: {
+    sluzba: 'U odborné služby lidé kupují důvěru dřív než samotnou práci. Zastaralý web ji podráží hned na první obrazovce.',
+    produkt: 'Neuspořádaný obchod budí obavy o doručení a kvalitu, i když jsou u vás v pořádku.',
+    kombinace: 'Víc druhů nabídky bez jasné struktury působí jako chaos, ne jako silná firma.' } },
+  rucni: { title: 'Web přesouvá práci na váš tým', leak: 'čas týmu', punch: {
+    sluzba: 'Postup, termíny a cenu vysvětlujete ručně pořád dokola, i když by je zvládl web.',
+    produkt: 'Dostupnost, doprava a parametry se řeší dotazy, místo aby byly přímo u produktu.',
+    kombinace: 'Dotazy na produkty i služby se míchají a tým je musí třídit ručně.' } },
+  obchod: { title: 'Obchod končí u nejmenší položky', leak: 'hodnota objednávek', punch: {
+    sluzba: 'Bez srovnání úrovní a navazující péče se volí podle ceny, tedy to nejmenší.',
+    produkt: 'Bez doplňků a sad ve chvíli nákupu zůstává košík na minimu.',
+    kombinace: 'K produktu se nenabídne služba a ke službě produkt. Hodnota zůstává ležet.' } }
+};
+const C_SOURCE = {
+  reklamy: { title: 'Platíte za návštěvy, které stránka nevyužije', leak: 'rozpočet na reklamu',
+    punch: 'Lidé z reklam a sociálních sítí dají webu na mobilu pár sekund. Bez okamžitého kroku platíte za odchody.' },
+  doporuceni: { title: 'Doporučení přijdou ověřit, ne hledat', leak: 'nejjistější zákazníci',
+    punch: 'Kdo přijde na doporučení, už vám skoro věří. Když to web nepotvrdí jednoduchým krokem, ztrácíte ty nejjistější zákazníky.' },
+  vyhledavani: { title: 'Z vyhledávání vás porovnávají', leak: 'souboj s konkurencí',
+    punch: 'Lidé mají otevřených víc konkurentů. Vyhraje ten, kdo nejrychleji ukáže řešení jejich situace a další krok.' },
+  neresime: { title: 'Bez přehledu se opravuje podle pocitu', leak: 'přehled o zákaznících',
+    punch: 'Nevíte, odkud lidé chodí a kde odchází, takže každá úprava je jen odhad.' }
+};
+const C_GOAL = {
+  objem: { title: 'Nerozhodnutí nemají kam kliknout', leak: 'nerozhodnutí návštěvníci',
+    punch: 'Většina lidí není připravená hned volat. Chybí krok na minutu, který je sám dovede ke kontaktu.' },
+  vzhled: { title: 'Hezčí vizitka sama neprodává', leak: 'konverze z nového vzhledu',
+    punch: 'Nový vzhled bez jasné cesty k akci zůstane jen hezčí vizitkou. Prezentace musí zároveň vést.' },
+  ulehceni: { title: 'Každý zájemce stojí čas týmu', leak: 'kapacita provozu',
+    punch: 'Dokud web sám neodpovídá a netřídí, každá poptávka začíná ručním doptáváním.' },
+  komplex: { title: 'Jeden slabý článek brzdí celý řetěz', leak: 'obrat napříč celou cestou',
+    punch: 'Prezentace, vedení zákazníka, dotazy i hodnota objednávky na sebe navazují. Posun jen jedné části se ztratí v ostatních.' }
+};
+/* Když cíl říká totéž co problém, zobrazíme jen dvě souvislosti. */
+const OVERLAP = { zakaznici: 'objem', prezentace: 'vzhled', rucni: 'ulehceni' };
+
+/* ================= Směry řešení ================= */
+const DIRECTIONS = {
+  rozcestnik: { name: 'Chytrý rozcestník', text: {
+    sluzba: 'Zájemce odpoví na pár otázek a dostane doporučenou službu i další krok. K vám přijde poptávka, která už má kontext.',
+    produkt: 'Průvodce výběrem doporučí konkrétní produkt nebo sadu místo procházení kategorií a filtrů.',
+    kombinace: 'Rozcestník rozliší, jestli člověk potřebuje produkt, službu, nebo obojí, a pošle ho správnou cestou.' } },
+  asistent: { name: 'Asistence a AI asistent', text: {
+    sluzba: 'Odpovídá na dotazy k postupu, termínům a ceně podle vašich podkladů a složitější případy předá týmu i s kontextem.',
+    produkt: 'Odpovídá na dotazy k dostupnosti, dopravě a parametrům přímo u produktu, kdykoli zákazník nakupuje.',
+    kombinace: 'Odpovídá na dotazy k produktům i službám a podle typu dotazu je předá správnému člověku.' } },
+  hodnota: { name: 'Cesta k vyšším poptávkám a objednávkám', text: {
+    sluzba: 'Jasná cesta k poptávce, srovnání úrovní služby s doporučenou variantou a navazující péče.',
+    produkt: 'Jasná cesta k nákupu, doplňky a sady v košíku a doporučení po objednávce.',
+    kombinace: 'Jasná cesta k akci a propojená nabídka: k produktu instalace nebo servis, ke službě vhodný produkt.' } },
+  prezentace: { name: 'Čistá prezentace', text: {
+    sluzba: 'Silné první sdělení, jasná struktura, důkazy u rozhodnutí a rychlost na mobilu, aby web odpovídal úrovni vaší odbornosti.',
+    produkt: 'Přehledná nabídka, kvalitní produktové stránky a jistota u doručení a vrácení, aby obchod působil spolehlivě.',
+    kombinace: 'Jedna srozumitelná struktura pro produkty i služby, která působí jako celek a odpovídá úrovni firmy.' } }
+};
+function whyFor(id, a) {
+  if (id === 'rozcestnik') return {
+    reklamy: 'Lidé z reklam dostanou hned první otázku místo čtení, takže zaplacené kliknutí rovnou pokračuje.',
+    doporuceni: 'Lidé z doporučení se rychle dostanou od ověření k jasnému kroku.',
+    vyhledavani: 'Při porovnávání s konkurencí jim jako jediní hned ukážete řešení jejich situace.',
+    neresime: 'Zároveň konečně uvidíte, kdo k vám chodí a s jakým problémem.' }[a.source];
+  if (id === 'asistent') return (a.problem === 'rucni' || a.goal === 'ulehceni')
+    ? 'Převezme dotazy, které teď váš tým řeší pořád dokola, a uleví provozu.'
+    : 'Zodpoví otázky ve chvíli rozhodování, takže zájemce neodchází s nejasností.';
+  if (id === 'hodnota') {
+    if (a.problem === 'obchod') return 'Míří přímo na to, že zájemci teď končí u nejmenší položky.';
+    if (a.goal === 'komplex') return 'Zvedne hodnotu každé poptávky i objednávky, ne jen jejich počet.';
+    if (a.source === 'reklamy') return 'Z každého zaplaceného kliknutí udělá jasnou cestu k poptávce nebo nákupu.';
+    return 'Každý krok vede k poptávce nebo objednávce, nic nekončí ve slepé uličce.';
+  }
+  if (a.problem === 'prezentace' || a.goal === 'vzhled') return 'Odstraní první dojem, který dnes podráží důvěru ve vaši firmu.';
+  if (a.source === 'doporuceni') return 'Potvrdí důvěru, se kterou k vám lidé chodí na doporučení.';
+  return 'Jasné sdělení a struktura, aby každý další krok měl na čem stát.';
+}
+function stepsFor(id, a) {
+  const o = a.offer, src = a.source;
+  if (id === 'rozcestnik') return [
+    { sluzba: 'Sestavíme 3–4 otázky, podle kterých se vaši klienti rozhodují: typ situace, rozsah a termín.',
+      produkt: 'Sestavíme 3–4 otázky, podle kterých zákazník vybírá: použití, velikost nebo typ a rozpočet.',
+      kombinace: 'Sestavíme 3–4 otázky, které hned rozliší, jestli člověk potřebuje produkt, službu, nebo obojí.' }[o],
+    { reklamy: 'První otázku napojíme přímo na sdělení z reklamy, aby kliknutí plynule pokračovalo bez čtení.',
+      doporuceni: 'Do výsledku doplníme reference a postup, které potvrdí, proč vás lidé doporučují.',
+      vyhledavani: 'Do výsledku přidáme jasné důvody, proč právě vy, aby srovnání s konkurencí skončilo u vás.',
+      neresime: 'Nastavíme měření odpovědí, takže poprvé uvidíte, kdo k vám chodí a s jakým problémem.' }[src],
+    { sluzba: 'Výsledek zakončíme jedním krokem: poptávkou nebo rezervací, která už nese odpovědi z rozcestníku.',
+      produkt: 'Výsledek zakončíme doporučeným produktem nebo sadou s tlačítkem rovnou do košíku.',
+      kombinace: 'Výsledek zakončíme správným krokem: košíkem u produktu, poptávkou u služby, kombinací u obojího.' }[o]
+  ];
+  if (id === 'asistent') return [
+    a.problem === 'rucni' ? 'Od týmu a z recepce sesbíráme dotazy, které se teď řeší pořád dokola.' : 'Sesbíráme otázky, se kterými lidé váhají těsně před rozhodnutím.',
+    { sluzba: 'Z vašich podkladů připravíme odpovědi k postupu, termínům a ceně, ověřené vaším týmem.',
+      produkt: 'Odpovědi napojíme na dostupnost, dopravu a parametry, aby byly přesné u každého produktu.',
+      kombinace: 'Dotazy rozdělíme na produktové a servisní a každé skupině připravíme správné odpovědi.' }[o],
+    'Složitější případy asistent předá člověku i s celým kontextem, takže se nikdo nemusí doptávat.'
+  ];
+  if (id === 'hodnota') return [
+    src === 'reklamy' ? 'Pro hlavní kampaně připravíme vstupní stránky, které na první obrazovce navážou na reklamu.' : 'Projdeme cestu od prvního kliknutí po odeslání a odstraníme každý zbytečný krok.',
+    { sluzba: 'Doplníme srovnání úrovní služby s doporučenou střední variantou, ať se nevolí jen podle ceny.',
+      produkt: 'Do produktu a košíku přidáme sady, doplňky a doporučení, které dávají smysl.',
+      kombinace: 'Propojíme nabídku: k produktu nabídneme instalaci nebo servis, ke službě vhodný produkt.' }[o],
+    'Zkrátíme formulář nebo pokladnu a po odeslání nabídneme navazující krok místo prázdného poděkování.'
+  ];
+  return [
+    'Přepíšeme první obrazovku: pro koho jste, co člověk dostane a co má udělat teď.',
+    { sluzba: 'Doplníme důkazy odbornosti přímo k rozhodnutí: reference, postup a ukázky práce.',
+      produkt: 'Vylepšíme produktové stránky a jasně ukážeme jistoty u doručení, vrácení a reklamace.',
+      kombinace: 'Sjednotíme produkty a služby do jedné srozumitelné struktury, která působí jako celek.' }[o],
+    'Zrychlíme web a vyladíme ho na mobil: krátké bloky textu a velká tlačítka na dosah palce.'
+  ];
+}
+const DIR_BY_PROBLEM = { zakaznici: ['rozcestnik', 'hodnota'], prezentace: ['prezentace'], rucni: ['asistent', 'rozcestnik'], obchod: ['hodnota'] };
+const DIR_BY_GOAL = { objem: ['rozcestnik', 'hodnota'], vzhled: ['prezentace', 'hodnota'], ulehceni: ['asistent', 'rozcestnik'], komplex: ['rozcestnik', 'hodnota', 'asistent', 'prezentace'] };
+
+/* Služby ze sekce „Co konkrétně řešíme“, které k odpovědím sedí nejvíc (pořadí = priorita) */
+const SV = { web: 'Konverzní web nebo rozcestník na míru', shop: 'E-shop a snadný nákup', book: 'Online rezervace a objednávky', lang: 'Vícejazyčnost',
+  ai: 'AI asistent na webu', rec: 'Online recepce', auto: 'Automatizace provozu', link: 'Propojení nástrojů, které už používáte',
+  measure: 'Měření a ladění konverze', seo: 'Vyhledávání a Google profil', loyal: 'Návratovost zákazníků', care: 'Správa a rozvoj' };
+const BESTSELLER = SV.web;
+function servicesFor(a) {
+  const sale = a.offer === 'sluzba' ? [SV.book] : a.offer === 'produkt' ? [SV.shop] : [SV.shop, SV.book];
+  const byProblem = { zakaznici: [SV.web, ...sale], prezentace: [SV.web, SV.care], rucni: [SV.rec, SV.auto, SV.ai], obchod: [...sale, SV.loyal] }[a.problem];
+  const byGoal = { objem: [SV.web, SV.measure], vzhled: [SV.web, SV.care], ulehceni: [SV.auto, SV.rec, SV.link], komplex: [SV.web, SV.auto, SV.measure, SV.loyal] }[a.goal];
+  const bySource = { reklamy: [SV.measure], doporuceni: [SV.loyal], vyhledavani: [SV.seo], neresime: [SV.measure, SV.seo] }[a.source];
+  const names = [...new Set([...byProblem, ...byGoal, ...bySource])].slice(0, 5);
+  const all = SERVICES.flatMap(g => g.items.map(([t, d]) => ({ t, d, pillar: g.title })));
+  return names.map(n => all.find(x => x.t === n)).filter(Boolean);
+}
+
+function diagnose(a) {
+  const p = C_PROBLEM[a.problem], s = C_SOURCE[a.source], g = C_GOAL[a.goal];
+  const connections = [
+    { title: p.title, body: p.punch[a.offer], leak: p.leak },
+    { title: s.title, body: s.punch, leak: s.leak }
+  ];
+  if (OVERLAP[a.problem] !== a.goal) connections.push({ title: g.title, body: g.punch, leak: g.leak });
+  const order = [...DIR_BY_GOAL[a.goal], ...DIR_BY_PROBLEM[a.problem]];
+  if (a.source === 'reklamy') order.push('hodnota');
+  const recIds = [...new Set(order)];
+  const recommended = recIds.map(id => ({ id, name: DIRECTIONS[id].name, why: whyFor(id, a), text: DIRECTIONS[id].text[a.offer], steps: stepsFor(id, a) }));
+  const later = Object.keys(DIRECTIONS).filter(id => !recIds.includes(id)).map(id => DIRECTIONS[id].name);
+  return { connections, recommended, later, picked: recommended.map(d => d.name), services: servicesFor(a) };
+}
+
+/* ================= Pomocné ================= */
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function goTo(id, focusId) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+  if (focusId) setTimeout(() => document.getElementById(focusId)?.focus({ preventScroll: true }), reduced() ? 0 : 650);
+}
+function Arrow({ className = '', left = false }) {
+  return (<svg className={className} width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={left ? { transform: 'scaleX(-1)' } : null}><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>);
+}
+function Tick({ className = '' }) {
+  return (<svg className={className} width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>);
+}
+function Cross({ className = '' }) {
+  return (<svg className={className} width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>);
+}
+
+/* ================= Formulář ================= */
+function validate(f) {
+  const e = {};
+  const u = f.url.trim();
+  if (!u) e.url = 'Vložte odkaz na současný web, ať ho můžeme projít ještě před hovorem.';
+  else if (!/^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(u)) e.url = 'Odkaz vypadá neúplně. Stačí například www.vasefirma.cz';
+  if (!f.email.trim()) e.email = 'Zadejte e-mail, kam pošleme návrh termínu.';
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = 'E-mail není úplný. Zkontrolujte zavináč a doménu.';
+  const d = f.phone.replace(/\D/g, '');
+  if (!d) e.phone = 'Zadejte telefon, na kterém vás zastihneme na 15 minut.';
+  else if (d.length < 9) e.phone = 'Číslo je příliš krátké. Zadejte celé číslo, ideálně s předvolbou.';
+  return e;
+}
+
+/* Kam chodí poptávky z formulářů (FormSubmit, bez backendu). */
+const LEAD_EMAIL = 'kristian.muller99@gmail.com';
+const LEAD_ENDPOINT = 'https://formsubmit.co/ajax/' + LEAD_EMAIL;
+
+function AuditForm({ summary, onRestart, p = 'a' }) {
+  const [form, setForm] = useState({ url: '', email: '', phone: '' });
+  const [errors, setErrors] = useState({});
+  const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const set = k => e => { setForm({ ...form, [k]: e.target.value }); if (errors[k]) setErrors({ ...errors, [k]: undefined }); };
+  function submit(ev) {
+    ev.preventDefault();
+    const e = validate(form);
+    setErrors(e);
+    const first = Object.keys(e)[0];
+    if (first) { document.getElementById(p + '-' + first)?.focus(); return; }
+    if (sending) return;
+    setSending(true); setFailed(false);
+    const payload = {
+      _subject: 'KonWeb: nová žádost o audit (' + form.url.trim() + ')',
+      _template: 'table', _captcha: 'false',
+      'Web': form.url.trim(), 'E-mail': form.email.trim(), 'Telefon': form.phone.trim(),
+      'Odkud': p === 'a' ? 'Výsledek rozcestníku' : 'Sekce Audit na míru',
+      'Odpovědi v rozcestníku': summary || '—',
+      _replyto: form.email.trim(),
+    };
+    fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(d => { if (d && (d.success === false || d.success === 'false')) throw new Error('fail'); setSent(true); })
+      .catch(() => setFailed(true))
+      .finally(() => setSending(false));
+  }
+  if (sent) {
+    const site = form.url.trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
+    return (
+      <div className="in-up" role="status" aria-live="polite">
+        <div className="flex items-center gap-3">
+          <span className="grid place-items-center w-9 h-9 rounded-full bg-forest text-white"><Tick /></span>
+          <p className="font-semibold text-lg">Audit je domluvený.</p>
+        </div>
+        <p className="mt-4 text-stone">Web <span className="text-ink font-medium break-all">{site}</span> projdeme {summary ? 'podle vaší diagnostiky ' : ''}ještě před hovorem. Návrh termínu 15minutového hovoru pošleme na <span className="text-ink font-medium [overflow-wrap:anywhere]">{form.email.trim()}</span>.</p>
+        {summary && <p className="mt-3 text-stone">Probereme směr: <span className="text-ink">{summary}</span>.</p>}
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+          <button type="button" onClick={() => setSent(false)} className="text-forest underline underline-offset-4 decoration-1 py-2">Upravit údaje</button>
+          {onRestart && <button type="button" onClick={onRestart} className="text-stone underline underline-offset-4 decoration-1 py-2">Projít rozcestník znovu</button>}
+        </div>
+      </div>
+    );
+  }
+  const base = 'block w-full h-14 bg-paper border px-4 text-[17px] rounded-[10px] outline-none transition-colors focus:border-forest';
+  const cls = k => base + (errors[k] ? ' border-alert' : ' border-rule');
+  const lab = 'block text-[15px] font-medium mb-2';
+  const Err = ({ k }) => errors[k] ? <p id={`${p}-${k}-err`} className="mt-2 text-[14px] text-alert">{errors[k]}</p> : null;
+  return (
+    <form onSubmit={submit} noValidate className="grid gap-5">
+      <div>
+        <label htmlFor={p + '-url'} className={lab}>Odkaz na aktuální web</label>
+        <input id={p + '-url'} type="url" inputMode="url" autoComplete="url" placeholder="www.vasefirma.cz" value={form.url} onChange={set('url')} className={cls('url')} aria-invalid={!!errors.url} aria-describedby={errors.url ? p + '-url-err' : undefined} />
+        <Err k="url" />
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor={p + '-email'} className={lab}>E-mail</label>
+          <input id={p + '-email'} type="email" inputMode="email" autoComplete="email" placeholder="jmeno@vasefirma.cz" value={form.email} onChange={set('email')} className={cls('email')} aria-invalid={!!errors.email} aria-describedby={errors.email ? p + '-email-err' : undefined} />
+          <Err k="email" />
+        </div>
+        <div>
+          <label htmlFor={p + '-phone'} className={lab}>Telefonní číslo</label>
+          <input id={p + '-phone'} type="tel" inputMode="tel" autoComplete="tel" placeholder="+420 777 123 456" value={form.phone} onChange={set('phone')} className={cls('phone')} aria-invalid={!!errors.phone} aria-describedby={errors.phone ? p + '-phone-err' : undefined} />
+          <Err k="phone" />
+        </div>
+      </div>
+      <button type="submit" disabled={sending} aria-busy={sending} className="group w-full min-h-[60px] rounded-[10px] bg-forest hover:bg-forestdeep disabled:opacity-70 disabled:cursor-wait text-white font-medium text-[17px] px-5 flex items-center justify-center gap-3 transition-colors">
+        {sending ? 'Odesílám…' : <>Domluvit bezplatný audit a 15minutový hovor <Arrow className="transition-transform group-hover:translate-x-1" /></>}
+      </button>
+      {failed && (
+        <p role="alert" className="text-[15px] text-alert leading-relaxed">Odeslání se nepodařilo. Zkuste to prosím znovu, nebo napište rovnou na <a className="underline underline-offset-4" href={'mailto:' + LEAD_EMAIL + '?subject=' + encodeURIComponent('Audit webu ' + form.url.trim()) + '&body=' + encodeURIComponent('Web: ' + form.url.trim() + '\nE-mail: ' + form.email.trim() + '\nTelefon: ' + form.phone.trim() + (summary ? '\nOdpovědi: ' + summary : ''))}>{LEAD_EMAIL}</a>.</p>
+      )}
+      <p className="text-[15px] text-stone leading-relaxed">Bez závazků a prodejního tlaku. Web projdeme ještě před hovorem a ukážeme konkrétní místa, kde vám utíkají poptávky.</p>
+    </form>
+  );
+}
+
+/* ================= Ilustrace a náběhy ================= */
+function Reveal({ children, className = '' }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+    el.classList.add('reveal-pre');
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { el.classList.remove('reveal-pre'); el.classList.add('reveal-in'); io.disconnect(); }
+    }, { rootMargin: '0px 0px -12% 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <div ref={ref} className={className}>{children}</div>;
+}
+
+/* Animovaný graf v pozadí hero sekce: poptávky stoupají exponenciálně, smyčka cca 7 s. */
+function HeroChart() {
+  const W = 1200, H = 300, L = 0, R = 1180, T = 30, B = 300, N = 12;
+  const [box, setBox] = useState(null);
+  const k = box && box.narrow ? 2.1 : 3.2;
+  const f = x => (Math.exp(k * x) - 1) / (Math.exp(k) - 1);
+  const pts = Array.from({ length: 41 }, (_, i) => { const x = i / 40; return [L + x * (R - L), B - f(x) * (B - T)]; });
+  const line = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L ');
+  const area = line + ` L ${R} ${B} L ${L} ${B} Z`;
+  const bw = (R - L) / N * 0.46;
+  const bars = Array.from({ length: N }, (_, i) => { const x = (i + 0.5) / N; return { x: L + x * (R - L) - bw / 2, h: Math.max(6, f(x) * (B - T) * 0.82), i }; });
+  const still = reduced();
+  const ref = useRef(null);
+  useEffect(() => {
+    const measure = () => {
+      const frame = document.getElementById('rozcestnik'), svg = ref.current;
+      if (!frame || !svg || !svg.parentElement) return;
+      const r = frame.getBoundingClientRect(), pr = svg.parentElement.getBoundingClientRect();
+      const narrow = window.innerWidth < 640;
+      setBox({ left: Math.round(r.left - pr.left), width: Math.round(pr.width - (r.left - pr.left)), height: Math.max(90, Math.round(r.top - pr.top + 1)), narrow });
+    };
+    measure();
+    document.fonts && document.fonts.ready.then(measure);
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, []);
+  return (
+    <svg ref={ref} style={box ? { left: box.left + 'px', width: box.width + 'px', height: box.height + 'px' } : { left: '35%', width: '65%', height: 160 }} aria-hidden="true" className="hero-chart absolute right-0 top-0" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id="hcArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#047857" stopOpacity=".16" /><stop offset="1" stopColor="#047857" stopOpacity="0" /></linearGradient>
+      </defs>
+      {[0.25, 0.5, 0.75].map(k => <line key={k} x1={L} x2={R} y1={T + (B - T) * k} y2={T + (B - T) * k} stroke="#E4E1DA" strokeDasharray="4 8" vectorEffect="non-scaling-stroke" />)}
+      {bars.map(b => <rect key={b.i} className={still ? '' : 'hc-bar'} style={{ animationDelay: (b.i * 0.11) + 's' }} x={b.x} y={B - b.h} width={bw} height={b.h} rx="6" fill="#E8F5EF" />)}
+      <path className={still ? '' : 'hc-area'} d={area} fill="url(#hcArea)" />
+      <path className={still ? '' : 'hc-line'} pathLength="1" d={line} stroke="#047857" strokeOpacity=".75" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      {!still && (
+        <g className="hc-dot">
+          <circle r="9" fill="#047857" fillOpacity=".18"><animateMotion dur="7s" repeatCount="indefinite" path={line} keyPoints="0;1;1" keyTimes="0;0.46;1" calcMode="linear" /></circle>
+          <circle r="4.5" fill="#047857"><animateMotion dur="7s" repeatCount="indefinite" path={line} keyPoints="0;1;1" keyTimes="0;0.46;1" calcMode="linear" /></circle>
+        </g>
+      )}
+    </svg>
+  );
+}
+
+/* Graf: stejný provoz, exponenciálně rostoucí počet poptávek. Bez čísel, jde o tvar křivky. */
+function GrowthChart({ className = '', compact = false }) {
+  const W = 220, H = 130, L = 8, R = 206, T = 14, B = 112;
+  const pts = Array.from({ length: 25 }, (_, i) => {
+    const x = i / 24, y = (Math.exp(3.2 * x) - 1) / (Math.exp(3.2) - 1);
+    return [L + x * (R - L), B - y * (B - T)];
+  });
+  const line = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L ');
+  const area = line + ` L ${R} ${B} L ${L} ${B} Z`;
+  const end = pts[pts.length - 1];
+  const bars = [0.12, 0.28, 0.48, 0.72, 0.9].map((x, i) => {
+    const y = (Math.exp(3.2 * x) - 1) / (Math.exp(3.2) - 1);
+    return { x: L + x * (R - L) - 7, h: Math.max(4, y * (B - T) * 0.9) };
+  });
+  return (
+    <svg className={'draw-now ' + className} viewBox={compact ? '0 0 220 120' : `0 0 ${W} ${H}`} fill="none" role="img" aria-label="Graf: počet poptávek roste exponenciálně nahoru">
+      <defs>
+        <linearGradient id={compact ? 'gAreaC' : 'gArea'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#047857" stopOpacity=".28" /><stop offset="1" stopColor="#047857" stopOpacity="0" /></linearGradient>
+      </defs>
+      {!compact && [T + 10, (T + B) / 2, B].map(y => <line key={y} x1={L} x2={R} y1={y} y2={y} stroke="#E4E1DA" strokeDasharray={y === B ? '' : '3 4'} />)}
+      {!compact && bars.map((b, i) => <rect key={i} className="dot" style={{ animationDelay: 0.2 + i * 0.12 + 's' }} x={b.x} y={B - b.h} width="14" height={b.h} rx="3" fill="#E8F5EF" />)}
+      <path d={area} fill={compact ? 'url(#gAreaC)' : 'url(#gArea)'} className="dot" style={{ animationDelay: '.9s' }} />
+      <path className="ln" pathLength="1" d={line} stroke="#047857" strokeWidth={compact ? 5 : 3} strokeLinecap="round" strokeLinejoin="round" />
+      <circle className="pulse" cx={end[0]} cy={end[1]} r={compact ? 9 : 6} fill="#047857" />
+      <circle className="dot" cx={end[0]} cy={end[1]} r={compact ? 9 : 6} fill="#047857" stroke="#FFFFFF" strokeWidth="2.5" />
+      {!compact && <text x={L} y={H - 2} fontSize="9" fill="#8A857E" fontFamily="Manrope, sans-serif">dnes</text>}
+      {!compact && <text x={R} y={H - 2} fontSize="9" fill="#047857" fontWeight="700" textAnchor="end" fontFamily="Manrope, sans-serif">poptávky po spuštění</text>}
+    </svg>
+  );
+}
+
+/* Desítky cest se sbíhají do jednoho kroku: filozofie webu v jednom obrázku. */
+function PathsArt({ className = '' }) {
+  const wander = [
+    'M4 18 C 40 0, 58 58, 30 66 S 78 118, 128 66',
+    'M4 56 C 34 92, 66 18, 88 48 S 104 84, 128 66',
+    'M4 104 C 52 128, 36 36, 80 90 S 112 58, 128 66',
+    'M4 38 C 22 62, 64 112, 70 70 S 100 36, 128 66',
+    'M4 80 C 26 50, 46 124, 62 96 S 96 102, 128 66'
+  ];
+  return (
+    <svg className={'draw-now ' + className} viewBox="0 0 240 132" fill="none" role="img" aria-label="Desítky cest se sbíhají do jednoho jasného kroku">
+      {wander.map((d, i) => <path key={i} className="ln" pathLength="1" d={d} stroke="#C9C4BC" strokeWidth="1.4" strokeLinecap="round" />)}
+      <path className="ln late" pathLength="1" d="M128 66 H 222" stroke="#047857" strokeWidth="3" strokeLinecap="round" />
+      <circle className="dot" cx="226" cy="66" r="7" fill="#047857" />
+      <circle className="dot" cx="226" cy="66" r="2.6" fill="#FFFFFF" />
+      <text x="4" y="128" fontSize="9" fill="#8A857E" fontFamily="Manrope, sans-serif">desítky stránek</text>
+      <text x="236" y="92" fontSize="9" fill="#047857" fontWeight="700" textAnchor="end" fontFamily="Manrope, sans-serif">jeden krok</text>
+    </svg>
+  );
+}
+
+/* Audit: náhled webu s označenými místy, kde utíkají poptávky. */
+function AuditArt() {
+  const spots = [[92, 74, '1'], [238, 128, '2'], [140, 184, '3']];
+  return (
+    <svg className="draw w-full max-w-[420px]" viewBox="0 0 320 230" fill="none" role="img" aria-label="Náhled webu se třemi označenými místy, kde odchází návštěvníci">
+      <rect x="1" y="1" width="318" height="228" rx="14" fill="#FFFFFF" stroke="#E4E1DA" />
+      <path d="M1 15 a14 14 0 0 1 14 -14 h290 a14 14 0 0 1 14 14 v19 h-318 z" fill="#F3F1EC" />
+      {[18, 30, 42].map(x => <circle key={x} cx={x} cy="18" r="3.5" fill="#D6D2CA" />)}
+      <rect x="66" y="10" width="190" height="16" rx="8" fill="#FFFFFF" stroke="#E4E1DA" />
+      <text x="161" y="21.5" fontSize="8.5" fill="#57534E" textAnchor="middle" fontFamily="Manrope, sans-serif">vas-web.cz</text>
+      <rect x="22" y="54" width="150" height="12" rx="3" fill="#E7E4DE" />
+      <rect x="22" y="72" width="110" height="12" rx="3" fill="#E7E4DE" />
+      <rect x="22" y="96" width="176" height="6" rx="3" fill="#EFEDE8" />
+      <rect x="22" y="108" width="160" height="6" rx="3" fill="#EFEDE8" />
+      <rect x="22" y="128" width="64" height="18" rx="5" fill="#D6D2CA" />
+      <rect x="210" y="54" width="88" height="92" rx="8" fill="#F3F1EC" />
+      <rect x="22" y="166" width="84" height="44" rx="6" fill="#F3F1EC" />
+      <rect x="118" y="166" width="84" height="44" rx="6" fill="#F3F1EC" />
+      <rect x="214" y="166" width="84" height="44" rx="6" fill="#F3F1EC" />
+      {spots.map(([x, y, n], i) => (
+        <g key={n}>
+          <circle className="pulse" cx={x} cy={y} r="10" fill="#9F2D1F" style={{ animationDelay: i * 0.6 + 's' }} />
+          <circle className="dot" cx={x} cy={y} r="10" fill="#9F2D1F" style={{ animationDelay: 0.3 + i * 0.25 + 's' }} />
+          <text x={x} y={y + 3.5} fontSize="10" fontWeight="700" fill="#FFFFFF" textAnchor="middle" fontFamily="Manrope, sans-serif">{n}</text>
+        </g>
+      ))}
+      <circle className="ln" pathLength="1" cx="252" cy="176" r="26" stroke="#047857" strokeWidth="3.5" fill="none" />
+      <path className="ln late" pathLength="1" d="M271 195 L 296 220" stroke="#047857" strokeWidth="5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/* Před: bloudění se slepými uličkami. Po: přímá cesta k akci. Karty zároveň přepínají telefon. */
+function StateCard({ kind, active, onClick }) {
+  const before = kind === 'pred';
+  return (
+    <button type="button" onClick={onClick} aria-pressed={active}
+      className={'draw w-full max-w-[240px] text-left rounded-[10px] sm:rounded-[14px] border p-2 sm:p-5 min-w-0 transition-colors ' + (active ? (before ? 'border-ink bg-paper' : 'border-forest bg-mist') : 'border-rule bg-paper opacity-70 hover:opacity-100')}>
+      <svg viewBox="0 0 200 110" className="w-full" fill="none" aria-hidden="true">
+        {before ? (<>
+          <path className="ln" pathLength="1" d="M10 90 H 50 V 30 H 90 V 70 H 70 M90 30 H 130 V 85 H 105 M130 55 H 165 V 20 H 145" stroke="#B8B3AA" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="10" cy="90" r="5" fill="#111111" />
+          <g stroke="#9F2D1F" strokeWidth="2.2" strokeLinecap="round"><path d="M66 66 l8 8 M74 66 l-8 8" /><path d="M101 81 l8 8 M109 81 l-8 8" /><path d="M141 16 l8 8 M149 16 l-8 8" /></g>
+          <circle cx="188" cy="90" r="6" stroke="#C9C4BC" strokeWidth="2" strokeDasharray="3 3" />
+        </>) : (<>
+          <path className="ln" pathLength="1" d="M10 90 C 60 90, 70 55, 100 55 S 150 22, 186 22" stroke="#047857" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="10" cy="90" r="5" fill="#111111" />
+          {[[58, 84], [100, 55], [146, 30]].map(([x, y]) => <circle key={x} className="dot" cx={x} cy={y} r="4" fill="#FFFFFF" stroke="#047857" strokeWidth="2" />)}
+          <circle className="dot" cx="188" cy="22" r="8" fill="#047857" />
+          <path className="dot" d="M184 22 l3 3 l5 -6" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </>)}
+      </svg>
+      <span className={'mt-1.5 sm:mt-3 block text-[13px] sm:text-[16px] font-bold ' + (before ? '' : 'text-forest')}>{before ? 'Před' : 'Po'}</span>
+      <span className="hidden sm:block text-[14px] text-stone leading-snug">{before ? 'Člověk hledá sám a končí ve slepých uličkách.' : 'Tři otázky, jasný výsledek, jeden krok k akci.'}</span>
+    </button>
+  );
+}
+
+/* ================= Rozcestník ================= */
+function CountUp({ value }) {
+  const [shown, setShown] = useState(value);
+  const from = useRef(value);
+  useEffect(() => {
+    if (reduced()) { setShown(value); from.current = value; return; }
+    const start = performance.now(), a = from.current, b = value;
+    let raf;
+    const tick = t => {
+      const k = Math.min(1, (t - start) / 450);
+      const e = 1 - Math.pow(1 - k, 3);
+      setShown(Math.round(a + (b - a) * e));
+      if (k < 1) raf = requestAnimationFrame(tick); else from.current = b;
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return <>{shown}</>;
+}
+function buzz() { try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} }
+
+function Analyzing() {
+  const items = ['Skládám souvislosti z vašich odpovědí', 'Vybírám směr řešení', 'Připravuji audit na míru'];
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const ts = items.map((_, i) => setTimeout(() => setN(i + 1), 280 + i * 330));
+    return () => ts.forEach(clearTimeout);
+  }, []);
+  return (
+    <div className="in-up py-6 sm:py-10" role="status" aria-live="polite">
+      <div className="h-[6px] rounded-full shimmer max-w-sm"></div>
+      <ul className="mt-6 grid gap-3">
+        {items.map((t, i) => (
+          <li key={t} className={'flex items-center gap-3 text-[16px] ' + (i < n ? 'text-ink' : 'text-faint')}>
+            <span className={'w-6 h-6 rounded-full grid place-items-center shrink-0 transition-colors ' + (i < n ? 'bg-forest text-white' : 'border border-rule')}>
+              {i < n && <Tick className="pop" />}
+            </span>
+            <span className={i < n ? 'tick-in' : ''}>{t}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Rozcestnik() {
+  const [answers, setAnswers] = useState({});
+  const [step, setStep] = useState(0);
+  const [dir, setDir] = useState('r');
+  const [runId, setRunId] = useState(0);
+  const [analyzing, setAnalyzing] = useState(false);
+  const panelRef = useRef(null);
+  const pillsRef = useRef(null);
+  const touch = useRef(null);
+  const timer = useRef(null);
+  const total = QUESTIONS.length;
+  const done = step === total;
+  const result = useMemo(() => (done ? diagnose(answers) : null), [done, answers]);
+  const firstOpen = QUESTIONS.findIndex(q => !answers[q.id]);
+  const maxReach = firstOpen === -1 ? total : firstOpen;
+
+  function keepInView() {
+    const el = panelRef.current; if (!el) return;
+    const top = el.getBoundingClientRect().top;
+    if (top < 0 || top > window.innerHeight * 0.6) el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+  }
+  function showResult() {
+    setAnalyzing(true); setDir('r');
+    requestAnimationFrame(keepInView);
+    timer.current = setTimeout(() => { setAnalyzing(false); setStep(total); requestAnimationFrame(keepInView); }, reduced() ? 0 : 1350);
+  }
+  function go(n) {
+    clearTimeout(timer.current);
+    if (n < 0 || n > maxReach) return;
+    setAnalyzing(false);
+    if (n === total && step === total - 1) { showResult(); return; }
+    setDir(n >= step ? 'r' : 'l');
+    setStep(n);
+    requestAnimationFrame(keepInView);
+  }
+  function choose(id, v) {
+    buzz();
+    setAnswers(prev => ({ ...prev, [id]: v }));
+    clearTimeout(timer.current);
+    const last = step === total - 1;
+    timer.current = setTimeout(() => {
+      if (last) { showResult(); return; }
+      setDir('r'); setStep(s => Math.min(s + 1, total)); requestAnimationFrame(keepInView);
+    }, 320);
+  }
+  function onTouchStart(e) { const t = e.touches[0]; touch.current = { x: t.clientX, y: t.clientY }; }
+  function onTouchEnd(e) {
+    if (!touch.current || analyzing) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touch.current.x, dy = t.clientY - touch.current.y;
+    touch.current = null;
+    if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
+    if (dx > 0 && step > 0) { buzz(); go(step - 1); }
+    if (dx < 0 && step < total && answers[QUESTIONS[step].id]) { buzz(); go(step + 1); }
+  }
+  useEffect(() => {
+    const box = pillsRef.current; if (!box) return;
+    const cur = box.querySelector('[aria-current="step"]');
+    if (cur) box.scrollTo({ left: cur.offsetLeft - 8, behavior: reduced() ? 'auto' : 'smooth' });
+  }, [step]);
+  function restart() {
+    clearTimeout(timer.current);
+    setAnalyzing(false);
+    setAnswers({}); setDir('l'); setStep(0); setRunId(r => r + 1);
+    requestAnimationFrame(keepInView);
+  }
+
+  const q = QUESTIONS[Math.min(step, total - 1)];
+  const answeredPct = Math.round((QUESTIONS.filter(x => answers[x.id]).length / total) * 100);
+  const progress = answeredPct;
+
+  return (
+    <div ref={panelRef} id="rozcestnik" className="relative bg-paper border border-rule rounded-[18px] overflow-hidden scroll-mt-20 shadow-[0_30px_70px_-40px_rgba(4,120,87,.45)]">
+      {/* Ukazatel kroku */}
+      <div className="px-4 sm:px-10 pt-3 sm:pt-6">
+        <div className="flex items-center justify-between gap-3 text-[13px] sm:text-[14px]">
+          <ol ref={pillsRef} className="flex items-center gap-0.5 sm:gap-2 min-w-0 overflow-x-auto [scrollbar-width:none]" aria-label="Kroky rozcestníku">
+            {[...QUESTIONS.map(x => x.label), 'Výsledek'].map((l, i) => {
+              const current = i === step, reachable = i <= maxReach;
+              return (
+                <li key={l} className={i === total ? 'hidden sm:block' : ''}>
+                  <button type="button" disabled={!reachable} onClick={() => go(i)} aria-current={current ? 'step' : undefined}
+                    className={'tap min-h-[34px] px-2 sm:px-3 rounded-full whitespace-nowrap transition-colors ' + (current ? 'bg-ink text-white' : reachable ? 'text-ink hover:bg-ivory' : 'text-faint cursor-default')}>
+                    {l}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+          <span className="text-ink font-medium num shrink-0" aria-live="polite"><CountUp value={analyzing || done ? 100 : answeredPct} /> %<span className="hidden sm:inline font-sans font-normal text-stone"> hotovo</span></span>
+        </div>
+        <div className="mt-3 sm:mt-4 h-[3px] rounded-full bg-rule" aria-hidden="true"><div className="bar relative h-full rounded-full bg-forest" style={{ width: (analyzing || done ? 100 : progress) + '%' }}>{progress > 0 && <span className="absolute -right-[4px] -top-[3px] w-[9px] h-[9px] rounded-full bg-forest ring-4 ring-mist"></span>}</div></div>
+      </div>
+
+      <div className="px-4 sm:px-10 pt-4 sm:pt-7 pb-4 sm:pb-8" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+        {analyzing && <Analyzing />}
+
+        {!done && !analyzing && (
+          <div key={'q' + step + '-' + runId} className={dir === 'r' ? 'in-r' : 'in-l'}>
+            <h2 className="display text-[21px] sm:text-[32px] leading-[1.15] max-w-3xl">{q.q}</h2>
+            <div className={'stagger mt-3 sm:mt-6 grid gap-2 sm:gap-3 ' + (q.options.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2')} role="radiogroup" aria-label={q.q}>
+              {q.options.map(o => {
+                const sel = answers[q.id] === o.v;
+                return (
+                  <button key={o.v} type="button" role="radio" aria-checked={sel} onClick={() => choose(q.id, o.v)}
+                    className={'tap lift min-h-[56px] sm:min-h-[68px] text-left rounded-[12px] border px-4 sm:px-5 py-2.5 sm:py-4 flex items-start gap-3 sm:gap-4 transition-colors ' + (sel ? 'border-forest bg-mist' : 'border-rule hover:border-[#B8B3AA] bg-paper')}>
+                    <span className={'mt-1 shrink-0 w-5 h-5 rounded-full border grid place-items-center transition-colors ' + (sel ? 'border-forest bg-forest' : 'border-[#B8B3AA]')}>
+                      {sel && <span className="pop w-2 h-2 rounded-full bg-white"></span>}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[16px] sm:text-[17px] leading-snug font-medium">{o.t}</span>
+                      {o.d && <span className="block mt-0.5 text-[13px] sm:text-[15px] leading-snug text-stone">{o.d}</span>}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="mt-3 sm:mt-6 pt-3 sm:pt-5 border-t border-rule flex items-center justify-between gap-4">
+              <button type="button" onClick={() => go(step - 1)} disabled={step === 0}
+                className="tap min-h-[48px] px-1 inline-flex items-center gap-2 font-medium text-ink disabled:text-[#C9C4BC] disabled:cursor-default"><Arrow left /> Zpět</button>
+              <button type="button" onClick={() => go(step + 1)} disabled={!answers[q.id]}
+                className="tap min-h-[48px] rounded-[10px] px-6 inline-flex items-center gap-2 font-medium bg-ink text-white disabled:bg-[#E7E4DE] disabled:text-faint disabled:cursor-default transition-colors">
+                {step === total - 1 ? 'Zobrazit výsledek' : 'Další'} <Arrow />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {done && !analyzing && result && (
+          <div key={'res-' + runId} className="in-r">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <h2 className="display text-[26px] sm:text-[38px] leading-[1.08]">Tady vám web brzdí obrat</h2>
+              <div className="flex gap-6 text-[15px]">
+                <button type="button" onClick={() => go(total - 1)} className="font-medium inline-flex items-center gap-2 min-h-[44px]"><Arrow left /> Zpět</button>
+                <button type="button" onClick={restart} className="text-forest underline underline-offset-4 decoration-1 min-h-[44px]">Začít znovu</button>
+              </div>
+            </div>
+
+            {/* Rekapitulace voleb */}
+            <dl className="mt-5 grid grid-cols-2 lg:grid-cols-4 rounded-[12px] border border-rule overflow-hidden" aria-label="Vaše odpovědi">
+              {QUESTIONS.map((x, i) => (
+                <div key={x.id} className={'min-w-0 p-3.5 sm:p-4 bg-ivory flex flex-col gap-1 ' + (i % 2 ? 'border-l border-rule ' : '') + (i >= 2 ? 'border-t border-rule lg:border-t-0 ' : '') + (i === 2 ? 'lg:border-l ' : '')}>
+                  <dt className="flex items-center justify-between gap-2 text-[13px] text-stone">
+                    <span>{x.label}</span>
+                    <button type="button" onClick={() => go(i)} className="text-forest hover:underline underline-offset-4" aria-label={'Změnit odpověď: ' + x.label}>Změnit</button>
+                  </dt>
+                  <dd className="flex gap-2 text-[14px] sm:text-[15px] font-semibold leading-snug"><Tick className="shrink-0 mt-[3px] text-forest" /><span>{x.options.find(o => o.v === answers[x.id]).t}</span></dd>
+                </div>
+              ))}
+            </dl>
+
+            {/* Souvislosti */}
+            <ol className={'stagger mt-8 grid gap-px bg-rule border border-rule rounded-[12px] overflow-hidden ' + (result.connections.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2')}>
+              {result.connections.map((c, i) => (
+                <li key={i} className="bg-paper p-5 sm:p-6 flex flex-col min-w-0">
+                  <span className="display text-[28px] leading-none text-forest num">{i + 1}</span>
+                  <h3 className="mt-3 text-[18px] font-bold leading-snug">{c.title}</h3>
+                  <p className="mt-2 text-[15px] text-stone leading-relaxed">{c.body}</p>
+                  <p className="mt-auto pt-4 text-[13px] text-alert font-semibold">Utíká: {c.leak}</p>
+                </li>
+              ))}
+            </ol>
+
+            {/* Navržený směr řešení */}
+            <div className="mt-12 pt-8 border-t border-rule">
+              <h3 className="display text-[24px] sm:text-[32px] leading-[1.1]">Navržený směr řešení</h3>
+              <p className="mt-2 text-stone max-w-2xl">Postavený na vašich odpovědích a s jediným cílem: aby z lidí, kteří už na web chodí, bylo víc poptávek a objednávek. Cenu stanovíme individuálně podle rozsahu.</p>
+              <ol className="stagger mt-6 grid gap-3">
+                {result.recommended.map((d, i) => (
+                  <li key={d.id} className={'rounded-[12px] p-5 sm:p-7 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-10 ' + (i === 0 ? 'bg-forest text-white' : 'bg-mist')}>
+                    <div className="min-w-0">
+                      <p className={'text-[13px] font-semibold ' + (i === 0 ? 'text-white/70' : 'text-forest')}>{i === 0 ? 'Hlavní krok' : 'Navazuje'}</p>
+                      <h4 className="mt-1 text-[19px] sm:text-[21px] font-bold leading-snug">{d.name}</h4>
+                      <p className={'mt-2 text-[15px] leading-relaxed ' + (i === 0 ? 'text-white' : 'text-ink')}>{d.why}</p>
+                      <p className={'mt-3 text-[14px] leading-relaxed ' + (i === 0 ? 'text-white/75' : 'text-stone')}>{d.text}</p>
+                    </div>
+                    <div className="min-w-0">
+                      <p className={'text-[13px] font-semibold ' + (i === 0 ? 'text-white/70' : 'text-stone')}>Co konkrétně uděláme</p>
+                      <ol className="mt-3 grid gap-3">
+                        {d.steps.map((st, k) => (
+                          <li key={k} className={'grid grid-cols-[28px_1fr] gap-3 pt-3 border-t ' + (i === 0 ? 'border-white/20' : 'border-[#C9E7D9]')}>
+                            <span className={'w-7 h-7 rounded-full grid place-items-center text-[13px] font-bold num ' + (i === 0 ? 'bg-white text-forest' : 'bg-forest text-white')}>{k + 1}</span>
+                            <span className="text-[15px] leading-relaxed">{st}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              {result.later.length > 0 && <p className="mt-4 text-[14px] text-stone">Později můžeme navázat: {result.later.join(', ')}.</p>}
+            </div>
+
+            {/* Služby, které k odpovědím sedí */}
+            <div className="mt-12 pt-8 border-t border-rule">
+              <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+                <h3 className="display text-[24px] sm:text-[32px] leading-[1.1]">Co pro vás konkrétně uděláme</h3>
+                <button type="button" onClick={() => goTo('sluzby')} className="text-[15px] text-forest underline underline-offset-4 decoration-1 py-1">Všechny služby</button>
+              </div>
+              <p className="mt-2 text-stone max-w-2xl">Služby, které podle vašich odpovědí dávají největší smysl. V auditu je projdeme a řekneme, čím začít.</p>
+              <ul className="stagger mt-6 grid gap-3 sm:grid-cols-2">
+                {result.services.map(sv => (
+                  <li key={sv.t} className={'rounded-[12px] border p-4 sm:p-5 flex gap-3 ' + (sv.t === BESTSELLER ? 'border-forest/40 bg-mist/70' : 'border-rule bg-paper')}>
+                    <Tick className="shrink-0 mt-1 text-forest" />
+                    <div className="min-w-0">
+                      <p className="text-[12px] font-semibold text-stone">{sv.pillar}</p>
+                      <p className="mt-0.5 font-semibold text-[16px] leading-snug">{sv.t}{sv.t === BESTSELLER && <span className="ml-2 align-middle inline-block rounded-full bg-forest text-white text-[11px] font-bold px-2 py-0.5">Bestseller</span>}</p>
+                      <p className="mt-1 text-stone text-[14px] leading-relaxed">{sv.d}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Audit + formulář */}
+            <div id="audit" className="mt-12 pt-8 border-t border-rule grid gap-10 lg:grid-cols-[1fr_1.15fr] scroll-mt-20">
+              <div className="min-w-0">
+                <h3 className="display text-[24px] sm:text-[32px] leading-[1.1]">Ukážeme vám to naživo na vašem webu</h3>
+                <p className="mt-4 text-stone max-w-md">Podívám se na Váš současný web optikou toho, co jste teď naklikali. Na krátkém hovoru ukážu místa, kde ztrácíte poptávky nebo objednávky a rovnou navrhnu konkrétní směr na míru pro Váš byznys.</p>
+                <ul className="mt-6 grid gap-2.5 text-[15px]">
+                  {['Audit zdarma a bez závazků', 'Web projdeme předem na mobilu i na počítači', 'Probereme: ' + result.picked.join(', '), 'Cenu řekneme až podle skutečného rozsahu'].map(t => (
+                    <li key={t} className="flex gap-3"><Tick className="shrink-0 mt-1 text-forest" /><span>{t}</span></li>
+                  ))}
+                </ul>
+              </div>
+              <AuditForm key={runId} summary={result.picked.join(', ') + ' | Služby: ' + result.services.map(x => x.t).join(', ')} onRestart={restart} />
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Ticker() {
+  const items = ['Kliniky', 'Odborné služby', 'E-shopy', 'B2B firmy', 'Lokální provozovny', 'Řemesla a montáže', 'Studia a salony', 'Výroba na zakázku'];
+  const row = [...items, ...items];
+  return (
+    <div className="marquee-wrap border-t border-rule bg-ivory overflow-hidden py-4 sm:py-5" aria-label={'Pro koho: ' + items.join(', ')}>
+      <div className="marquee flex w-max gap-8 sm:gap-12 whitespace-nowrap text-[15px] sm:text-[17px] font-semibold text-stone" aria-hidden="true">
+        {row.map((t, i) => (<span key={i} className="inline-flex items-center gap-8 sm:gap-12">{t}<span className="text-forest text-[12px]">●</span></span>))}
+      </div>
+    </div>
+  );
+}
+
+function AuditSection() {
+  return (
+    <section id="audit-zdarma" className="relative overflow-hidden text-white scroll-mt-20" style={{ background: 'linear-gradient(135deg, rgba(6,78,59,.97), rgba(3,40,31,.99))' }}>
+      <div aria-hidden="true" className="blob blob-b" style={{ width: 520, height: 520, right: '-10%', bottom: '-40%', background: 'radial-gradient(circle, rgba(4,120,87,.35), rgba(4,120,87,0) 70%)' }}></div>
+      <Reveal className="wrap relative py-16 sm:py-24 grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start">
+        <div className="min-w-0">
+          <h2 className="display text-[32px] sm:text-[46px] leading-[1.05]">Audit na míru pro Váš web zdarma</h2>
+          <p className="mt-4 text-white/80 text-[17px] max-w-md">Podívám se na Váš současný web optikou moderního zákazníka. Na krátkém hovoru ukážu místa, kde ztrácíte poptávky nebo objednávky a rovnou navrhnu konkrétní směr na míru pro Váš byznys.</p>
+          <div className="mt-6 flex items-center gap-4 sm:gap-6">
+            <ul className="grid gap-2.5 text-[15px] flex-1 min-w-0">
+              {['Zdarma a bez závazků', 'Web projdeme na mobilu i na počítači', 'Cenu případné spolupráce řekneme až podle skutečného rozsahu'].map(t => (
+                <li key={t} className="flex gap-3"><Tick className="shrink-0 mt-1 text-[#6EE7B7]" /><span>{t}</span></li>
+              ))}
+            </ul>
+            <div className="shrink-0 w-[120px] sm:w-[200px] lg:w-[190px]"><AuditArt /></div>
+          </div>
+        </div>
+        <div className="min-w-0 rounded-[16px] bg-white/[.93] backdrop-blur text-ink p-5 sm:p-8 ring-1 ring-white/40 shadow-[0_30px_60px_-30px_rgba(0,0,0,.6)]">
+          <AuditForm p="b" />
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
+/* ================= Před a Po ================= */
+const COMPARE = [
+  ['První obrazovka', 'Pozdrav a obecné představení firmy', 'Jasný slib a hned první krok rozcestníku'],
+  ['Cesta k akci', 'Menu s desítkami odkazů, člověk hledá sám', 'Jeden plynulý tok: otázka, výsledek, akce'],
+  ['Opakované dotazy', 'Řeší se telefonem, e-mailem a na recepci', 'Odpovědi a třídění přímo v rozcestníku'],
+  ['Výběr a hodnota', 'Zákazník volí nejmenší variantu podle ceny', 'Doporučený směr a navazující nabídka'],
+  ['Kontakt', 'Obecný formulář „napište nám“ bez kontextu', 'Krátký formulář, který už zná situaci zájemce'],
+  ['Mobil', 'Drobné odkazy, dlouhé odstavce, zdlouhavé rolování', 'Velká tlačítka na dosah palce, krátké bloky textu']
+];
+
+function Phone({ after }) {
+  return (
+    <div className="mx-auto w-[280px] max-w-none rounded-[38px] border border-[#2A2A2A] bg-[#111] p-[9px]">
+      <div className="relative rounded-[30px] bg-paper overflow-hidden" style={{ aspectRatio: '9 / 18.5', maxWidth: '100%' }}>
+        <div className="absolute left-1/2 -translate-x-1/2 top-[10px] w-[86px] h-[25px] rounded-full bg-[#0A0A0A] z-10 flex items-center justify-end pr-[9px]" aria-hidden="true">
+          <span className="w-[9px] h-[9px] rounded-full bg-[#1C2230] ring-1 ring-[#2A3245]"></span>
+        </div>
+        {after ? (
+          <div key="a" className="in-up h-full flex flex-col px-5 pt-12 pb-5 text-[12px]">
+            <span className="font-semibold text-[12px] tracking-[0.12em]">VÁŠ PODNIK</span>
+            <p className="display mt-4 text-[22px] leading-[1.1]">Najdeme pro vás správné řešení za minutu</p>
+            <div className="mt-4 h-[2px] bg-rule"><div className="h-full w-1/4 bg-forest"></div></div>
+            <p className="mt-4 font-medium text-[13px] leading-snug">Co právě řešíte?</p>
+            <div className="mt-3 grid gap-2">
+              {['Potřebuji poradit s výběrem', 'Chci rovnou termín', 'Mám dotaz k ceně'].map((t, i) => (
+                <div key={t} className={'rounded-[9px] border px-3 py-2.5 ' + (i === 0 ? 'border-forest bg-mist' : 'border-rule')}>{t}</div>
+              ))}
+            </div>
+            <div className="mt-auto rounded-[9px] bg-forest text-white text-center py-3 font-medium">Pokračovat</div>
+          </div>
+        ) : (
+          <div key="b" className="in-up h-full flex flex-col px-5 pt-12 pb-5 text-[12px]">
+            <div className="flex flex-wrap gap-x-2 gap-y-1 text-[10px] text-stone"><span>Úvod</span><span>O nás</span><span>Tým</span><span>Služby</span><span>Ceník</span><span>Galerie</span><span>Novinky</span><span>FAQ</span><span>Kontakt</span></div>
+            <div className="mt-4 h-24 rounded-md bg-[#EFEDE8]"></div>
+            <p className="mt-4 font-semibold text-[15px] leading-tight">Vítejte na našich stránkách</p>
+            <p className="mt-2 text-stone leading-snug">Jsme stabilní firma s dlouholetou tradicí. Nabízíme široké spektrum služeb a produktů s důrazem na kvalitu a individuální přístup ke každému zákazníkovi…</p>
+            <p className="mt-2 text-stone leading-snug">Naše historie sahá do roku…</p>
+            <span className="mt-auto text-[10px] text-stone underline">Kontaktujte nás</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function BeforeAfter() {
+  const [after, setAfter] = useState(true);
+  return (
+    <section id="pred-a-po" className="border-t border-rule">
+      <div className="wrap py-20 sm:py-28">
+        <h2 className="display text-[38px] sm:text-[54px] leading-[1.04] max-w-3xl">Před a Po</h2>
+        <p className="mt-4 text-stone text-lg max-w-xl">Stejný podnik, stejní návštěvníci. Rozdíl je v tom, jestli je web nechá bloudit, nebo je plynule dovede k akci.</p>
+        <div className="mt-10 mx-auto max-w-[280px] grid grid-cols-2 border border-rule rounded-[10px] p-1 bg-paper" role="tablist" aria-label="Přepnout Před a Po">
+          {[['Před', false], ['Po', true]].map(([l, v]) => (
+            <button key={l} type="button" role="tab" aria-selected={after === v} onClick={() => setAfter(v)}
+              className={'min-h-[44px] rounded-[7px] text-[15px] font-medium transition-colors ' + (after === v ? 'bg-ink text-white' : 'text-stone hover:text-ink')}>{l}</button>
+          ))}
+        </div>
+        <Reveal className="mt-6 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-6 lg:gap-10">
+          <div className="flex justify-end min-w-0"><StateCard kind="pred" active={!after} onClick={() => setAfter(false)} /></div>
+          <div className="phone-zoom"><Phone after={after} /></div>
+          <div className="flex justify-start min-w-0"><StateCard kind="po" active={after} onClick={() => setAfter(true)} /></div>
+        </Reveal>
+
+        <Reveal className="mt-16">
+          <div className="min-w-0">
+            <div className="hidden sm:grid grid-cols-[170px_1fr_1fr] gap-6 pb-3 border-b border-ink text-[14px] font-medium">
+              <span></span><span className={after ? 'text-faint' : ''}>Před</span><span className={after ? 'text-forest' : 'text-faint'}>Po</span>
+            </div>
+            <dl>
+              {COMPARE.map(([k, b, a]) => (
+                <div key={k} className="grid gap-2 sm:grid-cols-[170px_1fr_1fr] sm:gap-6 py-5 border-b border-rule">
+                  <dt className="font-semibold">{k}</dt>
+                  <dd className={'flex gap-2.5 text-[16px] transition-colors ' + (after ? 'text-faint' : 'text-ink')}><Cross className="shrink-0 mt-1.5" /><span><span className="sm:hidden font-medium">Před: </span>{b}</span></dd>
+                  <dd className={'flex gap-2.5 text-[16px] transition-colors ' + (after ? 'text-ink' : 'text-faint')}><Tick className={'shrink-0 mt-1 ' + (after ? 'text-forest' : '')} /><span><span className="sm:hidden font-medium">Po: </span>{a}</span></dd>
+                </div>
+              ))}
+            </dl>
+            <button type="button" onClick={() => goTo('rozcestnik')} className="mt-10 group min-h-[56px] px-7 rounded-[10px] bg-forest hover:bg-forestdeep text-white font-medium inline-flex items-center justify-center gap-3 transition-colors w-full sm:w-auto">
+              Projít rozcestník pro váš web <Arrow className="transition-transform group-hover:translate-x-1" />
+            </button>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* Co konkrétně řešíme: tři pilíře služeb */
+const ICONS = {
+  web: <><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 9h18M7 13h6M7 16h4" /></>,
+  ai: <><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" /><path d="M9 10h.01M12 10h.01M15 10h.01" /></>,
+  grow: <><path d="M4 19h16" /><path d="M5 15l4-4 3 3 7-7" /><path d="M15 7h4v4" /></>,
+};
+const SERVICES = [
+  { icon: 'web', title: 'Web, který prodává', lead: 'Základ všeho. Web, kde se zákazník rychle najde a bez bloudění udělá další krok.',
+    items: [
+      ['Konverzní web nebo rozcestník na míru', 'Místo desítek podstránek jedna plynulá cesta k poptávce, rezervaci nebo nákupu.'],
+      ['E-shop a snadný nákup', 'Jednoduchý košík, srozumitelné varianty, doprodej souvisejícího zboží a pokladna bez překážek.'],
+      ['Online rezervace a objednávky', 'Termíny, kapacity a platby přímo na webu, bez telefonování a přepisování.'],
+      ['Vícejazyčnost', 'Web v dalších jazycích včetně měn a lokálních detailů, aby se zahraniční zákazník cítil jako doma.'],
+    ] },
+  { icon: 'ai', title: 'Asistence a automatizace', lead: 'Méně opakovaných dotazů a ruční práce. Tým se může věnovat tomu, co umí nejlépe.',
+    items: [
+      ['AI asistent na webu', 'Odpovídá zákazníkům nonstop podle vašich informací, doporučí produkt nebo službu a předá poptávku.'],
+      ['Online recepce', 'Asistent, který vyřídí časté dotazy, domluví termín a do kalendáře zapíše jen hotové věci.'],
+      ['Automatizace provozu', 'Poptávky rovnou do tabulky nebo CRM, automatické potvrzení, připomínky, faktury a navazující e-maily.'],
+      ['Propojení nástrojů, které už používáte', 'Web, e-mail, kalendář, sklad a účetnictví spolu mluví, místo aby se data přepisovala ručně.'],
+    ] },
+  { icon: 'grow', title: 'Růst a péče po spuštění', lead: 'Spuštěním to nekončí. Web dál ladíme podle toho, jak se na něm lidé skutečně chovají.',
+    items: [
+      ['Měření a ladění konverze', 'Vidíte, kde lidé odcházejí a kolik z nich se ozve. Podle dat pak upravujeme texty i cestu.'],
+      ['Vyhledávání a Google profil', 'Rychlý web, správná struktura a firemní profil, aby vás zákazníci našli ve chvíli, kdy hledají.'],
+      ['Návratovost zákazníků', 'Navazující e-maily, recenze a připomenutí, aby se spokojený zákazník vracel a doporučoval vás.'],
+      ['Správa a rozvoj', 'Úpravy, nové nabídky a sezónní kampaně bez čekání. Jeden kontakt, který web zná.'],
+    ] },
+];
+function Services() {
+  return (
+    <section id="sluzby" className="border-t border-rule scroll-mt-20">
+      <div className="wrap py-20 sm:py-28">
+        <Reveal>
+          <h2 className="display text-[34px] sm:text-[50px] leading-[1.04] max-w-3xl">Co konkrétně <span className="mark-word mark-late">řešíme</span></h2>
+          <p className="mt-4 text-stone text-[17px] sm:text-lg leading-relaxed max-w-2xl">Vyšší konverze je výsledek. Cesta k ní se skládá z konkrétních věcí, které můžeme pro váš podnik udělat. Vybíráme jen ty, které dávají smysl právě u vás.</p>
+        </Reveal>
+        <Reveal className="mt-12">
+          <div className="relative overflow-hidden rounded-[20px] p-6 sm:p-10 text-white grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12" style={{ background: 'linear-gradient(135deg, rgba(6,78,59,.97), rgba(4,120,87,.92))' }}>
+            <div aria-hidden="true" className="absolute -right-24 -top-24 w-72 h-72 rounded-full" style={{ background: 'radial-gradient(circle, rgba(110,231,183,.35), rgba(110,231,183,0) 70%)' }}></div>
+            <div className="relative min-w-0">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 border border-white/25 px-3 py-1 text-[12px] font-bold tracking-[0.04em]">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+                Bestseller
+              </span>
+              <h3 className="mt-4 text-[26px] sm:text-[34px] font-bold tracking-[-0.03em] leading-[1.1]">Konverzní web s rozcestníkem na míru</h3>
+              <p className="mt-4 text-white/85 text-[16px] sm:text-[17px] leading-relaxed max-w-xl">Nejčastější začátek spolupráce. Místo vizitky s desítkami podstránek dostanete web, který zákazníka během pár kliknutí dovede od jeho problému k poptávce, rezervaci nebo nákupu.</p>
+              <div className="mt-7 flex flex-col sm:flex-row gap-3">
+                <button type="button" onClick={() => goTo('audit-zdarma', 'b-url')} className="group min-h-[52px] px-6 rounded-[10px] bg-white text-forestdeep hover:bg-mist font-semibold inline-flex items-center justify-center gap-2.5 transition-colors">
+                  Chci to pro svůj web <Arrow className="transition-transform group-hover:translate-x-1" />
+                </button>
+                <button type="button" onClick={() => goTo('rozcestnik')} className="min-h-[52px] px-6 rounded-[10px] border border-white/35 hover:border-white text-white font-medium inline-flex items-center justify-center transition-colors">
+                  Vyzkoušet rozcestník
+                </button>
+              </div>
+            </div>
+            <ul className="relative grid gap-3 self-center">
+              {['Rozcestník postavený na skutečných problémech vašich zákazníků', 'Texty a struktura psané pro poptávku, ne pro výplň', 'Navržené nejdřív pro mobil, rychlé a přehledné', 'Poptávky rovnou do e-mailu nebo vašich nástrojů', 'Měření od prvního dne, abyste viděl, co web přináší', 'Ladění po spuštění podle toho, jak se lidé na webu chovají'].map(t => (
+                <li key={t} className="flex gap-3 rounded-[12px] bg-white/10 border border-white/15 px-4 py-3 text-[15px] leading-snug backdrop-blur-sm">
+                  <Tick className="shrink-0 mt-0.5 text-[#A7F3D0]" /><span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+        <div className="mt-5 grid gap-4 sm:gap-5 lg:grid-cols-3">
+          {SERVICES.map((sv, i) => (
+            <Reveal key={sv.title} className="h-full">
+              <article className="lift h-full bg-paper border border-rule rounded-[18px] p-6 sm:p-7 flex flex-col">
+                <div className="flex items-center gap-3.5">
+                  <span className="grid place-items-center w-11 h-11 rounded-[12px] bg-mist text-forest shrink-0">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[sv.icon]}</svg>
+                  </span>
+                  <h3 className="text-[21px] font-bold tracking-[-0.02em] leading-tight">{sv.title}</h3>
+                </div>
+                <p className="mt-4 text-stone text-[16px] leading-relaxed">{sv.lead}</p>
+                <ul className="mt-5 border-t border-rule">
+                  {sv.items.map(([t, d]) => (
+                    <li key={t} className="flex gap-3 py-4 border-b border-rule last:border-b-0 last:pb-0">
+                      <Tick className="shrink-0 mt-1 text-forest" />
+                      <div className="min-w-0">
+                        <p className="font-semibold text-[16px] leading-snug">{t}{t === BESTSELLER && <span className="ml-2 align-middle inline-block rounded-full bg-forest text-white text-[11px] font-bold px-2 py-0.5">Bestseller</span>}</p>
+                        <p className="mt-1 text-stone text-[15px] leading-relaxed">{d}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="mt-8">
+          <div className="rounded-[18px] border border-rule bg-mist/60 p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
+            <p className="flex-1 text-[17px] leading-relaxed"><span className="font-bold">Nevíte, co z toho potřebujete?</span> <span className="text-stone">To je v pořádku. Projděte rozcestník a v bezplatném auditu vám řekneme, které kroky mají u vás největší smysl a co naopak řešit nemusíte.</span></p>
+            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+              <button type="button" onClick={() => goTo('rozcestnik')} className="group min-h-[52px] px-6 rounded-[10px] bg-forest hover:bg-forestdeep text-white font-medium inline-flex items-center justify-center gap-2.5 transition-colors">
+                Projít rozcestník <Arrow className="transition-transform group-hover:translate-x-1" />
+              </button>
+              <button type="button" onClick={() => goTo('audit-zdarma', 'b-url')} className="min-h-[52px] px-6 rounded-[10px] border border-ink/15 bg-paper hover:border-forest hover:text-forest font-medium inline-flex items-center justify-center transition-colors">
+                Rovnou na audit
+              </button>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* Filozofie a kdo za tím stojí */
+const PRINCIPLES = [
+  ['01', 'Žádné zbytečné proklikávání', 'Místo složitého webu vedeme návštěvníka jedním plynulým rozcestníkem rovnou k řešení, poptávce nebo nákupu.'],
+  ['02', 'Snadný nákup, který řeší problém', 'Když cesta k objednávce nebo poptávce dává smysl a jde hladce, zákazník neodchází. Dostane řešení svého problému, rád se vrací a přirozeně vás doporučuje dál.'],
+  ['03', 'Úroveň, která odpovídá vašemu podniku', 'Stavíme weby na míru pro zaběhnuté firmy, které už mají svůj provoz a potřebují, aby prezentace, asistence i obchodní logika držely krok s jejich reálnou kvalitou.'],
+];
+function About() {
+  return (
+    <section id="filozofie" className="border-t border-rule bg-paper scroll-mt-20">
+      <div className="wrap py-20 sm:py-28">
+        <Reveal>
+          <p className="text-[12px] sm:text-[13px] font-bold tracking-[0.14em] text-forest">FILOZOFIE &amp; KDO ZA TÍM STOJÍ</p>
+          <h2 className="display mt-4 text-[32px] sm:text-[46px] leading-[1.06] max-w-4xl">Nestavíme weby, na které se jen <span className="mark-word mark-late">hezky dívá</span>. Stavíme weby, které <span className="mark-word mark-late">posouvají byznys</span>.</h2>
+          <p className="mt-5 text-stone text-[17px] sm:text-lg leading-relaxed max-w-2xl">Většina firemních webů dnes funguje jen jako statická vizitka. Mají spoustu podstránek, kde se člověk ztrácí – jenže zákazník nechce bloudit. Chce rychle pochopit, že řešíte jeho problém, a snadno udělat další krok.</p>
+        </Reveal>
+        <div className="mt-12 grid gap-4 sm:gap-5 md:grid-cols-3">
+          {PRINCIPLES.map(([n, t, d], i) => (
+            <Reveal key={n} className="h-full">
+              <div className="lift h-full bg-ivory border border-rule rounded-[16px] p-6 sm:p-7" style={{ transitionDelay: (i * 0.08) + 's' }}>
+                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-mist text-forest text-[14px] font-bold">{n}</span>
+                <h3 className="mt-5 text-[20px] font-bold tracking-[-0.02em] leading-snug">{t}</h3>
+                <p className="mt-2.5 text-stone text-[16px] leading-relaxed">{d}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="mt-12">
+          <div className="rounded-[18px] border border-rule bg-ivory p-6 sm:p-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+            <div className="min-w-0">
+              <h3 className="text-[22px] sm:text-[26px] font-bold tracking-[-0.02em]">O nás</h3>
+              <p className="mt-3 text-[16px] sm:text-[17px] leading-relaxed max-w-3xl">Jsem majitelem a tvůrcem webu ateliermuller.cz, který slouží i jako živá ukázka našeho přístupu a e-shopového prostředí. Společně děláme weby na míru, které skutečně posouvají byznys na vyšší úroveň – tak, aby vám dělaly zákazníky, kteří se vrací a vaši službu nebo produkt doporučují díky snadnému nákupu, jenž vyřešil jejich problém.</p>
+            </div>
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
+              <a href="https://ateliermuller.cz" target="_blank" rel="noopener noreferrer" className="group min-h-[52px] px-6 rounded-[10px] bg-forest hover:bg-forestdeep text-white font-medium inline-flex items-center justify-center gap-2.5 transition-colors text-center sm:whitespace-nowrap">
+                Prohlédnout živou ukázku <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M5 11L11 5M6 5h5v5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+              </a>
+              <button type="button" onClick={() => goTo('rozcestnik')} className="group min-h-[52px] px-6 rounded-[10px] border border-ink/15 bg-paper hover:border-forest hover:text-forest font-medium inline-flex items-center justify-center gap-2.5 transition-colors text-center sm:whitespace-nowrap">
+                Projít rozcestník <Arrow className="transition-transform group-hover:translate-x-1" />
+              </button>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ================= Stránka ================= */
+function App() {
+  return (
+    <div className="min-h-screen">
+      <header className="sticky sticky-top z-50 bg-ivory/95 backdrop-blur border-b border-rule">
+        <div className="wrap h-14 sm:h-16 flex items-center">
+          <a href="#top" onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); }} className="text-[19px] font-bold tracking-[-0.02em] whitespace-nowrap">KonWeb</a>
+        </div>
+      </header>
+
+      <main id="top">
+        <section className="relative overflow-hidden">
+          <div aria-hidden="true" className="blob blob-a" style={{ width: '46vw', height: '46vw', maxWidth: 560, maxHeight: 560, right: '-12%', top: '-18%', background: 'radial-gradient(circle, rgba(4,120,87,.28), rgba(4,120,87,0) 70%)' }}></div>
+          <HeroChart />
+          <div aria-hidden="true" className="blob blob-b" style={{ width: '38vw', height: '38vw', maxWidth: 460, maxHeight: 460, left: '-14%', top: '30%', background: 'radial-gradient(circle, rgba(110,231,183,.6), rgba(110,231,183,0) 70%)' }}></div>
+          <div className="wrap relative pt-3 sm:pt-8 pb-16 sm:pb-24">
+            <div className="grid gap-2 sm:gap-4 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-14 lg:items-end mb-3 sm:mb-6">
+              <div className="min-w-0">
+                <h1 className="display text-[34px] leading-[1.04] sm:text-[50px] lg:text-[52px] sm:leading-[1] lg:whitespace-nowrap">Z vizitky na <span className="mark-word">výsledky</span>.</h1>
+                <p className="mt-1.5 sm:mt-2 text-[13px] sm:text-[14px] font-bold text-forest"><span id="hero-sub">Maximalizace konverze vašeho webu</span></p>
+              </div>
+              <p className="text-[16px] sm:text-[18px] lg:text-[16px] text-stone leading-snug sm:leading-relaxed max-w-[46ch]">Váš zákazník nepotřebuje proklikávat desítky stránek. Potřebuje se najít ve svém problému a potřebuje řešení.</p>
+                          </div>
+            <Rozcestnik />
+          </div>
+        </section>
+        <Ticker />
+        <AuditSection />
+        <BeforeAfter />
+        <Services />
+        <About />
+      </main>
+
+      <footer className="border-t border-rule">
+        <div className="wrap py-10 flex flex-wrap items-center justify-between gap-4 text-[15px] text-stone">
+          <span className="font-bold tracking-[-0.02em] text-ink">KonWeb</span>
+          <span>Konverzní rozcestníky a weby pro zaběhlé podniky</span>
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
