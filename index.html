@@ -1080,6 +1080,64 @@ function Services() {
   );
 }
 
+/* Ceník: tři úrovně spolupráce */
+const PRICING = [
+  { name: 'Základ', tag: 'Rozcestník a doladění vstupu', price: '25 000 – 40 000 Kč',
+    who: 'Web nepotřebujete překopat celý, ale něco na něm teď brzdí poptávky.',
+    items: ['Vyčištěná první obrazovka s jasným sdělením', 'Rozcestník, který zákazníka pošle správnou cestou', 'Opravené cesty k akci na mobilu', 'Doladění klíčových detailů, které brzdí poptávky'] },
+  { name: 'Konverzní balíček', tag: 'Celá cesta zákazníka na míru', price: '60 000 – 85 000 Kč', featured: true,
+    note: 'U rozsáhlejších oborů, například klinik a estetiky, od 80 000 Kč podle rozsahu.',
+    who: 'Chcete, aby web řešil celou cestu od prvního kliknutí až po poptávku.',
+    items: ['Promyšlený vstup a rozcestník na míru', 'Chytré formuláře a registrace s automatickými připomínkami', 'Sběr kontaktů nebo AI asistent', 'Měření konverzí, abyste viděli, co funguje'] },
+  { name: 'Komplexní systém', tag: 'Web na míru a automatizace', price: 'od 90 000 Kč',
+    who: 'Máte rozsáhlejší zadání, víc oborů nebo služeb a chcete web propojit s provozem.',
+    items: ['Web na míru s více sekcemi a službami', 'Hlubší automatizace komunikace se zákazníky', 'Přehledy pro vedení a obchodní tým', 'Propojení s nástroji, které už používáte'] },
+];
+function Pricing() {
+  return (
+    <section id="cenik" className="border-t border-rule scroll-mt-20">
+      <div className="wrap py-20 sm:py-28">
+        <Reveal>
+          <h2 className="display text-[34px] sm:text-[50px] leading-[1.04] max-w-3xl">Kolik to <span className="mark-word mark-late">stojí</span></h2>
+          <p className="mt-4 text-stone text-[17px] sm:text-lg leading-relaxed max-w-2xl">Tři úrovně spolupráce podle toho, kolik toho váš web potřebuje. Ceny jsou orientační. Přesnou částku vám řekneme po bezplatném auditu, kdy už víme, co u vás dává smysl.</p>
+        </Reveal>
+        <div className="mt-12 grid gap-4 sm:gap-5 lg:grid-cols-3 lg:items-stretch">
+          {PRICING.map(p => (
+            <Reveal key={p.name} className="h-full">
+              <article className={'lift h-full rounded-[18px] p-6 sm:p-7 flex flex-col ' + (p.featured ? 'text-white' : 'bg-paper border border-rule')}
+                style={p.featured ? { background: 'linear-gradient(135deg, rgba(6,78,59,.97), rgba(4,120,87,.92))' } : null}>
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-[22px] font-bold tracking-[-0.02em] leading-tight">{p.name}</h3>
+                  {p.featured && <span className="shrink-0 rounded-full bg-white/15 border border-white/25 px-3 py-1 text-[12px] font-bold tracking-[0.04em]">Doporučujeme</span>}
+                </div>
+                <p className={'mt-1 text-[15px] ' + (p.featured ? 'text-white/80' : 'text-stone')}>{p.tag}</p>
+                <p className="mt-6 text-[26px] sm:text-[28px] font-bold tracking-[-0.03em] leading-none whitespace-nowrap">{p.price}</p>
+                {p.note && <p className="mt-2 text-[13px] text-white/75 leading-snug">{p.note}</p>}
+                <p className={'mt-5 text-[16px] leading-relaxed ' + (p.featured ? 'text-white/90' : 'text-ink')}><span className="font-semibold">Pro koho: </span>{p.who}</p>
+                <ul className={'mt-5 border-t ' + (p.featured ? 'border-white/20' : 'border-rule')}>
+                  {p.items.map(t => (
+                    <li key={t} className={'flex gap-3 py-3 border-b last:border-b-0 ' + (p.featured ? 'border-white/20' : 'border-rule')}>
+                      <Tick className={'shrink-0 mt-1 ' + (p.featured ? 'text-white' : 'text-forest')} />
+                      <span className="text-[15px] leading-relaxed">{t}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-6">
+                <button type="button" onClick={() => goTo('audit-zdarma', 'b-url')}
+                  className={'w-full group min-h-[52px] px-5 rounded-[10px] text-[15px] font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2.5 transition-colors ' + (p.featured ? 'bg-white text-forestdeep hover:bg-mist' : 'border border-ink/15 bg-paper hover:border-forest hover:text-forest')}
+>
+                  Začít bezplatným auditem <Arrow className="transition-transform group-hover:translate-x-1" />
+                </button>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* Filozofie a kdo za tím stojí */
 const PRINCIPLES = [
   ['01', 'Žádné zbytečné proklikávání', 'Místo složitého webu vedeme návštěvníka jedním plynulým rozcestníkem rovnou k řešení, poptávce nebo nákupu.'],
@@ -1157,6 +1215,7 @@ function App() {
         <AuditSection />
         <BeforeAfter />
         <Services />
+        <Pricing />
         <About />
       </main>
 
