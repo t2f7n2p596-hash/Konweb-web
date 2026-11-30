@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Audit webu SSPŠ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="KonWeb audit webu ssps.cz: rozcestník pro uchazeče, rychlá cesta k návštěvě a přijímačkám nanečisto, AI asistent pro rodiče.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: jeden tok shora dolů. Verdikt → živá ukázka v telefonu → 3 propojené problémy → kalkulačka ztrát → balíčky → 15min hovor. Styl KonWeb: světlý editoriál, jediný akcent smaragd. */
+:root {
+  --bg: #FAF9F6; --paper: #FFFFFF; --ink: #111111; --stone: #57534E; --faint: #A8A29E;
+  --rule: #E4E1DA; --accent: #047857; --accent-deep: #065F46; --mist: #E8F5EF; --alert: #9F2D1F; --alert-mist: #F8EAE7;
+  --on-accent: #FFFFFF; --old-bg: #EDEBE6; --old-ink: #3F3A36;
+  color-scheme: light;
+  --font: Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1080px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { text-wrap: balance; margin: 0; letter-spacing: -0.03em; line-height: 1.1; }
+h1 { font-size: clamp(32px, 7vw, 54px); font-weight: 800; }
+h2 { font-size: clamp(26px, 5vw, 40px); font-weight: 700; }
+h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+p { margin: 0; }
+.muted { color: var(--stone); }
+.num { font-variant-numeric: tabular-nums; }
+section { padding-block: 56px; }
+section + section { border-top: 1px solid var(--rule); }
+.lead { font-size: 18px; color: var(--stone); max-width: 62ch; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tap { transition: transform .12s ease, background-color .2s, border-color .2s, color .2s; }
+.tap:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { .blob, *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* Lišta */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; }
+.brand { font-weight: 800; letter-spacing: -0.03em; font-size: 18px; }
+.brand span { color: var(--accent); }
+.bar-meta { font-size: 13px; color: var(--stone); text-align: right; line-height: 1.3; }
+.sample { background: var(--mist); color: var(--accent-deep); font-size: 13px; font-weight: 600; text-align: center; padding: 8px 16px; }
+
+/* Hero */
+.hero { padding-block: 40px 48px; }
+.hero-grid { display: grid; gap: 28px; }
+.client { font-size: 14px; color: var(--stone); font-weight: 600; }
+.client b { color: var(--ink); }
+.hero h1 { margin-top: 10px; }
+.hero .lead { margin-top: 16px; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; }
+.fact { background: var(--paper); padding: 16px 14px; min-width: 0; }
+.fact strong { display: block; font-size: clamp(24px, 5vw, 34px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
+.fact span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.35; color: var(--stone); }
+.facts-note { font-size: 12px; color: var(--faint); margin-top: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; padding: 0 24px; border-radius: 14px; border: 0; font-weight: 700; font-size: 17px; text-decoration: none; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-deep); }
+.btn-ghost { background: transparent; border: 1.5px solid var(--rule); color: var(--ink); }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.hero-ctas .btn { flex: 1 1 220px; }
+
+/* Ukázka */
+.demo-grid { display: grid; gap: 32px; margin-top: 28px; align-items: start; }
+.switch { display: inline-grid; grid-template-columns: 1fr 1fr; background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 4px; width: 100%; max-width: 360px; }
+.switch button { border: 0; background: transparent; min-height: 46px; border-radius: 10px; font-weight: 700; font-size: 15px; color: var(--stone); }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.switch button[data-mode="po"][aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.phone-col { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.phone { width: 100%; max-width: 340px; aspect-ratio: 340 / 660; border-radius: 42px; background: #0B0B0B; padding: 12px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); position: relative; }
+.screen { width: 100%; height: 100%; border-radius: 31px; overflow: hidden; position: relative; background: #fff; color: #111; font-size: 14px; line-height: 1.45; }
+.notch { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 92px; height: 24px; border-radius: 20px; background: #0B0B0B; z-index: 5; }
+.scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.scroll::-webkit-scrollbar { display: none; }
+
+/* Telefon: dnešní web (úmyslně neutrální, jen pro srovnání) */
+.old { background: #F3F1EC; color: #3F3A36; min-height: 100%; padding-top: 48px; }
+.old-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #fff; border-bottom: 1px solid #ddd; }
+.old-logo { font-weight: 700; font-size: 13px; color: #5d6b78; }
+.old-burger { width: 22px; height: 14px; border-top: 2px solid #777; border-bottom: 2px solid #777; position: relative; }
+.old-burger::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; border-top: 2px solid #777; }
+.old-slider { height: 150px; background: linear-gradient(135deg, #b9c6cf, #8fa3b0); display: flex; align-items: flex-end; padding: 12px; color: #fff; font-weight: 700; font-size: 15px; position: relative; }
+.old-dots { position: absolute; bottom: 8px; right: 12px; display: flex; gap: 4px; }
+.old-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.6); }
+.old-body { padding: 14px; display: grid; gap: 10px; font-size: 12.5px; }
+.old-body h4 { margin: 4px 0 0; font-size: 15px; color: #2f3a44; }
+.old-list { margin: 0; padding-left: 18px; }
+.old-foot { padding: 14px; font-size: 11px; color: #8a8580; border-top: 1px solid #ddd; }
+.old-link { color: #5d7fa0; text-decoration: underline; }
+.pin { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #9F2D1F; color: #fff; font-weight: 800; font-size: 13px; display: grid; place-items: center; box-shadow: 0 0 0 4px rgba(159,45,31,.22); z-index: 3; animation: pulse 2s infinite; border: 0; }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 4px rgba(159,45,31,.22); } 50% { box-shadow: 0 0 0 9px rgba(159,45,31,.08); } }
+.loader { position: absolute; inset: 0; background: #F3F1EC; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #6b6560; font-size: 13px; text-align: center; padding: 24px; }
+.loader-track { width: 70%; height: 5px; background: #ddd8d0; border-radius: 4px; overflow: hidden; }
+.loader-fill { height: 100%; width: 0; background: #9F2D1F; }
+.loader b { font-size: 28px; color: #3F3A36; font-variant-numeric: tabular-nums; }
+
+/* Telefon: návrh */
+.new { background: #FAF9F6; color: #111; min-height: 100%; padding-top: 48px; }
+.new-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; }
+.new-logo { font-weight: 800; font-size: 14px; letter-spacing: -0.02em; }
+.new-call { font-size: 12px; font-weight: 700; color: #047857; border: 1.5px solid #047857; border-radius: 99px; padding: 4px 10px; background: none; }
+.new-hero { padding: 6px 16px 14px; }
+.new-hero h5 { margin: 0; font-size: 23px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 800; }
+.new-hero p { margin-top: 8px; font-size: 13px; color: #57534E; }
+.trust { display: flex; gap: 8px; padding: 0 16px 12px; flex-wrap: wrap; }
+.trust span { font-size: 11px; font-weight: 700; background: #fff; border: 1px solid #E4E1DA; border-radius: 99px; padding: 4px 9px; }
+.guide { margin: 0 12px 16px; background: #fff; border: 1px solid #E4E1DA; border-radius: 20px; padding: 14px; }
+.g-prog { display: flex; gap: 4px; margin-bottom: 12px; }
+.g-prog i { flex: 1; height: 4px; border-radius: 4px; background: #E4E1DA; transition: background .3s; }
+.g-prog i.on { background: #047857; }
+.g-q { font-weight: 800; font-size: 16px; letter-spacing: -0.02em; line-height: 1.2; }
+.g-opts { display: grid; gap: 8px; margin-top: 12px; }
+.g-opt { text-align: left; border: 1.5px solid #E4E1DA; background: #FAF9F6; border-radius: 14px; padding: 12px; min-height: 48px; font-weight: 600; font-size: 14px; color: #111; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.g-opt:hover { border-color: #047857; }
+.g-opt small { color: #A8A29E; font-weight: 500; }
+.g-back { border: 0; background: none; color: #57534E; font-size: 12px; font-weight: 600; padding: 8px 0 0; }
+.g-res-tag { font-size: 11px; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: .06em; }
+.g-res h6 { margin: 6px 0 0; font-size: 18px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 800; }
+.g-res p { font-size: 12.5px; color: #57534E; margin-top: 6px; }
+.g-ther { display: flex; gap: 10px; align-items: center; margin-top: 12px; padding: 10px; background: #E8F5EF; border-radius: 12px; }
+.g-av { width: 38px; height: 38px; border-radius: 50%; background: #047857; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 13px; flex: none; }
+.g-ther b { display: block; font-size: 13px; }
+.g-ther span { font-size: 11.5px; color: #065F46; }
+.g-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.g-slot { border: 1.5px solid #E4E1DA; background: #fff; border-radius: 10px; padding: 8px 4px; font-size: 12px; font-weight: 700; line-height: 1.2; color: #111; }
+.g-slot small { display: block; font-weight: 500; color: #57534E; font-size: 10.5px; }
+.g-slot[aria-pressed="true"] { border-color: #047857; background: #047857; color: #fff; }
+.g-slot[aria-pressed="true"] small { color: #E8F5EF; }
+.g-cta { width: 100%; margin-top: 10px; min-height: 48px; border: 0; border-radius: 14px; background: #047857; color: #fff; font-weight: 800; font-size: 15px; }
+.g-cta:disabled { background: #A8A29E; }
+.g-done { text-align: center; padding: 10px 4px; }
+.g-check { width: 56px; height: 56px; border-radius: 50%; background: #047857; color: #fff; display: grid; place-items: center; margin: 4px auto 10px; animation: pop .4s cubic-bezier(.2,.9,.3,1.4) both; }
+@keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+.in { animation: inR .35s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes inR { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+.new-sec { padding: 0 16px 18px; font-size: 12.5px; color: #57534E; }
+.new-sec b { color: #111; display: block; font-size: 14px; margin-bottom: 4px; }
+
+/* Panel vedle telefonu */
+.side { display: grid; gap: 16px; min-width: 0; }
+.race { background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; padding: 20px; display: grid; gap: 14px; }
+.race-row { display: grid; gap: 6px; }
+.race-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; gap: 8px; }
+.race-top span:last-child { font-variant-numeric: tabular-nums; }
+.race-track { height: 10px; background: var(--old-bg); border-radius: 99px; overflow: hidden; }
+.race-fill { height: 100%; border-radius: 99px; transition: width .5s cubic-bezier(.2,.7,.2,1); }
+.race-old .race-fill { background: var(--alert); }
+.race-new .race-fill { background: var(--accent); }
+.race-note { font-size: 13px; color: var(--stone); }
+.hint { background: var(--mist); border-radius: 18px; padding: 18px 20px; font-size: 15px; color: var(--ink); }
+.hint b { color: var(--accent-deep); }
+.pinlist { display: grid; gap: 10px; }
+.pinitem { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
+.pinitem i { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--alert); color: var(--paper); font-style: normal; font-weight: 800; font-size: 12px; display: grid; place-items: center; margin-top: 2px; }
+
+/* Problémy */
+.chain { display: grid; gap: 0; margin-top: 28px; }
+.prob { background: var(--paper); border: 1px solid var(--rule); border-radius: 20px; padding: 22px; display: grid; gap: 14px; }
+.prob-head { display: flex; gap: 14px; align-items: flex-start; }
+.prob-n { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--alert-mist); color: var(--alert); font-weight: 800; display: grid; place-items: center; }
+.prob-cols { display: grid; gap: 12px; }
+.prob-cols div { min-width: 0; }
+.lbl { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin-bottom: 4px; }
+.prob-cols p { font-size: 15.5px; }
+.fix p { color: var(--accent-deep); font-weight: 600; }
+.link { display: flex; align-items: center; gap: 12px; padding: 12px 0 12px 17px; color: var(--alert); font-size: 14px; font-weight: 700; }
+.link::before { content: ""; width: 2px; height: 34px; background: repeating-linear-gradient(var(--alert) 0 4px, transparent 4px 8px); flex: none; }
+.sum { margin-top: 0; background: var(--alert-mist); border-radius: 20px; padding: 22px; }
+.sum h3 { color: var(--alert); }
+.sum p { margin-top: 8px; font-size: 16px; }
+
+/* Kalkulačka */
+.calc { display: grid; gap: 24px; margin-top: 28px; }
+.sliders { display: grid; gap: 22px; background: var(--paper); border: 1px solid var(--rule); border-radius: 20px; padding: 22px; min-width: 0; }
+.sl label { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 600; }
+.sl output { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sl input { width: 100%; margin-top: 10px; accent-color: var(--accent); height: 28px; }
+.sl small { display: block; color: var(--faint); font-size: 12.5px; }
+.result { background: var(--accent); color: var(--on-accent); border-radius: 20px; padding: 26px 22px; display: grid; gap: 18px; align-content: start; }
+.result .big { font-size: clamp(40px, 9vw, 60px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.result .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; border-top: 1px solid color-mix(in srgb, var(--on-accent) 25%, transparent); padding-top: 16px; }
+.result .row b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.result small, .result .row span { font-size: 13px; opacity: .85; }
+
+/* Balíčky */
+.pk-grid { display: grid; gap: 14px; margin-top: 28px; }
+.pk { background: var(--paper); border: 1px solid var(--rule); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.pk.rec { border: 2px solid var(--accent); box-shadow: 0 18px 40px -26px color-mix(in srgb, var(--accent) 70%, transparent); }
+.pk-tag { align-self: flex-start; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 800; border-radius: 99px; padding: 4px 10px; }
+.pk-for { font-size: 14.5px; color: var(--stone); }
+.pk ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+.pk li { display: flex; gap: 10px; }
+.pk li::before { content: ""; flex: none; width: 16px; height: 16px; margin-top: 4px; border-radius: 50%; background: var(--mist); box-shadow: inset 0 0 0 4px var(--accent); }
+.solves { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--stone); align-items: center; }
+.chip { font-size: 12px; font-weight: 700; border-radius: 99px; padding: 3px 9px; }
+.chip.y { background: var(--mist); color: var(--accent-deep); }
+.chip.n { background: var(--old-bg); color: var(--faint); text-decoration: line-through; }
+.pk-price { font-size: 14px; font-weight: 700; }
+
+/* Hovor */
+.call { background: linear-gradient(150deg, #065F46, #047857 55%, #0b8a65); color: #fff; border-radius: 24px; padding: 30px 22px; display: grid; gap: 24px; }
+.call h2 { color: #fff; }
+.call .lead { color: rgba(255,255,255,.85); }
+.agenda { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: a; }
+.agenda li { counter-increment: a; display: flex; gap: 12px; font-size: 16px; }
+.agenda li::before { content: counter(a); flex: none; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.16); display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.slot { border: 1.5px solid rgba(255,255,255,.35); background: rgba(255,255,255,.06); color: #fff; border-radius: 12px; min-height: 52px; font-weight: 700; font-size: 15px; }
+.slot[aria-pressed="true"] { background: #fff; color: #065F46; border-color: #fff; }
+.call .btn-primary { background: #fff; color: #065F46; width: 100%; }
+.call .btn-primary:disabled { opacity: .5; }
+.confirm { background: rgba(255,255,255,.1); border-radius: 14px; padding: 16px; font-size: 15px; }
+.foot { padding-block: 28px 40px; font-size: 13px; color: var(--faint); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+
+/* ===== Vzhled KonWeb: bloby, podtržení, průsvitné smaragdové plochy ===== */
+.blob { position: absolute; border-radius: 9999px; filter: blur(60px); pointer-events: none; z-index: 0; }
+@keyframes drift1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-6%, 8%) scale(1.12); } }
+@keyframes drift2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(8%, -6%) scale(.92); } }
+.blob-a { animation: drift1 18s ease-in-out infinite; } .blob-b { animation: drift2 22s ease-in-out infinite; }
+.hero { position: relative; overflow: hidden; }
+.hero > .wrap { position: relative; z-index: 1; }
+h1 em, h2 em { font-style: normal; position: relative; z-index: 0; color: inherit; }
+h1 em::before, h2 em::before { content: ""; position: absolute; z-index: -1; left: .02em; right: .02em; bottom: -.04em; height: max(3px, .06em); background: linear-gradient(90deg, rgba(4,120,87,.85), rgba(4,120,87,.35)); border-radius: 2px; transform-origin: left center; animation: markIn 1s .4s cubic-bezier(.65,0,.25,1) both; }
+@keyframes markIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero h1 { font-weight: 700; }
+.client b { color: var(--accent); }
+.facts { background: rgba(255,255,255,.55); border-color: rgba(4,120,87,.18); backdrop-filter: blur(10px); gap: 1px; box-shadow: 0 30px 60px -40px rgba(4,120,87,.5); }
+.fact { background: rgba(255,255,255,.88); }
+.btn { border-radius: 10px; min-height: 52px; font-weight: 600; }
+.btn-ghost { border-color: rgba(4,120,87,.3); }
+.hint { background: rgba(4,120,87,.07); border: 1px solid rgba(4,120,87,.18); }
+.race, .prob, .sliders, .pk { border-radius: 16px; }
+.lift { transition: transform .2s ease, box-shadow .2s ease; }
+@media (hover: hover) { .lift:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(4,120,87,.35); } }
+.grad, .result, .pk.rec { background: linear-gradient(135deg, rgba(6,78,59,.97), rgba(4,120,87,.92)); color: #fff; position: relative; overflow: hidden; }
+.result { border-radius: 16px; }
+.pk.rec { border: 0; }
+.pk.rec .pk-for, .pk.rec .pk-price { color: rgba(255,255,255,.85); }
+.pk.rec li::before { background: rgba(255,255,255,.15); box-shadow: inset 0 0 0 4px #A7F3D0; }
+.pk.rec .pk-tag { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); color: #fff; }
+.pk.rec .solves { border-color: rgba(255,255,255,.2); color: rgba(255,255,255,.8); }
+.pk.rec .chip.y { background: rgba(255,255,255,.18); color: #fff; }
+.pk.rec::after, .result::after { content: ""; position: absolute; right: -90px; top: -90px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(110,231,183,.35), rgba(110,231,183,0) 70%); pointer-events: none; }
+section#hovor { background: linear-gradient(135deg, rgba(6,78,59,.97), rgba(3,40,31,.99)); position: relative; overflow: hidden; border-top: 0; color: #fff; }
+section#hovor > .wrap { position: relative; z-index: 1; }
+.call { background: none; padding: 0; border-radius: 0; }
+.call-card { background: rgba(255,255,255,.93); color: var(--ink); border-radius: 16px; padding: 22px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); display: grid; gap: 12px; align-content: start; backdrop-filter: blur(8px); }
+.call-card .slot { border-color: var(--rule); background: var(--paper); color: var(--ink); }
+.call-card .slot[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.call-card .btn-primary { background: var(--accent); color: #fff; }
+.call-card .btn-primary:disabled { opacity: .45; }
+.call-card .confirm { background: var(--mist); color: var(--accent-deep); }
+
+/* Telefon: péče z e-shopu a košík */
+.new-icons { display: flex; gap: 8px; align-items: center; }
+.new-cart { position: relative; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #E4E1DA; display: grid; place-items: center; color: #111; }
+.new-cart b { position: absolute; top: -5px; right: -5px; min-width: 17px; height: 17px; border-radius: 9px; background: #047857; color: #fff; font-size: 10px; display: grid; place-items: center; padding: 0 4px; }
+.new-cart.bump { animation: pop .4s cubic-bezier(.2,.9,.3,1.4); }
+.g-care { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #E4E1DA; }
+.g-care-t { font-size: 12px; font-weight: 800; color: #111; }
+.g-prod { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; padding: 6px 0; border-bottom: 1px solid #F0EEE9; }
+.g-prod span { color: #57534E; display: block; font-size: 11px; }
+.g-prod b { white-space: nowrap; }
+.g-set { width: 100%; margin-top: 8px; min-height: 42px; border-radius: 12px; border: 1.5px solid #047857; background: #fff; color: #047857; font-weight: 800; font-size: 13px; }
+.g-set.added { background: #E8F5EF; }
+
+/* AI asistent */
+.ai-grid { display: grid; gap: 28px; margin-top: 28px; align-items: start; }
+.chat { background: var(--paper); border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; width: 100%; max-width: 460px; margin-inline: auto; box-shadow: 0 30px 60px -36px rgba(4,120,87,.5); }
+.chat-head { display: flex; gap: 12px; align-items: center; padding: 14px 16px; background: linear-gradient(135deg, rgba(6,78,59,.97), rgba(4,120,87,.92)); color: #fff; }
+.chat-av { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.18); display: grid; place-items: center; font-weight: 800; flex: none; }
+.chat-head b { display: block; font-size: 15px; line-height: 1.2; }
+.chat-head small { font-size: 12px; opacity: .85; display: flex; align-items: center; gap: 6px; }
+.chat-head small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6EE7B7; }
+.chat-cart { margin-left: auto; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); border-radius: 99px; padding: 4px 10px; white-space: nowrap; }
+.chat-body { height: 380px; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); overscroll-behavior: contain; }
+.msg { max-width: 86%; padding: 10px 13px; border-radius: 16px; font-size: 14.5px; line-height: 1.45; animation: inUp .3s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes inUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.msg.bot { background: var(--paper); border: 1px solid var(--rule); border-bottom-left-radius: 4px; align-self: flex-start; }
+.msg.me { background: var(--accent); color: #fff; border-bottom-right-radius: 4px; align-self: flex-end; }
+.typing { display: inline-flex; gap: 4px; padding: 14px 14px; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); animation: blink 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
+.prod { display: flex; gap: 10px; align-items: center; border: 1px solid var(--rule); border-radius: 12px; padding: 8px 10px; margin-top: 8px; background: var(--bg); }
+.prod div { min-width: 0; }
+.prod b { display: block; font-size: 13.5px; }
+.prod span { font-size: 12px; color: var(--stone); }
+.prod-add { margin-left: auto; flex: none; border: 0; background: var(--accent); color: #fff; border-radius: 8px; padding: 7px 10px; font-weight: 700; font-size: 12.5px; }
+.prod-add.added { background: var(--mist); color: var(--accent-deep); }
+.msg-cta { display: inline-block; margin-top: 8px; border: 0; background: var(--accent); color: #fff; border-radius: 8px; padding: 8px 12px; font-weight: 700; font-size: 13px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; border-top: 1px solid var(--rule); background: var(--paper); }
+.chip-q { border: 1.5px solid rgba(4,120,87,.3); background: var(--mist); color: var(--accent-deep); border-radius: 99px; padding: 7px 12px; font-size: 13.5px; font-weight: 700; min-height: 40px; text-align: left; }
+.chip-q:disabled { opacity: .45; }
+.chat-input { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--rule); background: var(--paper); }
+.chat-input input { flex: 1; min-width: 0; border: 1.5px solid var(--rule); border-radius: 10px; padding: 0 12px; min-height: 46px; font: inherit; font-size: 15px; background: var(--bg); color: var(--ink); }
+.chat-input button { border: 0; background: var(--accent); color: #fff; border-radius: 10px; min-width: 46px; font-weight: 800; }
+.ai-points { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ai-points li { display: flex; gap: 12px; background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; font-size: 15.5px; }
+.ai-points li b { display: block; }
+.ai-points li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; background: var(--mist); box-shadow: inset 0 0 0 5px var(--accent); }
+@media (min-width: 860px) { .ai-grid { grid-template-columns: 460px 1fr; gap: 56px; } .chat { margin: 0; } }
+
+@media (min-width: 860px) {
+  section { padding-block: 80px; }
+  .hero { padding-block: 64px 72px; }
+  .hero-grid { grid-template-columns: 1.25fr 1fr; align-items: end; gap: 48px; }
+  .demo-grid { grid-template-columns: 360px 1fr; gap: 56px; }
+  .phone-col { position: sticky; top: 80px; }
+  .prob-cols { grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .calc { grid-template-columns: 1.3fr 1fr; }
+  .pk-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+  .call { grid-template-columns: 1fr 1fr; padding: 44px; gap: 44px; }
+}
+
+/* ===== SSPŠ: studentská lišta, kontakt v telefonu, drobnosti ===== */
+.stu-bar { display: flex; align-items: center; gap: 6px; padding: 7px 16px; background: #EFEDE7; font-size: 10.5px; color: #57534E; font-weight: 600; }
+.stu-bar a { color: #111; text-decoration: none; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: #fff; border: 1px solid #E4E1DA; }
+.stu-bar span { margin-right: auto; }
+.g-bld { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 11.5px; font-weight: 700; color: #065F46; background: #E8F5EF; border-radius: 99px; padding: 4px 10px; }
+.g-contact { width: 100%; margin-top: 10px; min-height: 44px; border: 1.5px solid #E4E1DA; border-radius: 12px; padding: 0 12px; font: inherit; font-size: 13.5px; background: #FAF9F6; color: #111; }
+.g-list { margin: 8px 0 0; padding-left: 18px; font-size: 12px; color: #57534E; }
+.news { display: grid; gap: 8px; padding: 0 12px 18px; }
+.news div { background: #fff; border: 1px solid #E4E1DA; border-radius: 14px; padding: 10px 12px; font-size: 12px; color: #57534E; }
+.news b { display: block; color: #111; font-size: 13px; }
+.news-t { padding: 4px 16px 8px; font-size: 14px; font-weight: 800; }
+.fixes { margin-top: 28px; background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 22px; }
+.fixes h3 { display: flex; gap: 10px; align-items: center; }
+.fixes ol { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 0; counter-reset: f; }
+.fixes li { counter-increment: f; display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+.fixes li::before { content: counter(f); width: 24px; height: 24px; border-radius: 50%; background: var(--alert-mist); color: var(--alert); font-weight: 800; font-size: 12px; display: grid; place-items: center; margin-top: 1px; }
+.fixes li small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--faint); }
+.fixes-note { margin-top: 10px; font-size: 14px; color: var(--stone); }
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="wrap">
+  <div class="brand">KonWeb</div>
+  <div class="bar-meta"><span id="barClient"></span><br><span id="barDate"></span></div>
+</div></header>
+
+<main>
+  <section class="hero">
+    <div aria-hidden="true" class="blob blob-a" style="width:46vw;height:46vw;max-width:560px;max-height:560px;right:-12%;top:-18%;background:radial-gradient(circle, rgba(4,120,87,.28), rgba(4,120,87,0) 70%)"></div>
+    <div aria-hidden="true" class="blob blob-b" style="width:38vw;height:38vw;max-width:460px;max-height:460px;left:-14%;top:30%;background:radial-gradient(circle, rgba(110,231,183,.6), rgba(110,231,183,0) 70%)"></div>
+    <div class="wrap hero-grid">
+    <div>
+      <p class="client" id="heroClient"></p>
+      <h1 id="verdict"></h1>
+      <p class="lead" id="summary"></p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary tap" href="#ukazka">Vyzkoušet rozcestník v telefonu</a>
+        <a class="btn btn-ghost tap" href="#asistent">Zeptat se AI asistenta</a>
+      </div>
+    </div>
+    <div>
+      <div class="facts" id="facts"></div>
+      <p class="facts-note" id="factsNote"></p>
+    </div>
+  </div></section>
+
+  <section id="ukazka"><div class="wrap">
+    <h2 id="demoTitle"></h2>
+    <p class="lead" style="margin-top:12px" id="demoLead"></p>
+    <div class="demo-grid">
+      <div class="phone-col">
+        <div class="switch" role="group" aria-label="Přepnout verzi webu">
+          <button class="tap" data-mode="dnes" aria-pressed="false" id="btnDnes">Web dnes</button>
+          <button class="tap" data-mode="po" aria-pressed="true" id="btnPo">Po úpravě</button>
+        </div>
+        <div class="phone"><div class="notch"></div><div class="screen" id="screen"></div></div>
+      </div>
+      <div class="side">
+        <div class="race">
+          <div class="race-row race-old">
+            <div class="race-top"><span>Dnes k přijímačkám nanečisto</span><span id="oldStat"></span></div>
+            <div class="race-track"><div class="race-fill" id="oldFill" style="width:100%"></div></div>
+          </div>
+          <div class="race-row race-new">
+            <div class="race-top"><span>Po úpravě</span><span id="newStat">0 klepnutí · 0 s</span></div>
+            <div class="race-track"><div class="race-fill" id="newFill" style="width:2%"></div></div>
+          </div>
+          <p class="race-note" id="raceNote"></p>
+        </div>
+        <div class="hint" id="hint"></div>
+        <div>
+          <p class="lbl" style="margin-bottom:10px">Co uvidíte ve verzi „dnes“</p>
+          <div class="pinlist" id="pinlist"></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="problemy"><div class="wrap">
+    <h2>Tři body z e-mailu, které se <em>sčítají</em></h2>
+    <p class="lead" style="margin-top:12px">Každý zvlášť je drobnost. Dohromady rozhodují o tom, jestli si uchazeč s rodiči školu zapíše na seznam, přijde se podívat a podá přihlášku.</p>
+    <div class="chain" id="chain"></div>
+    <div class="fixes">
+      <h3>Drobnosti k doladění</h3>
+      <ol id="fixes"></ol>
+      <p class="fixes-note" id="fixesNote"></p>
+    </div>
+  </div></section>
+
+  <section id="asistent"><div class="wrap">
+    <h2 id="aiTitle"></h2>
+    <p class="lead" style="margin-top:12px" id="aiLead"></p>
+    <div class="ai-grid">
+      <div class="chat" aria-label="Ukázka AI asistenta">
+        <div class="chat-head"><div class="chat-av" id="aiAv"></div><div><b id="aiName"></b><small id="aiRole"></small></div><span class="chat-cart" id="aiLeads">Kontakty 0</span></div>
+        <div class="chat-body" id="chatBody" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form class="chat-input" id="chatForm"><input id="chatInput" placeholder="Zeptejte se vlastními slovy…" autocomplete="off"><button aria-label="Odeslat">→</button></form>
+      </div>
+      <ul class="ai-points" id="aiPoints"></ul>
+    </div>
+  </div></section>
+
+  <section id="kalkulacka"><div class="wrap">
+    <h2>Kolik zájemců může web <em>zachytit</em></h2>
+    <p class="lead" style="margin-top:12px">Orientační výpočet pro sezónu přijímacího řízení. Posuňte čísla podle svých statistik.</p>
+    <div class="calc">
+      <div class="sliders">
+        <div class="sl"><label for="sVisits">Návštěvy uchazečů a rodičů za měsíc <output id="oVisits"></output></label><input type="range" id="sVisits" min="500" max="20000" step="100"><small>Od října do února, kdy rodiny vybírají školu.</small></div>
+        <div class="sl"><label for="sNow">Kolik z nich dnes zanechá kontakt <output id="oNow"></output></label><input type="range" id="sNow" min="0" max="3" step="0.1"><small>Dny otevřených dveří jsou bez registrace a formulář na hlavní stránce je skrytý, takže dnes téměř nikdo.</small></div>
+        <div class="sl"><label for="sGoal">Realistický cíl po úpravě <output id="oGoal"></output></label><input type="range" id="sGoal" min="0.5" max="6" step="0.1"><small>Rozcestník a asistent, které na konci nabídnou návštěvu nebo přijímačky nanečisto.</small></div>
+        <div class="sl"><label for="sConv">Kolik zájemců s kontaktem podá přihlášku <output id="oConv"></output></label><input type="range" id="sConv" min="10" max="80" step="5"><small>Kdo se přišel podívat nebo zkusil přijímačky nanečisto, má ke škole blíž.</small></div>
+      </div>
+      <div class="result">
+        <small>Za měsíc navíc ze stejné návštěvnosti</small>
+        <div class="big" id="rCount"></div>
+        <div class="row">
+          <div><b id="rMonth"></b><span>přihlášek navíc měsíčně</span></div>
+          <div><b id="rYear"></b><span>za sezónu (5 měsíců)</span></div>
+        </div>
+        <small>Míst ve třídách je pořád stejně. Víc přihlášek od lidí, kteří školu znají, ale znamená lepší výběr studentů a méně uvolněných míst po zápisu.</small>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="balicky"><div class="wrap">
+    <h2>Doporučené <em>řešení</em></h2>
+    <p class="lead" style="margin-top:12px" id="pkLead"></p>
+    <div class="pk-grid" id="packages"></div>
+  </div></section>
+
+  <section id="hovor"><div aria-hidden="true" class="blob blob-b" style="width:520px;height:520px;right:-10%;bottom:-40%;background:radial-gradient(circle, rgba(4,120,87,.35), rgba(4,120,87,0) 70%)"></div><div class="wrap">
+    <div class="call">
+      <div>
+        <h2>15 minut po telefonu, nebo krátce u vás ve škole</h2>
+        <p class="lead" style="margin-top:12px">Projdeme ukázku na vašem webu. Nezávazně, bez prodejní prezentace.</p>
+        <ul class="agenda" id="agenda" style="margin-top:20px"></ul>
+      </div>
+      <div class="call-card">
+        <p style="font-weight:700">Vyberte, kdy se vám to příští týden hodí</p>
+        <div class="slots" id="slots"></div>
+        <button class="btn btn-primary tap" id="confirmBtn" disabled>Vybrat termín</button>
+        <div class="confirm" id="confirmBox" hidden></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+<footer class="wrap foot"><span id="footL"></span><span>Připravil Kristian Müller · KonWeb · +420 703 301 622</span></footer>
+
+<script>
+/* ===== DATA AUDITU SSPŠ ===== */
+const AUDIT = {
+  client: "Smíchovská střední průmyslová škola a gymnázium",
+  url: "ssps.cz",
+  segment: "pro Patrika Müllera",
+  date: "30. 11. 2026",
+  verdict: 'Šest oborů, dvě budovy a skvělý příběh. Uchazeč z mobilu ale <em>neví, kam klepnout</em>.',
+  summary: "Prošli jsme web očima osmáka a jeho rodičů. „Učit jde i jinak!“ funguje výborně, jen první obrazovka zatím mluví spíš ke stávajícím studentům a příznivcům školy. Níže je ukázka, jak by uchazeč jedním krokem našel obor, budovu a cestu na návštěvu nebo přijímačky nanečisto, a AI asistent, který rodičům odpoví i večer.",
+  facts: [
+    { v: "0", t: "tlačítek Přihláška nebo Návštěva na první obrazovce mobilu" },
+    { v: "4+", t: "kroků k přijímačkám nanečisto, končí v externím formuláři" },
+    { v: "4,1 s", t: "než se na mobilu ukáže hlavní obsah (úvodní video)" }
+  ],
+  factsNote: "Měřeno 30. 11. 2026 na mobilu (375 px) i počítači, ruční průchod webem a měření prohlížeče.",
+  oldPath: { steps: 4, label: "4+ kroků · Google formulář", compare: "musí uchazeč najít aktualitu, otevřít stránku přípravy na přijímačky, projít vzorové testy a workshopy a vyplnit externí formulář. Individuální návštěvu web nenabízí vůbec." },
+  demoTitle: "Takhle by to mohlo fungovat u vás",
+  demoLead: "„Web dnes“ ukazuje, co uchazeč vidí po otevření ssps.cz na mobilu. Přepněte na „Po úpravě“ a zkuste si vybrat obor. Je to zjednodušená ukázka se skutečnými obory, budovami a termíny školy, ne hotový web.",
+  raceNote: "Projděte si rozcestník v telefonu. Počítáme klepnutí a čas, než zájemce zanechá kontakt.",
+  hint: "<b>Tohle je rozcestník.</b> Uchazeč nemusí znát názvy oborů ani rozdíl mezi gymnáziem a lyceem. Řekne, co ho baví, a hned vidí obor, budovu, jak vypadají přijímačky a nejbližší termín, kdy se přijít podívat. Na konci nechá kontakt, takže se mu škola může ozvat.",
+  pins: [
+    { n: 1, t: "Tmavý záběr z videa a heslo. Pro uchazeče tu není žádný krok: tlačítka Přihláška a Návštěva, která má verze pro počítač, jsou na mobilu skrytá.", top: 210, left: 250 },
+    { n: 2, t: "Obory jsou jen tři dlouhé názvy. Že se za nimi skrývá šest oborů ve dvou budovách, se uchazeč dozví až hlouběji.", top: 412, left: 262 },
+    { n: 3, t: "Aktuality: proběhlé třídní schůzky z 10. a 11. 11. a u příspěvku SRPŠ „0 min.“ čtení. Pro uchazeče je tu jediná zpráva.", top: 520, left: 262 }
+  ],
+  problems: [
+    { title: "Úvod mluví ke stávajícím studentům, ne k uchazečům", seen: "Na mobilu tmavé video (hlavní obsah až za 4,1 s), heslo a tři dlouhé názvy oblastí. Pod nimi aktuality pro současné rodiče (třídní schůzky, SRPŠ) a v jedné řadě „Pro studenty, Pro zaměstnance, Pro uchazeče“.", cost: "Osmák s rodičem přichází z Instagramu, reklamy nebo doporučení a během pár vteřin se rozhoduje, jestli je to škola pro něj. Energie školy je cítit, ale není jasné, co tu může udělat.", fix: "Světlejší úvod s rozcestníkem (obor, přihláška, přijímačky nanečisto). Bakaláři, Moodle a Skripta v úzké horní liště, aktuality až níž." },
+    { title: "K návštěvě a přijímačkám nanečisto je to daleko", seen: "Dny otevřených dveří jsou bez registrace a individuální návštěvu web nenabízí. Přijímačky nanečisto vedou přes aktualitu a stránku přípravy na externí Google formulář. Kontaktní formulář na hlavní stránce je teď skrytý.", cost: "Kdo by se rád přišel podívat mimo dny otevřených dveří, nemá jak to jedním krokem říct. A škola nemá kontakt na nikoho z rodin, které ji navštíví, takže se jim nemůže připomenout před podáním přihlášek.", fix: "Jasná tlačítka „Přijít se podívat“ a „Přijímačky nanečisto“ a krátký formulář: kontakt a termín. Škole přijde zájemce rovnou do e-mailu." },
+    { title: "Na otázky rodičů odpovídá jen e-mail", seen: "Šest oborů, dvě budovy a pro každý obor jiná kritéria (třeba JPZ 60 % + test + pohovor, u Hotelnictví jen JPZ a lékařský posudek). Cestovní ruch končí a nahrazuje ho nové lyceum. Informace jsou na pěti a více stránkách a počty tříd si místy odporují.", cost: "Rodina vybírá školu večer a o víkendu. Když nenajde odpověď hned, rozhodnutí odloží nebo zvolí školu, kde to bylo jasnější.", fix: "AI asistent 24/7, který zná obory, budovy, kritéria i termíny, odpoví hned a na konci sebere kontakt pro další domluvu." }
+  ],
+  links: ["a kdo zůstane, nemá kam jedním klepnutím pokračovat", "a kdo má otázku, čeká na odpověď do rána"],
+  chainSum: { title: "Výsledek: zájemci, kteří by k vám přišli, se ztratí cestou", text: "Škola má silný příběh, zajímavé obory i vybavení, o kterém jiné školy jen sní. Uchazeč se ale k přihlášce dostane, jen když ho web provede: zaujme, nabídne jeden jasný krok a odpoví na otázky. Proto doporučujeme řešit všechny tři body společně." },
+  fixes: [
+    ["Hlavní stránka, aktuality", "U příspěvku „Informace od SRPŠ“ je doba čtení „0 min.“."],
+    ["Hlavní stránka, aktuality", "Třídní schůzky z 10. a 11. 11. jsou pořád mezi aktualitami (příspěvek má datum 16. 11., tedy po termínu)."],
+    ["Hlavní stránka, kontakt", "Text „Ozvěte se nám prostřednictvím formuláře v pravo“: správně „vpravo“ a na mobilu je formulář pod textem. Celá sekce je teď skrytá, takže na hlavní stránce není žádný formulář pro dotazy."],
+    ["Pro uchazeče", "Překlepy v přehledu tříd: „Informační technolgie“, „Lyecum“, „managment“."],
+    ["Příprava na přijímačky", "Workshopy „od 29. 2. 2026“: takový den neexistuje a termíny jsou z minulé sezóny."],
+    ["Přijímací řízení", "Stránka pořád ukazuje 2. kolo a výsledky pro rok 2026/2027."],
+    ["Počty tříd", "Pro uchazeče uvádí 2 třídy Hotelnictví a 1 sportovního lycea, Přijímací řízení 1 a 2 a stránky oborů „Přijímáme 64 studentů“ u obou."]
+  ],
+  fixesNote: "Všechno je ověřené na živém webu 30. 11. 2026. Opravy jsou součástí každého balíčku.",
+  calc: { visits: 4000, now: 0.2, goal: 2, conv: 35 },
+  demo: {
+    brand: "Smíchovská střední",
+    loadSeconds: 4.1,
+    loadCaption: "Než se ukáže hlavní obsah",
+    oldScreen: () => `<div class="old" style="background:#141b29;color:#fff;padding-top:0">
+      <div style="height:300px;background:radial-gradient(120% 80% at 70% 30%,#3a4558,#1a2130 60%,#10151f);position:relative;padding:44px 0 0">
+        <div style="position:absolute;left:0;top:0;width:112px;height:80px;background:#141a33;display:flex;align-items:center;gap:8px;padding:30px 0 0 16px;font-size:14px"><span style="display:grid;gap:4px;width:18px"><i style="height:2px;background:#fff;display:block"></i><i style="height:2px;background:#fff;display:block;width:70%"></i><i style="height:2px;background:#fff;display:block"></i></span>Menu</div>
+        <div style="position:absolute;right:16px;top:30px;width:18px;height:18px;border:2px solid #fff;border-radius:50%"></div>
+        <div style="position:absolute;left:20px;top:150px;background:#d4a437;color:#3a2c08;font-weight:800;font-size:17px;padding:6px 18px;transform:rotate(-2deg)">Dokazujeme, že</div>
+        <div style="position:absolute;left:20px;right:20px;top:185px;background:#222428;color:#fff;font-weight:900;font-size:33px;line-height:1.05;padding:12px 22px;transform:rotate(-2deg);letter-spacing:.01em">UČIT JDE<br>I JINAK!</div>
+      </div>
+      <div style="background:#0f2242;padding:22px 18px;display:grid;gap:12px;font-size:16px;line-height:1.25">
+        <span>Informační technologie a Kybernetická bezpečnost</span>
+        <span>Gymnázium a Všeobecné lyceum zaměřené na sportovní management</span>
+        <span>Hotelnictví a Všeobecné lyceum zaměřené na podnikání</span>
+      </div>
+      <div style="background:#fff;color:#222;padding:14px;display:grid;gap:10px;font-size:11.5px">
+        <div style="display:flex;gap:6px;font-size:10px;font-weight:700"><span style="background:#0f2242;color:#fff;padding:3px 8px">Vše</span><span style="border:1px solid #ccc;padding:3px 8px">Akce</span><span style="border:1px solid #ccc;padding:3px 8px">Informace</span><span style="border:1px solid #ccc;padding:3px 8px">Upozornění</span></div>
+        <div style="border:1px solid #e3e3e3;padding:8px"><small style="color:#2a55a8;font-weight:700">AKCE · 1 min. · 12. 10. 2026</small><br><b>Vypsání dnů otevřených dveří</b></div>
+        <div style="border:1px solid #e3e3e3;padding:8px"><small style="color:#2a55a8;font-weight:700">AKCE · 1 min. · 16. 11. 2026</small><br><b>Přijímačky nanečisto</b></div>
+        <div style="border:1px solid #e3e3e3;padding:8px"><small style="color:#2a55a8;font-weight:700">AKCE · 1 min. · 16. 11. 2026</small><br><b>Třídní schůzky</b><br>…dne 10. 11. 2026 a 11. 11. 2026 proběhnou třídní schůzky…</div>
+        <div style="border:1px solid #e3e3e3;padding:8px"><small style="color:#2a55a8;font-weight:700">INFORMACE · 0 min. · 6. 11. 2026</small><br><b>Informace od SRPŠ</b></div>
+        <div style="font-weight:700;margin-top:6px">Často hledáte</div>
+        <div style="display:grid;gap:4px;color:#2a55a8">Pro studenty<br>Pro zaměstnance<br>Pro uchazeče<br>Obory</div>
+      </div>
+      <div style="position:sticky;bottom:0;background:#fff;color:#555;border-top:1px solid #ddd;padding:10px 12px;font-size:9.5px;line-height:1.35">Na našem webu používáme soubory cookies…<div style="display:flex;gap:6px;margin-top:6px"><span style="background:#2a5fb4;color:#fff;padding:6px 8px;font-weight:700">Přijmout vše</span><span style="background:#2a5fb4;color:#fff;padding:6px 8px;font-weight:700">Pouze nezbytné</span><span style="border:1px solid #ccc;color:#2a5fb4;padding:6px 8px;font-weight:700">Konfigurovat</span></div></div>
+    </div>`,
+    studentBar: ["Bakaláři", "Moodle", "Skripta"],
+    headline: "Najdi obor, který tě bude bavit.",
+    sub: "Tři otázky a víš, který ze šesti oborů ti sedí, ve které budově se učí a kdy se přijít podívat.",
+    trust: ["6 oborů s maturitou", "Smíchov a Jinonice", "Vlastní hotel i AI Lab"],
+    steps: [
+      { q: "Co tě baví nejvíc?", opts: [["Programování a technika", ""], ["Sítě, bezpečnost, etický hacking", ""], ["Ještě nevím, chci široký základ", ""], ["Sport a jeho zákulisí", ""], ["Podnikání a vlastní nápady", ""], ["Lidé, hotely a akce", ""]] },
+      { q: "Kdo si web prohlíží?", opts: [["Já, vybírám si střední", ""], ["Rodič, vybíráme spolu", ""]] },
+      { q: "Co chceš udělat jako první?", opts: [["Vyzkoušet přijímačky nanečisto", "nejoblíbenější"], ["Přijít se podívat do školy", ""], ["Rovnou podat přihlášku", ""]] }
+    ],
+    person: ["PM", "Patrik Müller", "Kontakt pro uchazeče · Preslova, kabinet S15"],
+    results: {
+      0: { title: "Informační technologie", text: "Programování, sítě a databáze. V 1. a 2. ročníku pevný základ, ve 3. a 4. specializace podle toho, co tě baví.", meta: "96 míst · JPZ 60 % + test z ICT 20 % + pohovor s portfoliem 20 %", bld: "Budova Preslova, Smíchov", areas: ["S"] },
+      1: { title: "Kybernetická bezpečnost", text: "Pilotní obor MŠMT: bezpečnost sítí, kryptografie a etický hacking. Trénuješ v Polygonu kybernetické bezpečnosti přímo ve škole.", meta: "32 míst · JPZ 60 % + test z ICT 20 % + pohovor 20 % · hlásíš-li se i na IT, test píšeš jen jednou", bld: "Budova Preslova, Smíchov", areas: ["S"] },
+      2: { title: "Gymnázium", text: "Široký základ pro vysokou školu. K tomu prezentační dovednosti, IT v praxi, umělecká tvorba a vlastní Maturitní projekt.", meta: "128 míst · JPZ 60 % + test studijních předpokladů 20 % + pohovor s portfoliem 20 %", bld: "Smíchov i Radlická", areas: ["S", "R"] },
+      3: { title: "Lyceum se zaměřením na sportovní management", text: "Sport z druhé strany: organizace akcí, finance, marketing a vedení týmu. Čtyři roky s maturitou.", meta: "Přijímačky: JPZ, pohovor, portfolio a test OSP", bld: "Budova Radlická, Jinonice", areas: ["R"] },
+      4: { title: "Lyceum se zaměřením na podnikání", text: "Nový obor od září 2027. Finance, marketing a management a k tomu vlastní nápad ve školním inkubátoru start-upů.", meta: "Nahrazuje obor Cestovní ruch", bld: "Smíchov i Radlická", areas: ["S", "R"] },
+      5: { title: "Hotelnictví", text: "Hotelový provoz, gastronomie a eventy. Praxe ve vlastním hotelu Voyager a v eventovém prostoru Ruby Hall.", meta: "Přijímačky: jen JPZ (min. 15 bodů z každé části) + lékařský posudek", bld: "Budova Radlická, Jinonice", areas: ["R"] }
+    },
+    nanecisto: [["Ne 13. 12.", "9:00"], ["Ne 17. 1.", "9:00"], ["Ne 14. 2.", "9:00"]],
+    nanecistoNote: "9:00 až 14:30 · 620 Kč · kromě JPZ si zkusíš i školní test IT, KB nebo OSP",
+    dod: { S: [["So 12. 12.", "10–17", "Smíchov"], ["St 13. 1.", "15–19", "Smíchov"], ["Pá 22. 1.", "15–19", "Smíchov"]], R: [["St 9. 12.", "15–19", "Radlická"], ["Čt 7. 1.", "15–19", "Radlická"], ["So 16. 1.", "10–17", "Radlická"]] },
+    attach: ["Přihláška přes DiPSy", "Motivační dopis v PDF", "Portfolio: souhrn v PDF, přílohy v ZIP"],
+    why: ["Proč Smíchovská", "AI Lab, VR Lab, Polygon kybernetické bezpečnosti, vlastní hotel Voyager a inkubátor start-upů. Učitelé jsou často lidé z praxe."],
+    news: [["Přijímačky nanečisto 13. 12.", "Vyzkoušej si JPZ i školní test nanečisto."], ["Dny otevřených dveří", "St 9. 12. Radlická · So 12. 12. Smíchov"]]
+  },
+  assistant: {
+    title: "Průvodce, který rodičům odpoví <em>i v neděli večer</em>",
+    lead: "Takhle by mohl fungovat AI asistent na ssps.cz. Klepněte na otázku nebo napište vlastní. Ukázka zná jen pár odpovědí ze současného webu. Skutečný asistent odpovídá ze všech ověřených podkladů školy a dotaz, na který nezná odpověď, předá i s kontaktem.",
+    avatar: "S", name: "Průvodce Smíchovskou", role: "Pro uchazeče, rodiče i studenty",
+    intro: "Ahoj, jsem průvodce Smíchovskou střední. Poradím s výběrem oboru, budovou, přijímačkami nanečisto i dnem otevřených dveří. Na co se chceš zeptat?",
+    qa: [
+      { q: "Jaký je rozdíl mezi IT a Kybernetickou bezpečností?", keys: ["kyber", "rozdil", "bezpec", " it", "it ", "programov"], a: "Oba obory jsou čtyřleté s maturitou. <b>IT</b> (96 míst) stojí na programování, sítích a databázích a ve 3. a 4. ročníku se specializuješ. <b>Kybernetická bezpečnost</b> (32 míst) je pilotní obor MŠMT: bezpečnost sítí, kryptografie a etický hacking, trénink v Polygonu přímo ve škole. Můžeš se hlásit na oba a test z ICT píšeš jen jednou. Oba obory sídlí v budově Preslova na Smíchově.", cta: "Chci se přijít podívat" },
+      { q: "Gymnázium, nebo lyceum?", keys: ["gymn", "lyce", "sport", "podnik"], a: "<b>Gymnázium</b> dává široký základ pro vysokou školu a přidává prezentační dovednosti, IT v praxi a uměleckou tvorbu. <b>Lyceum</b> je také všeobecné, ale s jasným zaměřením: buď <b>sportovní management</b> (organizace, finance, marketing ve sportu), nebo nově od září 2027 <b>podnikání</b> se školním inkubátorem start-upů. Co tě baví víc, sport, nebo vlastní nápady?", cta: "Doporučit mi obor" },
+      { q: "Ve které budově se učí můj obor?", keys: ["budov", "presl", "radlic", "kde", "adres", "jinonic", "smichov"], a: "Škola má dva areály. <b>Preslova 72/25, Smíchov</b>: IT a Kybernetická bezpečnost. <b>Radlická 591/115, Jinonice</b>: Hotelnictví a sportovní lyceum. Gymnázium a lyceum zaměřené na podnikání představujeme v obou areálech. Nejbližší dny otevřených dveří: <b>st 9. 12. Radlická</b> (15–19 h) a <b>so 12. 12. Smíchov</b> (10–17 h).", cta: "Připomenout mi termín" },
+      { q: "Kdy jsou přijímačky nanečisto?", keys: ["nanecisto", "zkus", "nanečisto", "prijimack", "test"], a: "Nejbližší termíny jsou <b>13. 12. 2026</b>, 17. 1., 14. 2., 14. 3. a 4. 4. 2027, vždy od 9:00 do 14:30. Stojí 620 Kč. Kromě jednotných přijímaček si vyzkoušíš i školní test z IT, KB nebo OSP, který k přijímačkám u nás patří.", cta: "Zapsat se na 13. 12." },
+      { q: "Můžeme se přijít podívat i mimo den otevřených dveří?", keys: ["navstev", "podivat", "prohlid", "individ", "mimo"], a: "Napište mi e-mail nebo telefon a kolegové z přijímacího řízení se vám ozvou s termínem individuální prohlídky. Stačí uvést, o který obor máte zájem.", cta: "Nechat kontakt" },
+      { q: "Kde najdu rozvrh a známky?", keys: ["rozvrh", "znamk", "bakal", "moodle", "skript", "omluv"], a: "Rozvrh, známky a omluvenky jsou v <b>Bakalářích</b>, studijní materiály v <b>Moodlu</b> a <b>Skriptech</b>. Po úpravě webu je najdeš vždy v horní liště.", cta: "" }
+    ],
+    fallback: "Na tohle v ukázce odpověď nemám. Skutečný asistent by odpověděl z podkladů školy, nebo by dotaz předal kontaktní osobě pro uchazeče i s vaším e-mailem.",
+    ctaReply: "V ostré verzi se tady ukáže pole na e-mail nebo telefon. Kontakt i s celým dotazem dorazí do školy a rodina dostane potvrzení. ✓ Kontakt uložen.",
+    points: [["Zná všech 6 oborů a obě budovy", "Vysvětlí rozdíly, kritéria přijímaček i to, kde se který obor učí."], ["Funguje, když se rodina rozhoduje", "Večer a o víkendu, kdy se doma o střední škole mluví."], ["Sbírá kontakty na zájemce", "Každý rozhovor může skončit návštěvou nebo přihláškou na přijímačky nanečisto."], ["Odpovídá jen z ověřených podkladů", "Kritéria, termíny a počty míst z jednoho zdroje. Při té příležitosti sjednotíme i údaje, které si dnes na webu odporují."], ["Pomůže i studentům", "Bakaláři, Moodle, Skripta, rozvrh a kontakty na jednom místě."]]
+  },
+  packages: [
+    { name: "Základ", for: "Rychlé doladění hlavní stránky před dalšími dny otevřených dveří.", items: ["Oprava všech drobností ze seznamu výše", "Tlačítka Přihláška a Návštěva viditelná i na mobilu", "Bakaláři, Moodle a Skripta v horní liště", "Proběhlé akce automaticky mizí z aktualit"], solves: [2] },
+    { name: "Doporučený konverzní balíček", rec: true, for: "Všechny tři body z e-mailu v jednom: úvod, cesta k návštěvě a asistent.", items: ["Vše ze Základu", "Světlejší úvod pro uchazeče s interaktivním rozcestníkem", "Formulář na individuální návštěvu a přijímačky nanečisto", "Registrace na dny otevřených dveří s připomínkou", "AI asistent pro uchazeče a rodiče se sběrem kontaktu", "Měření, kolik návštěv končí kontaktem"], solves: [1, 2, 3] },
+    { name: "Komplexní systém", for: "Když chcete, aby web pracoval pro přijímací řízení celou sezónu.", items: ["Vše z Doporučeného balíčku", "Informace o oborech, kritériích a místech z jednoho zdroje", "E-mailové připomínky zájemcům: dny otevřených dveří, nanečisto, přihlášky", "Asistent i pro studenty (Bakaláři, Moodle, Skripta)", "Přehled zájemců podle oborů pro vedení školy"], solves: [1, 2, 3] }
+  ],
+  pkLead: "Tři úrovně podle toho, kolik toho chcete stihnout před letošním přijímacím řízením. Rozsah a cenu domluvíme po hovoru.",
+  agenda: ["Projdeme ukázku na vašem webu a co z ní dává smysl pro letošní přijímačky.", "Řekneme si, co stihneme před nejbližšími dny otevřených dveří a přijímačkami nanečisto.", "Dostanete jasný rozsah a termín. Rozhodnutí je na vás."],
+  callSlots: ["Po 7. 12. 10:00", "Po 7. 12. 14:00", "Út 8. 12. 9:30", "St 9. 12. 13:00", "Čt 10. 12. 10:00", "Pá 11. 12. 9:00"]
+};
+
+/* ===== Vykreslení ===== */
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString("cs-CZ");
+const A = AUDIT;
+$("barClient").textContent = "Audit webu " + A.url;
+$("barDate").textContent = A.date;
+$("heroClient").innerHTML = "Audit pro <b>SSPŠ</b> · " + A.segment;
+$("verdict").innerHTML = A.verdict;
+$("summary").textContent = A.summary;
+$("facts").innerHTML = A.facts.map(f => `<div class="fact"><strong class="num">${f.v}</strong><span>${f.t}</span></div>`).join("");
+$("factsNote").textContent = A.factsNote;
+$("demoTitle").textContent = A.demoTitle;
+$("demoLead").textContent = A.demoLead;
+$("raceNote").textContent = A.raceNote;
+$("hint").innerHTML = A.hint;
+$("pinlist").innerHTML = A.pins.map(p => `<div class="pinitem"><i>${p.n}</i><span>${p.t}</span></div>`).join("");
+$("oldStat").textContent = A.oldPath.label;
+$("pkLead").textContent = A.pkLead;
+$("footL").textContent = A.client + " · " + A.date;
+
+// Řetěz problémů + drobnosti
+let ch = "";
+A.problems.forEach((p, i) => {
+  ch += `<article class="prob lift"><div class="prob-head"><div class="prob-n">${i + 1}</div><h3>${p.title}</h3></div>
+    <div class="prob-cols"><div><p class="lbl">Co jsme viděli</p><p>${p.seen}</p></div>
+    <div><p class="lbl">Co to stojí</p><p>${p.cost}</p></div>
+    <div class="fix"><p class="lbl">Řešení</p><p>${p.fix}</p></div></div></article>`;
+  ch += i < A.problems.length - 1 ? `<div class="link">${A.links[i] || ""}</div>` : `<div class="link"></div>`;
+});
+ch += `<div class="sum"><h3>${A.chainSum.title}</h3><p>${A.chainSum.text}</p></div>`;
+$("chain").innerHTML = ch;
+$("fixes").innerHTML = A.fixes.map(f => `<li><span><small>${f[0]}</small>${f[1]}</span></li>`).join("");
+$("fixesNote").textContent = A.fixesNote;
+
+// Balíčky
+$("packages").innerHTML = A.packages.map(p => `<article class="pk lift${p.rec ? " rec" : ""}">
+  ${p.rec ? '<span class="pk-tag">Doporučujeme</span>' : ""}
+  <h3>${p.name}</h3><p class="pk-for">${p.for}</p>
+  <ul>${p.items.map(i => `<li>${i}</li>`).join("")}</ul>
+  <div class="solves">Řeší bod ${A.problems.map((_, i) => `<span class="chip ${p.solves.includes(i + 1) ? "y" : "n"}">${i + 1}</span>`).join("")}</div>
+  <p class="pk-price">Cena po 15min hovoru</p></article>`).join("");
+
+// Kalkulačka
+const S = { visits: $("sVisits"), now: $("sNow"), goal: $("sGoal"), conv: $("sConv") };
+Object.keys(S).forEach(k => S[k].value = A.calc[k]);
+const pct = n => n.toFixed(1).replace(".", ",") + " %";
+function calc() {
+  const v = +S.visits.value, n = +S.now.value, g = Math.max(+S.goal.value, n), c = +S.conv.value;
+  $("oVisits").textContent = fmt(v);
+  $("oNow").textContent = pct(n);
+  $("oGoal").textContent = pct(g);
+  $("oConv").textContent = c + " %";
+  const extra = v * (g - n) / 100;
+  $("rCount").textContent = "+" + fmt(extra) + " kontaktů";
+  $("rMonth").textContent = "+" + fmt(extra * c / 100);
+  $("rYear").textContent = "+" + fmt(extra * c / 100 * 5);
+}
+Object.values(S).forEach(s => s.addEventListener("input", calc));
+calc();
+
+// Agenda + výběr termínu hovoru
+$("agenda").innerHTML = A.agenda.map(a => `<li>${a}</li>`).join("");
+let callSlot = null;
+$("slots").innerHTML = A.callSlots.map(s => `<button class="slot tap" aria-pressed="false">${s}</button>`).join("");
+$("slots").addEventListener("click", e => {
+  const b = e.target.closest(".slot"); if (!b) return;
+  $("slots").querySelectorAll(".slot").forEach(x => x.setAttribute("aria-pressed", "false"));
+  b.setAttribute("aria-pressed", "true"); callSlot = b.textContent;
+  $("confirmBtn").disabled = false; $("confirmBtn").textContent = "Hodí se mi: " + callSlot;
+});
+$("confirmBtn").addEventListener("click", () => {
+  $("confirmBox").hidden = false;
+  $("confirmBox").innerHTML = `Stačí odpovědět na e-mail, ve kterém jste audit dostali, a napsat <b>„${callSlot}“</b> (a jestli po telefonu, nebo osobně). Termín potvrdím ještě ten den.`;
+});
+
+/* ===== Kontakty (sdílené telefon + asistent) ===== */
+let leads = 0;
+function addLead() { leads++; $("aiLeads").textContent = "Kontakty " + leads; }
+
+/* ===== AI asistent ===== */
+(function () {
+  const ai = A.assistant;
+  $("aiTitle").innerHTML = ai.title; $("aiLead").textContent = ai.lead;
+  $("aiAv").textContent = ai.avatar; $("aiName").textContent = ai.name; $("aiRole").textContent = ai.role;
+  $("aiPoints").innerHTML = ai.points.map(p => `<li><span><b>${p[0]}</b>${p[1]}</span></li>`).join("");
+  const body = $("chatBody"), used = new Set();
+  const add = (cls, html) => { const m = document.createElement("div"); m.className = "msg " + cls; m.innerHTML = html; body.appendChild(m); body.scrollTop = body.scrollHeight; return m; };
+  const chips = () => { $("chips").innerHTML = ai.qa.map((q, i) => used.has(i) ? "" : `<button class="chip-q tap" data-i="${i}">${q.q}</button>`).join(""); };
+  function answer(qa) {
+    const t = add("bot", '<span class="typing"><i></i><i></i><i></i></span>'); t.style.padding = "0";
+    setTimeout(() => {
+      t.style.padding = "";
+      let h = qa.a;
+      if (qa.cta) h += `<br><button class="msg-cta tap" data-cta="1">${qa.cta}</button>`;
+      t.innerHTML = h; body.scrollTop = body.scrollHeight;
+    }, 900);
+  }
+  function ask(text, qa) { add("me", text); answer(qa || { a: ai.fallback }); chips(); }
+  $("chips").addEventListener("click", e => { const b = e.target.closest(".chip-q"); if (!b) return; const i = +b.dataset.i; used.add(i); ask(ai.qa[i].q, ai.qa[i]); });
+  body.addEventListener("click", e => {
+    const c = e.target.closest(".msg-cta"); if (c && !c.disabled) { c.disabled = true; addLead(); add("bot", ai.ctaReply); }
+  });
+  $("chatForm").addEventListener("submit", e => {
+    e.preventDefault(); const v = $("chatInput").value.trim(); if (!v) return; $("chatInput").value = "";
+    const low = " " + v.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "") + " ";
+    const i = ai.qa.findIndex(q => (q.keys || []).some(k => low.includes(k.normalize("NFD").replace(/[̀-ͯ]/g, ""))));
+    if (i >= 0) used.add(i);
+    ask(v.replace(/</g, "&lt;"), i >= 0 ? ai.qa[i] : null);
+  });
+  add("bot", ai.intro); chips();
+})();
+
+/* ===== Telefon ===== */
+const screen = $("screen");
+let mode = "po", st = { step: 0, ans: [], taps: 0, t0: null, slot: null, done: false }, timer = null;
+
+function setMode(m) {
+  mode = m;
+  $("btnDnes").setAttribute("aria-pressed", m === "dnes");
+  $("btnPo").setAttribute("aria-pressed", m === "po");
+  m === "dnes" ? renderOld() : renderNew();
+}
+$("btnDnes").onclick = () => setMode("dnes");
+$("btnPo").onclick = () => setMode("po");
+
+function renderOld() {
+  clearInterval(timer);
+  const d = A.demo;
+  screen.innerHTML = `<div class="scroll">${d.oldScreen(d)}${A.pins.map(p => `<button class="pin" style="top:${p.top}px;left:${p.left}px" aria-label="Problém ${p.n}" data-pin="${p.n}">${p.n}</button>`).join("")}</div>
+  <div class="loader" id="loader"><b id="ldN">0,0 s</b><div class="loader-track"><div class="loader-fill" id="ldF"></div></div><span>${d.loadCaption}<br>(zrychleno 3×)</span></div>`;
+  screen.querySelectorAll(".pin").forEach(b => b.onclick = () => document.getElementById("problemy").scrollIntoView({ behavior: "smooth" }));
+  const total = d.loadSeconds || 3, dur = total / 3 * 1000, t0 = performance.now();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { $("loader").remove(); return; }
+  (function tick(now) {
+    const ld = $("loader"); if (!ld || mode !== "dnes") return;
+    const p = Math.min((now - t0) / dur, 1);
+    $("ldN").textContent = (p * total).toFixed(1).replace(".", ",") + " s";
+    $("ldF").style.width = p * 100 + "%";
+    if (p < 1) requestAnimationFrame(tick); else setTimeout(() => ld.remove(), 350);
+  })(t0);
+}
+
+function tap() {
+  if (!st.t0) { st.t0 = Date.now(); timer = setInterval(updRace, 250); }
+  st.taps++; updRace();
+}
+function updRace() {
+  const s = st.t0 ? Math.round(((st.doneAt || Date.now()) - st.t0) / 1000) : 0;
+  $("newStat").textContent = st.taps + " klepnutí · " + s + " s";
+  $("newFill").style.width = Math.max(2, Math.min(100, st.taps / A.oldPath.steps * 100)) + "%";
+}
+function resetGuide() { clearInterval(timer); st = { step: 0, ans: [], taps: 0, t0: null, slot: null, done: false }; updRace(); $("raceNote").textContent = A.raceNote; }
+
+function renderNew() {
+  const d = A.demo;
+  screen.innerHTML = `<div class="scroll"><div class="new" style="padding-top:44px">
+    <div class="stu-bar"><span>Pro studenty</span>${d.studentBar.map(s => `<a href="#" tabindex="-1" onclick="return false">${s}</a>`).join("")}</div>
+    <div class="new-head"><span class="new-logo">${d.brand}</span><button class="new-call" tabindex="-1">Přihláška</button></div>
+    <div class="new-hero"><h5>${d.headline}</h5><p>${d.sub}</p></div>
+    <div class="trust">${d.trust.map(t => `<span>${t}</span>`).join("")}</div>
+    <div class="guide" id="guide"></div>
+    <div class="new-sec"><b>${d.why[0]}</b>${d.why[1]}</div>
+    <div class="news-t">Aktuality</div>
+    <div class="news">${d.news.map(n => `<div><b>${n[0]}</b>${n[1]}</div>`).join("")}</div>
+  </div></div>`;
+  renderGuide();
+}
+
+function slotsFor(r, action) {
+  const d = A.demo;
+  if (action === 0) return d.nanecisto.map(s => [s[0], s[1], s[0] + " " + s[1]]);
+  if (action === 1) {
+    const all = r.areas.flatMap(a => d.dod[a]).sort((x, y) => dkey(x[0]) - dkey(y[0])).slice(0, 3);
+    return all.map(s => [s[0], s[2] + " " + s[1], "Den otevřených dveří " + s[0] + " (" + s[2] + ")"]).concat([["Jindy", "individuálně", "Individuální prohlídka"]]);
+  }
+  return [];
+}
+function dkey(s) { const m = s.match(/(\d+)\. (\d+)\./); const mo = +m[2]; return (mo < 8 ? mo + 12 : mo) * 40 + +m[1]; }
+
+function renderGuide() {
+  const d = A.demo, g = $("guide"); if (!g) return;
+  const n = d.steps.length;
+  const prog = `<div class="g-prog">${Array.from({ length: n + 1 }, (_, i) => `<i class="${i <= st.step ? "on" : ""}"></i>`).join("")}</div>`;
+  const parent = st.ans[1] === 1, action = st.ans[2];
+  if (st.done) {
+    const txt = action === 2 ? "Seznam příloh a odkaz na DiPSy máte v e-mailu." : st.slot === "Individuální prohlídka" ? "Ozveme se do dvou pracovních dnů a domluvíme individuální prohlídku." : "Máte zapsáno: " + st.slot + ". Den předem pošleme připomínku.";
+    g.innerHTML = `<div class="g-done in"><div class="g-check"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div>
+      <h6 style="margin:0;font-size:18px;font-weight:800">Hotovo, ${parent ? "ozveme se vám" : "ozveme se ti"}</h6>
+      <p style="font-size:12.5px;color:#57534E;margin-top:6px">${txt}${parent ? " Pošleme i přehled kritérií přijímacího řízení pro rodiče." : ""}</p>
+      <p style="font-size:11px;color:#A8A29E;margin-top:8px">Škola teď má kontakt na zájemce a ví, o jaký obor stojí.</p>
+      <button class="g-back" id="gAgain">Zkusit znovu</button></div>`;
+    $("gAgain").onclick = () => { resetGuide(); renderGuide(); };
+    return;
+  }
+  if (st.step < n) {
+    const s = d.steps[st.step];
+    const q = st.step === 2 && parent ? "Co chcete udělat jako první?" : s.q;
+    g.innerHTML = prog + `<div class="in"><div class="g-q">${q}</div><div class="g-opts">${s.opts.map((o, i) => `<button class="g-opt tap" data-i="${i}">${o[0]}${o[1] ? `<small>${o[1]}</small>` : ""}</button>`).join("")}</div>
+      ${st.step > 0 ? '<button class="g-back" id="gBack">← Zpět</button>' : ""}</div>`;
+    g.querySelectorAll(".g-opt").forEach(b => b.onclick = () => { tap(); st.ans[st.step] = +b.dataset.i; st.step++; renderGuide(); });
+    if ($("gBack")) $("gBack").onclick = () => { st.step--; renderGuide(); };
+    return;
+  }
+  const r = d.results[st.ans[0]] || d.results[0];
+  const slots = slotsFor(r, action);
+  const ctaLabel = action === 2 ? "Poslat seznam příloh" : "Vyberte termín";
+  const actionBlock = action === 2
+    ? `<p style="font-weight:700;color:#111;margin-top:12px;font-size:13px">Co budeš potřebovat</p><ul class="g-list">${d.attach.map(a => `<li>${a}</li>`).join("")}</ul>`
+    : `<p style="font-weight:700;color:#111;margin-top:12px;font-size:13px">${action === 0 ? "Přijímačky nanečisto" : "Přijď se podívat"}</p>${action === 0 ? `<p style="font-size:11.5px">${d.nanecistoNote}</p>` : ""}
+       <div class="g-slots" style="grid-template-columns:repeat(${slots.length > 3 ? 2 : 3},1fr)">${slots.map(s => `<button class="g-slot tap" aria-pressed="false" data-s="${s[2]}">${s[0]}<small>${s[1]}</small></button>`).join("")}</div>`;
+  g.innerHTML = prog + `<div class="g-res in"><span class="g-res-tag">Tobě by sedl obor</span><h6>${r.title}</h6><p>${r.text}</p>
+    <span class="g-bld">● ${r.bld}</span>
+    ${r.meta ? `<p style="font-weight:700;color:#111;margin-top:8px">${r.meta}</p>` : ""}
+    ${actionBlock}
+    <input class="g-contact" type="text" inputmode="email" placeholder="${parent ? "Váš e-mail nebo telefon" : "Tvůj e-mail nebo telefon rodiče"}" aria-label="Kontakt">
+    <button class="g-cta tap" id="gCta" ${action === 2 ? "" : "disabled"}>${ctaLabel}</button>
+    <div class="g-ther"><div class="g-av">${d.person[0]}</div><div><b>${d.person[1]}</b><span>${d.person[2]}</span></div></div>
+    <button class="g-back" id="gBack">← Zpět</button></div>`;
+  g.querySelectorAll(".g-slot").forEach(b => b.onclick = () => {
+    tap(); g.querySelectorAll(".g-slot").forEach(x => x.setAttribute("aria-pressed", "false"));
+    b.setAttribute("aria-pressed", "true"); st.slot = b.dataset.s;
+    $("gCta").disabled = false; $("gCta").textContent = st.slot === "Individuální prohlídka" ? "Chci individuální prohlídku" : "Zapsat se · " + b.firstChild.textContent;
+  });
+  $("gCta").onclick = () => {
+    tap(); st.done = true; st.doneAt = Date.now(); clearInterval(timer); updRace(); addLead();
+    const s = Math.max(1, Math.round((st.doneAt - st.t0) / 1000));
+    $("raceNote").innerHTML = `<b>Hotovo za ${st.taps} klepnutí a ${s} s a škola má kontakt.</b> Dnes ${A.oldPath.compare}`;
+    renderGuide();
+  };
+  $("gBack").onclick = () => { st.step--; renderGuide(); };
+}
+
+setMode("po");
+</script>
+
+</body>
+</html>

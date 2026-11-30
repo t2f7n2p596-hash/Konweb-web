@@ -26,6 +26,7 @@ Texty jsou přímo v `index.html` (otázky rozcestníku v `QUESTIONS`, služby v
 Složka `audity/` obsahuje interaktivní audity klientských webů, každý jako samostatný `index.html`:
 
 - `audity/dermaline/` – audit dermalineclinic.cz, po nasazení na `<doména>/audity/dermaline/`
+- `audity/ssps/` – audit ssps.cz (Smíchovská střední), po nasazení na `<doména>/audity/ssps/`
 - `audity/sablona/` – šablona na smyšleném klientovi
 
 Nový audit: zkopírujte `audity/sablona/` do `audity/<klient>/` a upravte jen objekt `const AUDIT = { ... }`. Stránky auditů mají `noindex`, takže se neobjeví ve vyhledávačích. Repozitář je ale veřejný, kód auditů si tedy na GitHubu může přečíst kdokoli.
