@@ -312,8 +312,10 @@ function validate(f) {
 }
 
 /* Kam chodí poptávky z formulářů (FormSubmit, bez backendu). */
-const LEAD_EMAIL = 'kristian.muller99@gmail.com';
-const LEAD_ENDPOINT = 'https://formsubmit.co/ajax/' + LEAD_EMAIL;
+const FORMSUBMIT_KEY = 'aeac95289ccdc6b74c401c0b06a93a54';
+const LEAD_ENDPOINT = 'https://formsubmit.co/ajax/' + FORMSUBMIT_KEY;
+const FALLBACK_EMAIL = 'kristian.muller99@gmail.com';
+const CONTACT_PHONE = '+420 703 301 622';
 
 function AuditForm({ summary, onRestart, p = 'a' }) {
   const [form, setForm] = useState({ url: '', email: '', phone: '' });
@@ -330,10 +332,31 @@ function AuditForm({ summary, onRestart, p = 'a' }) {
     if (first) { document.getElementById(p + '-' + first)?.focus(); return; }
     if (sending) return;
     setSending(true); setFailed(false);
+    const siteClean = form.url.trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
+    const autoReply = [
+      'Dobrý den,',
+      '',
+      'děkujeme za vyplnění poptávky na webu KonWeb. Váš požadavek jsme v pořádku přijali:',
+      '• Web: ' + siteClean,
+      '• Telefon: ' + form.phone.trim(),
+      summary ? '• Vybraný směr a doporučení: ' + summary : null,
+      '',
+      'Web si předem projdeme a ozveme se vám s návrhem termínu krátkého 15minutového hovoru.',
+      '',
+      'S pozdravem',
+      'Kristian Müller',
+      CONTACT_PHONE
+    ].filter(Boolean).join('\n');
+
     const payload = {
-      _subject: 'KonWeb: nová žádost o audit (' + form.url.trim() + ')',
-      _template: 'table', _captcha: 'false',
-      'Web': form.url.trim(), 'E-mail': form.email.trim(), 'Telefon': form.phone.trim(),
+      _subject: 'KonWeb: nová žádost o audit (' + siteClean + ')',
+      _template: 'table',
+      _captcha: 'false',
+      _autoresponse: autoReply,
+      email: form.email.trim(),
+      'Web': siteClean,
+      'E-mail': form.email.trim(),
+      'Telefon': form.phone.trim(),
       'Odkud': p === 'a' ? 'Výsledek rozcestníku' : 'Sekce Audit na míru',
       'Odpovědi v rozcestníku': summary || '—',
       _replyto: form.email.trim(),
@@ -352,7 +375,7 @@ function AuditForm({ summary, onRestart, p = 'a' }) {
           <span className="grid place-items-center w-9 h-9 rounded-full bg-forest text-white"><Tick /></span>
           <p className="font-semibold text-lg">Audit je domluvený.</p>
         </div>
-        <p className="mt-4 text-stone">Web <span className="text-ink font-medium break-all">{site}</span> projdeme {summary ? 'podle vaší diagnostiky ' : ''}ještě před hovorem. Návrh termínu 15minutového hovoru pošleme na <span className="text-ink font-medium [overflow-wrap:anywhere]">{form.email.trim()}</span>.</p>
+        <p className="mt-4 text-stone">Web <span className="text-ink font-medium break-all">{site}</span> projdeme {summary ? 'podle vaší diagnostiky ' : ''}ještě před hovorem. Potvrzení i návrh termínu 15minutového hovoru jsme poslali na <span className="text-ink font-medium [overflow-wrap:anywhere]">{form.email.trim()}</span>.</p>
         {summary && <p className="mt-3 text-stone">Probereme směr: <span className="text-ink">{summary}</span>.</p>}
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
           <button type="button" onClick={() => setSent(false)} className="text-forest underline underline-offset-4 decoration-1 py-2">Upravit údaje</button>
@@ -388,7 +411,7 @@ function AuditForm({ summary, onRestart, p = 'a' }) {
         {sending ? 'Odesílám…' : <>Domluvit bezplatný audit a 15minutový hovor <Arrow className="transition-transform group-hover:translate-x-1" /></>}
       </button>
       {failed && (
-        <p role="alert" className="text-[15px] text-alert leading-relaxed">Odeslání se nepodařilo. Zkuste to prosím znovu, nebo napište rovnou na <a className="underline underline-offset-4" href={'mailto:' + LEAD_EMAIL + '?subject=' + encodeURIComponent('Audit webu ' + form.url.trim()) + '&body=' + encodeURIComponent('Web: ' + form.url.trim() + '\nE-mail: ' + form.email.trim() + '\nTelefon: ' + form.phone.trim() + (summary ? '\nOdpovědi: ' + summary : ''))}>{LEAD_EMAIL}</a>.</p>
+        <p role="alert" className="text-[15px] text-alert leading-relaxed">Odeslání se nepodařilo. Zkuste to prosím znovu, nebo napište rovnou na <a className="underline underline-offset-4" href={'mailto:' + FALLBACK_EMAIL + '?subject=' + encodeURIComponent('Audit webu ' + form.url.trim()) + '&body=' + encodeURIComponent('Web: ' + form.url.trim() + '\nE-mail: ' + form.email.trim() + '\nTelefon: ' + form.phone.trim() + (summary ? '\nOdpovědi: ' + summary : ''))}>{FALLBACK_EMAIL}</a>.</p>
       )}
       <p className="text-[15px] text-stone leading-relaxed">Bez závazků a prodejního tlaku. Web projdeme ještě před hovorem a ukážeme konkrétní místa, kde vám utíkají poptávky.</p>
     </form>
@@ -453,58 +476,6 @@ function HeroChart() {
           <circle r="4.5" fill="#047857"><animateMotion dur="7s" repeatCount="indefinite" path={line} keyPoints="0;1;1" keyTimes="0;0.46;1" calcMode="linear" /></circle>
         </g>
       )}
-    </svg>
-  );
-}
-
-/* Graf: stejný provoz, exponenciálně rostoucí počet poptávek. Bez čísel, jde o tvar křivky. */
-function GrowthChart({ className = '', compact = false }) {
-  const W = 220, H = 130, L = 8, R = 206, T = 14, B = 112;
-  const pts = Array.from({ length: 25 }, (_, i) => {
-    const x = i / 24, y = (Math.exp(3.2 * x) - 1) / (Math.exp(3.2) - 1);
-    return [L + x * (R - L), B - y * (B - T)];
-  });
-  const line = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L ');
-  const area = line + ` L ${R} ${B} L ${L} ${B} Z`;
-  const end = pts[pts.length - 1];
-  const bars = [0.12, 0.28, 0.48, 0.72, 0.9].map((x, i) => {
-    const y = (Math.exp(3.2 * x) - 1) / (Math.exp(3.2) - 1);
-    return { x: L + x * (R - L) - 7, h: Math.max(4, y * (B - T) * 0.9) };
-  });
-  return (
-    <svg className={'draw-now ' + className} viewBox={compact ? '0 0 220 120' : `0 0 ${W} ${H}`} fill="none" role="img" aria-label="Graf: počet poptávek roste exponenciálně nahoru">
-      <defs>
-        <linearGradient id={compact ? 'gAreaC' : 'gArea'} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#047857" stopOpacity=".28" /><stop offset="1" stopColor="#047857" stopOpacity="0" /></linearGradient>
-      </defs>
-      {!compact && [T + 10, (T + B) / 2, B].map(y => <line key={y} x1={L} x2={R} y1={y} y2={y} stroke="#E4E1DA" strokeDasharray={y === B ? '' : '3 4'} />)}
-      {!compact && bars.map((b, i) => <rect key={i} className="dot" style={{ animationDelay: 0.2 + i * 0.12 + 's' }} x={b.x} y={B - b.h} width="14" height={b.h} rx="3" fill="#E8F5EF" />)}
-      <path d={area} fill={compact ? 'url(#gAreaC)' : 'url(#gArea)'} className="dot" style={{ animationDelay: '.9s' }} />
-      <path className="ln" pathLength="1" d={line} stroke="#047857" strokeWidth={compact ? 5 : 3} strokeLinecap="round" strokeLinejoin="round" />
-      <circle className="pulse" cx={end[0]} cy={end[1]} r={compact ? 9 : 6} fill="#047857" />
-      <circle className="dot" cx={end[0]} cy={end[1]} r={compact ? 9 : 6} fill="#047857" stroke="#FFFFFF" strokeWidth="2.5" />
-      {!compact && <text x={L} y={H - 2} fontSize="9" fill="#8A857E" fontFamily="Manrope, sans-serif">dnes</text>}
-      {!compact && <text x={R} y={H - 2} fontSize="9" fill="#047857" fontWeight="700" textAnchor="end" fontFamily="Manrope, sans-serif">poptávky po spuštění</text>}
-    </svg>
-  );
-}
-
-/* Desítky cest se sbíhají do jednoho kroku: filozofie webu v jednom obrázku. */
-function PathsArt({ className = '' }) {
-  const wander = [
-    'M4 18 C 40 0, 58 58, 30 66 S 78 118, 128 66',
-    'M4 56 C 34 92, 66 18, 88 48 S 104 84, 128 66',
-    'M4 104 C 52 128, 36 36, 80 90 S 112 58, 128 66',
-    'M4 38 C 22 62, 64 112, 70 70 S 100 36, 128 66',
-    'M4 80 C 26 50, 46 124, 62 96 S 96 102, 128 66'
-  ];
-  return (
-    <svg className={'draw-now ' + className} viewBox="0 0 240 132" fill="none" role="img" aria-label="Desítky cest se sbíhají do jednoho jasného kroku">
-      {wander.map((d, i) => <path key={i} className="ln" pathLength="1" d={d} stroke="#C9C4BC" strokeWidth="1.4" strokeLinecap="round" />)}
-      <path className="ln late" pathLength="1" d="M128 66 H 222" stroke="#047857" strokeWidth="3" strokeLinecap="round" />
-      <circle className="dot" cx="226" cy="66" r="7" fill="#047857" />
-      <circle className="dot" cx="226" cy="66" r="2.6" fill="#FFFFFF" />
-      <text x="4" y="128" fontSize="9" fill="#8A857E" fontFamily="Manrope, sans-serif">desítky stránek</text>
-      <text x="236" y="92" fontSize="9" fill="#047857" fontWeight="700" textAnchor="end" fontFamily="Manrope, sans-serif">jeden krok</text>
     </svg>
   );
 }
