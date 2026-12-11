@@ -314,15 +314,11 @@ function validate(f) {
 /* Kam chodí poptávky z formulářů (FormSubmit, bez backendu). */
 const FORMSUBMIT_KEY = 'aeac95289ccdc6b74c401c0b06a93a54';
 const LEAD_ENDPOINT = 'https://formsubmit.co/ajax/' + FORMSUBMIT_KEY;
-const FALLBACK_EMAIL = 'kristian.muller99@gmail.com';
-const CONTACT_PHONE = '+420 703 301 622';
 
 function AuditForm({ summary, onRestart, p = 'a' }) {
   const [form, setForm] = useState({ url: '', email: '', phone: '' });
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
-  const [failed, setFailed] = useState(false);
   const set = k => e => { setForm({ ...form, [k]: e.target.value }); if (errors[k]) setErrors({ ...errors, [k]: undefined }); };
   function submit(ev) {
     ev.preventDefault();
@@ -330,42 +326,28 @@ function AuditForm({ summary, onRestart, p = 'a' }) {
     setErrors(e);
     const first = Object.keys(e)[0];
     if (first) { document.getElementById(p + '-' + first)?.focus(); return; }
-    if (sending) return;
-    setSending(true); setFailed(false);
-    const siteClean = form.url.trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
-    const autoReply = [
-      'Dobrý den,',
-      '',
-      'děkujeme za vyplnění poptávky na webu KonWeb. Váš požadavek jsme v pořádku přijali:',
-      '• Web: ' + siteClean,
-      '• Telefon: ' + form.phone.trim(),
-      summary ? '• Vybraný směr a doporučení: ' + summary : null,
-      '',
-      'Web si předem projdeme a ozveme se vám s návrhem termínu krátkého 15minutového hovoru.',
-      '',
-      'S pozdravem',
-      'Kristian Müller',
-      CONTACT_PHONE
-    ].filter(Boolean).join('\n');
 
-    const payload = {
-      _subject: 'KonWeb: nová žádost o audit (' + siteClean + ')',
-      _template: 'table',
-      _captcha: 'false',
-      _autoresponse: autoReply,
-      email: form.email.trim(),
-      'Web': siteClean,
-      'E-mail': form.email.trim(),
-      'Telefon': form.phone.trim(),
-      'Odkud': p === 'a' ? 'Výsledek rozcestníku' : 'Sekce Audit na míru',
-      'Odpovědi v rozcestníku': summary || '—',
-      _replyto: form.email.trim(),
-    };
-    fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
-      .then(r => r.ok ? r.json() : Promise.reject(r.status))
-      .then(d => { if (d && (d.success === false || d.success === 'false')) throw new Error('fail'); setSent(true); })
-      .catch(() => setFailed(true))
-      .finally(() => setSending(false));
+    const siteClean = form.url.trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+    const fd = new FormData();
+    fd.append('_subject', 'KonWeb: nová žádost o audit (' + siteClean + ')');
+    fd.append('_template', 'table');
+    fd.append('_captcha', 'false');
+    fd.append('Web', siteClean);
+    fd.append('E-mail', form.email.trim());
+    fd.append('Telefon', form.phone.trim());
+    fd.append('Odkud', p === 'a' ? 'Výsledek rozcestníku' : 'Sekce Audit na míru');
+    fd.append('Odpovědi v rozcestníku', summary || '—');
+    fd.append('_replyto', form.email.trim());
+
+    setSent(true);
+
+    fetch(LEAD_ENDPOINT, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: fd,
+      keepalive: true
+    }).catch(() => {});
   }
   if (sent) {
     const site = form.url.trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -375,7 +357,7 @@ function AuditForm({ summary, onRestart, p = 'a' }) {
           <span className="grid place-items-center w-9 h-9 rounded-full bg-forest text-white"><Tick /></span>
           <p className="font-semibold text-lg">Audit je domluvený.</p>
         </div>
-        <p className="mt-4 text-stone">Web <span className="text-ink font-medium break-all">{site}</span> projdeme {summary ? 'podle vaší diagnostiky ' : ''}ještě před hovorem. Potvrzení i návrh termínu 15minutového hovoru jsme poslali na <span className="text-ink font-medium [overflow-wrap:anywhere]">{form.email.trim()}</span>.</p>
+        <p className="mt-4 text-stone">Web <span className="text-ink font-medium break-all">{site}</span> projdeme {summary ? 'podle vaší diagnostiky ' : ''}ještě před hovorem. Návrh termínu 15minutového hovoru pošleme na <span className="text-ink font-medium [overflow-wrap:anywhere]">{form.email.trim()}</span>.</p>
         {summary && <p className="mt-3 text-stone">Probereme směr: <span className="text-ink">{summary}</span>.</p>}
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
           <button type="button" onClick={() => setSent(false)} className="text-forest underline underline-offset-4 decoration-1 py-2">Upravit údaje</button>
@@ -407,12 +389,9 @@ function AuditForm({ summary, onRestart, p = 'a' }) {
           <Err k="phone" />
         </div>
       </div>
-      <button type="submit" disabled={sending} aria-busy={sending} className="group w-full min-h-[60px] rounded-[10px] bg-forest hover:bg-forestdeep disabled:opacity-70 disabled:cursor-wait text-white font-medium text-[17px] px-5 flex items-center justify-center gap-3 transition-colors">
-        {sending ? 'Odesílám…' : <>Domluvit bezplatný audit a 15minutový hovor <Arrow className="transition-transform group-hover:translate-x-1" /></>}
+      <button type="submit" className="group w-full min-h-[60px] rounded-[10px] bg-forest hover:bg-forestdeep text-white font-medium text-[17px] px-5 flex items-center justify-center gap-3 transition-colors">
+        Domluvit bezplatný audit a 15minutový hovor <Arrow className="transition-transform group-hover:translate-x-1" />
       </button>
-      {failed && (
-        <p role="alert" className="text-[15px] text-alert leading-relaxed">Odeslání se nepodařilo. Zkuste to prosím znovu, nebo napište rovnou na <a className="underline underline-offset-4" href={'mailto:' + FALLBACK_EMAIL + '?subject=' + encodeURIComponent('Audit webu ' + form.url.trim()) + '&body=' + encodeURIComponent('Web: ' + form.url.trim() + '\nE-mail: ' + form.email.trim() + '\nTelefon: ' + form.phone.trim() + (summary ? '\nOdpovědi: ' + summary : ''))}>{FALLBACK_EMAIL}</a>.</p>
-      )}
       <p className="text-[15px] text-stone leading-relaxed">Bez závazků a prodejního tlaku. Web projdeme ještě před hovorem a ukážeme konkrétní místa, kde vám utíkají poptávky.</p>
     </form>
   );
