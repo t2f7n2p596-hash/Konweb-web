@@ -39,6 +39,70 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Co nejvíc zvyšuje konverzi firemního webu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nejčastěji odstranění nejistoty: jasné sdělení v prvních vteřinách, orientační cena, jednoduchá cesta k poptávce (například krokový rozcestník místo dlouhého formuláře) a možnost dostat odpověď i mimo pracovní dobu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Musím kvůli kalkulačce zveřejňovat přesný ceník?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ne. Stačí orientační rozpětí nebo doporučený balíček. Cílem je, aby zákazník věděl, do čeho jde, ne aby viděl vaši přesnou kalkulaci."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Nevymýšlí si AI poradce odpovědi, které neplatí?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ne. Odpovídá výhradně z vašich schválených podkladů. Když odpověď nezná, řekne to a dotaz předá vám, místo aby si něco domýšlel."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Musíme kvůli tomu předělávat celý web od nuly?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ne vždy. Často stačí doplnit konverzní prvky do stávajícího webu nebo upravit klíčovou vstupní stránku."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak dlouho trvá příprava a kolik času to zabere nám?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Rozsah a termín řekneme po auditu podle toho, co u vás dává smysl. Od vás potřebujeme hlavně podklady o službách a cenách a krátké odsouhlasení návrhu, většinu práce děláme my."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Kolik stojí konverzní web nebo rozcestník?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Základní úprava vstupu a rozcestník vychází orientačně na 25 000 – 40 000 Kč, konverzní balíček na 60 000 – 85 000 Kč a komplexní systém od 90 000 Kč. Přesnou cenu řekneme po bezplatném auditu."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Je audit webu opravdu zdarma?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ano. Audit i 15minutový hovor jsou zdarma a nezávazné. Ukážeme, kde vám web ztrácí poptávky, a co byste s tím mohli udělat."
+   }
+  }
+ ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
@@ -122,12 +186,41 @@
   .mark-late::before { animation: none; transition: transform 1s .45s cubic-bezier(.65,0,.25,1); }
   .reveal-pre .mark-late::before { transform: scaleX(0); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .in-r, .in-l, .in-up, .stagger > *, .ln, .dot, .pulse, .pop, .shimmer, .tick-in, .blob-a, .blob-b, .marquee, .mark-word::before { animation: none !important; } .tap:active { transform: none; } .reveal-pre { opacity: 1; transform: none; } * { transition: none !important; } }
+  .prerender { visibility: hidden; height: 100vh; overflow: hidden; }
   input::placeholder { color: #8A857E; }
   ::selection { background: #047857; color: #FFFFFF; }
 </style>
 </head>
 <body>
-<div id="root"></div>
+<div id="root"><div class="prerender">
+<h1>KonWeb – zvýšení konverzí a více poptávek z webu</h1>
+<p>Weby na míru a konverzní rozcestníky pro zaběhlé firmy. Bezplatný audit webu a 15minutový hovor.</p>
+<section><h2>Co reálně zvyšuje konverze</h2><p>Pět konkrétních prvků, na kterých stavíme weby klientům. Každý odstraňuje jeden důvod, proč zákazník odejde bez poptávky.</p><ol>
+<li><h3>Cena bez nejistoty</h3><p>Běžný web: „Cena na vyžádání.“ Zákazník neví, jestli je to pro něj 5 nebo 500 tisíc, a radši nenapíše.</p><p>Konverzní web: Orientační kalkulačka nebo rozpětí. Člověk během minuty vidí, do čeho jde, a poptává už s jasnou představou.</p></li>
+<li><h3>První 3 vteřiny</h3><p>Běžný web: Nahoře pozdrav, logo a obecné „jsme tu pro vás“. Návštěvník musí hledat, jestli je vůbec na správném místě.</p><p>Konverzní web: Hned nad ohybem je jasné, pro koho web je, jaký problém řeší a jaký je první krok.</p></li>
+<li><h3>Poptávka bez tření</h3><p>Běžný web: Dlouhý kontaktní formulář s prázdným polem „Vaše zpráva“. Člověk neví, co napsat, a odejde.</p><p>Konverzní web: Krokový rozcestník: zákazník jen nakliká svou situaci a vy dostanete poptávku, která už má kontext.</p></li>
+<li><h3>Poptávky i večer a o víkendu</h3><p>Běžný web: Dotazy večer a o víkendu nemá kdo zodpovědět. Než se firma ozve, zájemce je u konkurence.</p><p>Konverzní web: AI poradce 24/7 odpoví z ověřených podkladů firmy a předá rozpracovanou poptávku dál.</p></li>
+<li><h3>Důvěra v místě rozhodnutí</h3><p>Běžný web: Reference a recenze jsou schované na samostatné podstránce, kam se nikdo neproklikne.</p><p>Konverzní web: Krátká reference, jasný postup a „co bude dál“ přímo u tlačítka, kde se člověk rozhoduje.</p></li>
+</ol><h3>Kde dnes firmám utíkají poptávky</h3><ol>
+<li><strong>„Jsem tu správně?“</strong> Úvodní obrazovka mluví o firmě, ne o jeho problému. Pochybnost číslo jedna.</li>
+<li><strong>„Kolik to asi bude stát?“</strong> Ceník nikde. Představa, že „to bude drahé“, vyhrává nad zvědavostí.</li>
+<li><strong>„Jak by to vlastně probíhalo?“</strong> Neví, co se stane po odeslání formuláře. Volat se mu nechce.</li>
+<li><strong>„Podívám se jinam.“</strong> Zavře záložku. Ne proto, že by služba byla špatná, ale protože bylo snazší odejít než se zeptat.</li>
+</ol></section><section><h2>Jak odpovídá AI poradce</h2><p>AI poradce odpovídá zákazníkům 24/7 výhradně z ověřených podkladů firmy. Když odpověď nezná, nevymýšlí si a dotaz předá firmě.</p></section>
+<section><h2>Jak to u nás probíhá</h2><ol>
+<li><h3>Audit a návrh řešení zdarma</h3><p>Projdeme váš web očima zákazníka a na 15minutovém hovoru ukážeme konkrétní koncept, ne obecné rady.</p></li>
+<li><h3>Příprava na míru</h3><p>Rozcestník, kalkulačku nebo AI poradce napojíme na vaše reálné služby a ceník. Od vás potřebujeme jen podklady a krátké odsouhlasení.</p></li>
+<li><h3>Spuštění a ladění podle dat</h3><p>Sledujeme, kde lidé klikají, kde odcházejí a kolik jich poptá. Podle toho dál upravujeme.</p></li>
+</ol></section><section><h2>Časté otázky majitelů firem</h2>
+<h3>Co nejvíc zvyšuje konverzi firemního webu?</h3><p>Nejčastěji odstranění nejistoty: jasné sdělení v prvních vteřinách, orientační cena, jednoduchá cesta k poptávce (například krokový rozcestník místo dlouhého formuláře) a možnost dostat odpověď i mimo pracovní dobu.</p>
+<h3>Musím kvůli kalkulačce zveřejňovat přesný ceník?</h3><p>Ne. Stačí orientační rozpětí nebo doporučený balíček. Cílem je, aby zákazník věděl, do čeho jde, ne aby viděl vaši přesnou kalkulaci.</p>
+<h3>Nevymýšlí si AI poradce odpovědi, které neplatí?</h3><p>Ne. Odpovídá výhradně z vašich schválených podkladů. Když odpověď nezná, řekne to a dotaz předá vám, místo aby si něco domýšlel.</p>
+<h3>Musíme kvůli tomu předělávat celý web od nuly?</h3><p>Ne vždy. Často stačí doplnit konverzní prvky do stávajícího webu nebo upravit klíčovou vstupní stránku.</p>
+<h3>Jak dlouho trvá příprava a kolik času to zabere nám?</h3><p>Rozsah a termín řekneme po auditu podle toho, co u vás dává smysl. Od vás potřebujeme hlavně podklady o službách a cenách a krátké odsouhlasení návrhu, většinu práce děláme my.</p>
+<h3>Kolik stojí konverzní web nebo rozcestník?</h3><p>Základní úprava vstupu a rozcestník vychází orientačně na 25 000 – 40 000 Kč, konverzní balíček na 60 000 – 85 000 Kč a komplexní systém od 90 000 Kč. Přesnou cenu řekneme po bezplatném auditu.</p>
+<h3>Je audit webu opravdu zdarma?</h3><p>Ano. Audit i 15minutový hovor jsou zdarma a nezávazné. Ukážeme, kde vám web ztrácí poptávky, a co byste s tím mohli udělat.</p>
+</section>
+</div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
@@ -1154,6 +1247,200 @@ function About() {
   );
 }
 
+/* ================= Co reálně zvyšuje konverze ================= */
+const LEVERS = [{"title": "Cena bez nejistoty", "before": "„Cena na vyžádání.“ Zákazník neví, jestli je to pro něj 5 nebo 500 tisíc, a radši nenapíše.", "after": "Orientační kalkulačka nebo rozpětí. Člověk během minuty vidí, do čeho jde, a poptává už s jasnou představou."}, {"title": "První 3 vteřiny", "before": "Nahoře pozdrav, logo a obecné „jsme tu pro vás“. Návštěvník musí hledat, jestli je vůbec na správném místě.", "after": "Hned nad ohybem je jasné, pro koho web je, jaký problém řeší a jaký je první krok."}, {"title": "Poptávka bez tření", "before": "Dlouhý kontaktní formulář s prázdným polem „Vaše zpráva“. Člověk neví, co napsat, a odejde.", "after": "Krokový rozcestník: zákazník jen nakliká svou situaci a vy dostanete poptávku, která už má kontext."}, {"title": "Poptávky i večer a o víkendu", "before": "Dotazy večer a o víkendu nemá kdo zodpovědět. Než se firma ozve, zájemce je u konkurence.", "after": "AI poradce 24/7 odpoví z ověřených podkladů firmy a předá rozpracovanou poptávku dál."}, {"title": "Důvěra v místě rozhodnutí", "before": "Reference a recenze jsou schované na samostatné podstránce, kam se nikdo neproklikne.", "after": "Krátká reference, jasný postup a „co bude dál“ přímo u tlačítka, kde se člověk rozhoduje."}];
+const LEAKS = [["Jsem tu správně?", "Úvodní obrazovka mluví o firmě, ne o jeho problému. Pochybnost číslo jedna."], ["Kolik to asi bude stát?", "Ceník nikde. Představa, že „to bude drahé“, vyhrává nad zvědavostí."], ["Jak by to vlastně probíhalo?", "Neví, co se stane po odeslání formuláře. Volat se mu nechce."], ["Podívám se jinam.", "Zavře záložku. Ne proto, že by služba byla špatná, ale protože bylo snazší odejít než se zeptat."]];
+const STEPS = [["Audit a návrh řešení zdarma", "Projdeme váš web očima zákazníka a na 15minutovém hovoru ukážeme konkrétní koncept, ne obecné rady."], ["Příprava na míru", "Rozcestník, kalkulačku nebo AI poradce napojíme na vaše reálné služby a ceník. Od vás potřebujeme jen podklady a krátké odsouhlasení."], ["Spuštění a ladění podle dat", "Sledujeme, kde lidé klikají, kde odcházejí a kolik jich poptá. Podle toho dál upravujeme."]];
+const FAQ = [["Co nejvíc zvyšuje konverzi firemního webu?", "Nejčastěji odstranění nejistoty: jasné sdělení v prvních vteřinách, orientační cena, jednoduchá cesta k poptávce (například krokový rozcestník místo dlouhého formuláře) a možnost dostat odpověď i mimo pracovní dobu."], ["Musím kvůli kalkulačce zveřejňovat přesný ceník?", "Ne. Stačí orientační rozpětí nebo doporučený balíček. Cílem je, aby zákazník věděl, do čeho jde, ne aby viděl vaši přesnou kalkulaci."], ["Nevymýšlí si AI poradce odpovědi, které neplatí?", "Ne. Odpovídá výhradně z vašich schválených podkladů. Když odpověď nezná, řekne to a dotaz předá vám, místo aby si něco domýšlel."], ["Musíme kvůli tomu předělávat celý web od nuly?", "Ne vždy. Často stačí doplnit konverzní prvky do stávajícího webu nebo upravit klíčovou vstupní stránku."], ["Jak dlouho trvá příprava a kolik času to zabere nám?", "Rozsah a termín řekneme po auditu podle toho, co u vás dává smysl. Od vás potřebujeme hlavně podklady o službách a cenách a krátké odsouhlasení návrhu, většinu práce děláme my."], ["Kolik stojí konverzní web nebo rozcestník?", "Základní úprava vstupu a rozcestník vychází orientačně na 25 000 – 40 000 Kč, konverzní balíček na 60 000 – 85 000 Kč a komplexní systém od 90 000 Kč. Přesnou cenu řekneme po bezplatném auditu."], ["Je audit webu opravdu zdarma?", "Ano. Audit i 15minutový hovor jsou zdarma a nezávazné. Ukážeme, kde vám web ztrácí poptávky, a co byste s tím mohli udělat."]];
+const DEMO = {"firm": "Fyzio Ukázka", "note": "Smyšlená fyzioterapie. Poradce odpovídá jen z jejích podkladů.", "qa": [["Kolik stojí první vyšetření?", "Vstupní vyšetření s terapií trvá 60 minut a stojí 1 400 Kč. Chcete vybrat termín? Nejbližší volné jsou ve čtvrtek odpoledne.", "Ceník služeb"], ["Máte otevřeno i o víkendu?", "V sobotu ordinujeme 8–12 h, v neděli je zavřeno. Rezervaci si ale můžete udělat kdykoli online, i teď.", "Otevírací doba"], ["Bolí mě záda po sezení v práci, pomůžete mi?", "S bolestmi zad z dlouhého sezení pracujeme často. Doporučuji začít vstupním vyšetřením, kde terapeut zjistí příčinu a navrhne cviky. Mám vám poslat volné termíny?", "Služby a postup"], ["Proplácí to pojišťovna?", "K tomu nemám ověřenou informaci, takže nebudu hádat. Dotaz jsem předal recepci, ozve se vám do druhého dne. Můžete mi nechat e-mail nebo telefon?", null]]};
+
+function Konverze() {
+  return (
+    <section id="co-zvysuje-konverze" className="border-t border-rule bg-paper scroll-mt-20">
+      <div className="wrap py-20 sm:py-28">
+        <Reveal>
+          <p className="text-[12px] sm:text-[13px] font-bold tracking-[0.14em] text-forest">NAŠE METODIKA</p>
+          <h2 className="display mt-4 text-[34px] sm:text-[50px] leading-[1.04] max-w-3xl">Co reálně <span className="mark-word mark-late">zvyšuje konverze</span></h2>
+          <p className="mt-4 text-stone text-[17px] sm:text-lg leading-relaxed max-w-2xl">Žádná kouzla. Pět konkrétních prvků, na kterých stavíme weby klientům. Každý odstraňuje jeden důvod, proč zákazník odejde bez poptávky.</p>
+        </Reveal>
+        <div className="mt-12 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-6">
+          {LEVERS.map((l, i) => (
+            <Reveal key={l.title} className={'h-full ' + (i < 3 ? 'lg:col-span-2' : 'lg:col-span-3') + (i === LEVERS.length - 1 ? ' md:col-span-2' : '')}>
+              <article className="lift h-full bg-ivory border border-rule rounded-[18px] p-6 sm:p-7 flex flex-col">
+                <div className="flex items-center gap-3">
+                  <span className="grid place-items-center w-9 h-9 rounded-full bg-mist text-forest text-[14px] font-bold shrink-0 num">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="text-[20px] font-bold tracking-[-0.02em] leading-snug">{l.title}</h3>
+                </div>
+                <dl className="mt-5 grid gap-3 text-[15px] leading-relaxed">
+                  <div className="flex gap-2.5 text-stone"><Cross className="shrink-0 mt-1.5 text-faint" /><div><dt className="sr-only">Běžný web</dt><dd><span className="font-semibold text-ink/70">Běžný web: </span>{l.before}</dd></div></div>
+                  <div className="flex gap-2.5 rounded-[12px] bg-mist/70 px-3 py-2.5 -mx-1"><Tick className="shrink-0 mt-1 text-forest" /><div><dt className="sr-only">Konverzní web</dt><dd><span className="font-semibold text-forestdeep">Konverzní web: </span>{l.after}</dd></div></div>
+                </dl>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal className="mt-16 sm:mt-20">
+          <div className="rounded-[20px] border border-rule bg-ivory p-6 sm:p-10">
+            <h3 className="text-[24px] sm:text-[30px] font-bold tracking-[-0.03em] leading-tight max-w-2xl">Kde dnes firmám utíkají poptávky</h3>
+            <p className="mt-3 text-stone text-[16px] sm:text-[17px] leading-relaxed max-w-2xl">Co se odehraje v hlavě zákazníka během necelé minuty na běžném firemním webu:</p>
+            <ol className="mt-8 grid gap-4 md:grid-cols-4">
+              {LEAKS.map(([q, d], i) => (
+                <li key={q} className="relative">
+                  <div className="flex items-center gap-3">
+                    <span className={'grid place-items-center w-8 h-8 rounded-full text-[13px] font-bold shrink-0 ' + (i === LEAKS.length - 1 ? 'bg-alert text-white' : 'bg-paper border border-rule text-stone')}>{i + 1}</span>
+                    <span aria-hidden="true" className="hidden md:block flex-1 h-px bg-rule"></span>
+                  </div>
+                  <p className={'mt-3 font-semibold text-[17px] leading-snug ' + (i === LEAKS.length - 1 ? 'text-alert' : '')}>„{q}“</p>
+                  <p className="mt-1.5 text-stone text-[15px] leading-relaxed">{d}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-8 pt-6 border-t border-rule text-[16px] sm:text-[17px] leading-relaxed max-w-3xl"><span className="font-semibold">Poznáváte v tom svůj web?</span> <span className="text-stone">Každý z těch momentů jde odstranit. V bezplatném auditu ukážeme, kde přesně se to děje u vás.</span></p>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function AiDemo() {
+  const [log, setLog] = useState([]);
+  const [busy, setBusy] = useState(false);
+  const boxRef = useRef(null);
+  const asked = log.map(m => m.q);
+  function ask(i) {
+    if (busy) return;
+    const [q, a, src] = DEMO.qa[i];
+    setBusy(true);
+    setLog(l => [...l, { q, a: null, src }]);
+    setTimeout(() => {
+      setLog(l => l.map((m, k) => k === l.length - 1 ? { ...m, a } : m));
+      setBusy(false);
+    }, reduced() ? 0 : 900);
+  }
+  useEffect(() => { const b = boxRef.current; if (b) b.scrollTop = b.scrollHeight; }, [log]);
+  return (
+    <section id="ukazka-ai-poradce" className="border-t border-rule scroll-mt-20">
+      <div className="wrap py-20 sm:py-28 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
+        <Reveal className="min-w-0">
+          <p className="text-[12px] sm:text-[13px] font-bold tracking-[0.14em] text-forest">VYZKOUŠEJTE SI NAŽIVO</p>
+          <h2 className="display mt-4 text-[32px] sm:text-[46px] leading-[1.05]">Jak odpovídá AI poradce</h2>
+          <p className="mt-4 text-stone text-[17px] leading-relaxed max-w-md">Položte typický dotaz zákazníka. Poradce odpovídá rychle, věcně a jen z ověřených podkladů firmy. Když odpověď nezná, nevymýšlí si a dotaz předá dál.</p>
+          <ul className="mt-6 grid gap-2.5 text-[15px]">
+            {['Odpovídá i večer a o víkendu', 'U každé odpovědi ví, z jakého podkladu čerpá', 'Rozpracovanou poptávku předá vám'].map(t => (
+              <li key={t} className="flex gap-3"><Tick className="shrink-0 mt-1 text-forest" /><span>{t}</span></li>
+            ))}
+          </ul>
+          <button type="button" onClick={() => goTo('rozcestnik')} className="mt-8 group min-h-[52px] px-6 rounded-[10px] border border-ink/15 bg-paper hover:border-forest hover:text-forest font-medium inline-flex items-center justify-center gap-2.5 transition-colors">
+            Vyzkoušet i rozcestník <Arrow className="transition-transform group-hover:translate-x-1" />
+          </button>
+        </Reveal>
+        <Reveal className="min-w-0">
+          <div className="rounded-[20px] bg-paper border border-rule shadow-[0_30px_60px_-34px_rgba(4,120,87,.45)] overflow-hidden">
+            <div className="flex items-center gap-3 px-5 py-4 border-b border-rule">
+              <span className="relative grid place-items-center w-9 h-9 rounded-full bg-forest text-white shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS.ai}</svg>
+                <span className="absolute -right-0.5 -bottom-0.5 w-3 h-3 rounded-full bg-[#34D399] ring-2 ring-paper"></span>
+              </span>
+              <div className="min-w-0">
+                <p className="font-semibold text-[15px] leading-tight">Poradce · {DEMO.firm}</p>
+                <p className="text-[13px] text-stone leading-tight mt-0.5">{DEMO.note}</p>
+              </div>
+            </div>
+            <div ref={boxRef} className="h-[300px] sm:h-[320px] overflow-y-auto px-5 py-5 grid content-start gap-3 bg-ivory/60" aria-live="polite">
+              <div className="max-w-[85%] rounded-[14px] rounded-tl-[4px] bg-paper border border-rule px-4 py-3 text-[15px] leading-relaxed">Dobrý den, s čím vám můžu pomoct?</div>
+              {log.map((m, i) => (
+                <React.Fragment key={i}>
+                  <div className="in-up justify-self-end max-w-[85%] rounded-[14px] rounded-tr-[4px] bg-forest text-white px-4 py-3 text-[15px] leading-relaxed">{m.q}</div>
+                  {m.a === null ? (
+                    <div className="in-up w-16 h-10 rounded-[14px] rounded-tl-[4px] bg-paper border border-rule grid place-items-center" aria-label="Poradce píše">
+                      <span className="flex gap-1">{[0, 1, 2].map(d => <span key={d} className="w-1.5 h-1.5 rounded-full bg-faint animate-pulse" style={{ animationDelay: d * 0.15 + 's' }}></span>)}</span>
+                    </div>
+                  ) : (
+                    <div className="in-up max-w-[85%]">
+                      <div className="rounded-[14px] rounded-tl-[4px] bg-paper border border-rule px-4 py-3 text-[15px] leading-relaxed">{m.a}</div>
+                      <p className="mt-1.5 text-[12px] text-stone flex items-center gap-1.5">{m.src ? <><Tick className="text-forest" /> Zdroj: {m.src}</> : 'Bez ověřeného zdroje → předáno firmě'}</p>
+                    </div>
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+            <div className="px-5 py-4 border-t border-rule">
+              <p className="text-[13px] text-stone mb-2.5">{log.length ? 'Zkuste další dotaz:' : 'Vyberte dotaz zákazníka:'}</p>
+              <div className="flex flex-wrap gap-2">
+                {DEMO.qa.map(([q], i) => asked.includes(q) ? null : (
+                  <button key={q} type="button" disabled={busy} onClick={() => ask(i)} className="tap min-h-[40px] rounded-full border border-rule bg-paper hover:border-forest hover:text-forest disabled:opacity-50 px-4 text-[14px] text-left transition-colors">{q}</button>
+                ))}
+                {asked.length === DEMO.qa.length && !busy && (
+                  <button type="button" onClick={() => setLog([])} className="min-h-[40px] text-[14px] text-forest underline underline-offset-4 px-1">Začít znovu</button>
+                )}
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Proces() {
+  return (
+    <section id="jak-to-probiha" className="border-t border-rule scroll-mt-20">
+      <div className="wrap py-20 sm:py-28">
+        <Reveal>
+          <h2 className="display text-[34px] sm:text-[50px] leading-[1.04] max-w-3xl">Jak to u nás <span className="mark-word mark-late">probíhá</span></h2>
+          <p className="mt-4 text-stone text-[17px] sm:text-lg leading-relaxed max-w-2xl">Žádné měsíce schůzek ani desítky hodin vašeho času. Tři jasné kroky.</p>
+        </Reveal>
+        <ol className="mt-12 grid gap-4 sm:gap-5 md:grid-cols-3">
+          {STEPS.map(([t, d], i) => (
+            <Reveal key={t} className="h-full">
+              <li className="lift h-full bg-paper border border-rule rounded-[18px] p-6 sm:p-7 list-none">
+                <span className="text-[44px] font-bold tracking-[-0.04em] leading-none text-forest/25 num">{i + 1}</span>
+                <h3 className="mt-4 text-[20px] font-bold tracking-[-0.02em] leading-snug">{t}</h3>
+                <p className="mt-2.5 text-stone text-[16px] leading-relaxed">{d}</p>
+              </li>
+            </Reveal>
+          ))}
+        </ol>
+        <Reveal className="mt-8">
+          <button type="button" onClick={() => goTo('audit-zdarma', 'b-url')} className="group min-h-[56px] px-7 rounded-[10px] bg-forest hover:bg-forestdeep text-white font-medium inline-flex items-center justify-center gap-3 transition-colors w-full sm:w-auto">
+            Začít krokem 1: audit zdarma <Arrow className="transition-transform group-hover:translate-x-1" />
+          </button>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section id="caste-otazky" className="border-t border-rule scroll-mt-20">
+      <div className="wrap py-20 sm:py-28 grid gap-10 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+        <Reveal className="min-w-0">
+          <h2 className="display text-[32px] sm:text-[46px] leading-[1.05]">Časté otázky majitelů firem</h2>
+          <p className="mt-4 text-stone text-[17px] leading-relaxed max-w-sm">Co nejčastěji slyšíme na úvodních hovorech. Nenašli jste svou otázku? Zeptejte se v auditu.</p>
+        </Reveal>
+        <Reveal className="min-w-0">
+          <div className="border-t border-rule">
+            {FAQ.map(([q, a]) => (
+              <details key={q} className="group border-b border-rule">
+                <summary className="flex items-start justify-between gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                  <h3 className="font-semibold text-[17px] leading-snug">{q}</h3>
+                  <span aria-hidden="true" className="shrink-0 mt-0.5 grid place-items-center w-7 h-7 rounded-full border border-rule text-forest transition-transform group-open:rotate-45">
+                    <svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+                  </span>
+                </summary>
+                <p className="pb-5 -mt-1 pr-10 text-stone text-[16px] leading-relaxed">{a}</p>
+              </details>
+            ))}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 /* ================= Stránka ================= */
 function App() {
   return (
@@ -1183,9 +1470,13 @@ function App() {
         <Ticker />
         <AuditSection />
         <BeforeAfter />
+        <Konverze />
+        <AiDemo />
         <Services />
         <Pricing />
+        <Proces />
         <About />
+        <Faq />
       </main>
 
       <footer className="border-t border-rule">

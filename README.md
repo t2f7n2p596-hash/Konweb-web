@@ -41,3 +41,11 @@ Ikony jsou v kořeni repozitáře (`favicon.ico`, `favicon-16x16.png`, `favicon-
 - `obchodni-podminky/` – Základní obchodní podmínky, na `<doména>/obchodni-podminky/`
 
 Odkazy na obě stránky jsou pod tlačítkem formuláře a v patičce `index.html`.
+
+## Sekce „Co reálně zvyšuje konverze“, AI poradce, postup a FAQ
+
+Data jsou v konstantách `LEVERS`, `LEAKS`, `STEPS`, `FAQ` a `DEMO` v `index.html`. Protože se web vykresluje JavaScriptem a AI vyhledávače ho většinou nespouští, stejný text je navíc:
+- jako statické HTML uvnitř `<div id="root">` (React ho po načtení nahradí),
+- otázky a odpovědi jako strukturovaná data `FAQPage` v `<head>`.
+
+Při změně textů upravte všechna tři místa, ať se neliší.
