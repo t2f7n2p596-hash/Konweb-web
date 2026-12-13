@@ -30,3 +30,7 @@ Složka `audity/` obsahuje interaktivní audity klientských webů, každý jako
 - `audity/sablona/` – šablona na smyšleném klientovi
 
 Nový audit: zkopírujte `audity/sablona/` do `audity/<klient>/` a upravte jen objekt `const AUDIT = { ... }`. Stránky auditů mají `noindex`, takže se neobjeví ve vyhledávačích. Repozitář je ale veřejný, kód auditů si tedy na GitHubu může přečíst kdokoli.
+
+## Logo a favicon
+
+Ikony jsou v kořeni repozitáře (`favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`, `site.webmanifest`) a jsou odkázané v `<head>` v `index.html`. Google ve výsledcích hledání zobrazuje favicon v kolečku vedle odkazu; jako logo firmy (strukturovaná data) je nastavena verze 512×512.
