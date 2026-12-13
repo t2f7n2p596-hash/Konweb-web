@@ -420,6 +420,7 @@ function AuditForm({ summary, onRestart, p = 'a' }) {
         Domluvit bezplatný audit a 15minutový hovor <Arrow className="transition-transform group-hover:translate-x-1" />
       </button>
       <p className="text-[15px] text-stone leading-relaxed">Bez závazků a prodejního tlaku. Web projdeme ještě před hovorem a ukážeme konkrétní místa, kde vám utíkají poptávky.</p>
+      <p className="text-[13px] text-stone leading-relaxed">Odesláním souhlasíte se <a href="/zasady-ochrany-osobnich-udaju/" className="underline underline-offset-2 hover:text-forest">Zásadami zpracování osobních údajů</a> a berete na vědomí <a href="/obchodni-podminky/" className="underline underline-offset-2 hover:text-forest">Obchodní podmínky</a>.</p>
     </form>
   );
 }
@@ -1191,6 +1192,11 @@ function App() {
         <div className="wrap py-10 flex flex-wrap items-center justify-between gap-4 text-[15px] text-stone">
           <span className="font-bold tracking-[-0.02em] text-ink">KonWeb</span>
           <span>Konverzní rozcestníky a weby na míru pro vyšší konverze a více poptávek</span>
+        </div>
+        <div className="wrap pb-10 -mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[14px] text-stone">
+          <span>Kristian Müller, IČO: 23042559, Milánská 462, Praha – Horní Měcholupy, 109 00</span>
+          <a href="/zasady-ochrany-osobnich-udaju/" className="underline underline-offset-2 hover:text-forest">Zásady zpracování osobních údajů</a>
+          <a href="/obchodni-podminky/" className="underline underline-offset-2 hover:text-forest">Obchodní podmínky</a>
         </div>
       </footer>
     </div>
