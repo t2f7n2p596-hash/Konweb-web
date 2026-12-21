@@ -42,10 +42,12 @@ Ikony jsou v kořeni repozitáře (`favicon.ico`, `favicon-16x16.png`, `favicon-
 
 Odkazy na obě stránky jsou pod tlačítkem formuláře a v patičce `index.html`.
 
-## Sekce „Co reálně zvyšuje konverze“, AI poradce, postup a FAQ
+## Asistent v rohu („Zeptejte se“)
 
-Data jsou v konstantách `LEVERS`, `LEAKS`, `STEPS`, `FAQ` a `DEMO` v `index.html`. Protože se web vykresluje JavaScriptem a AI vyhledávače ho většinou nespouští, stejný text je navíc:
-- jako statické HTML uvnitř `<div id="root">` (React ho po načtení nahradí),
-- otázky a odpovědi jako strukturovaná data `FAQPage` v `<head>`.
+Nahradil sekci Časté otázky. Otázky, odpovědi, tlačítka a klíčová slova jsou v konstantě `ASK` v `index.html`, témata v `ASK_THEMES`, první nabídka v `ASK_TOP`. Asistent běží jen v prohlížeči: nic neodesílá ani neukládá a neznámý dotaz předá na telefon nebo formulář. Z věty typu „ze zakázky mi zůstane 10 000 Kč“ spočítá návratnost konverzního balíčku (`payback`; při změně ceníku upravte i tam).
 
-Při změně textů upravte všechna tři místa, ať se neliší.
+## Další obsah a texty pro vyhledávače
+
+Data sekcí jsou v konstantách `LEVERS`, `LEAKS`, `STEPS`, `DEMO` a `PRINCIPLES`. Protože se web vykresluje JavaScriptem a AI vyhledávače ho většinou nespouští, hlavní texty a otázky jsou navíc jako statické HTML uvnitř `<div id="root">` (React ho po načtení nahradí) a otázky i jako strukturovaná data `FAQPage` v `<head>`. Při změně textů upravte všechna místa, ať se neliší.
+
+Na mobilu jsou podrobnosti schované pod tlačítkem (komponenta `Fold`), od šířky 768 px je vidět vše.
