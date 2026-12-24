@@ -23,6 +23,7 @@ Odkaz z reklamy může rovnou otevřít službu: `/?sluzba=kontejner` (dále `vy
 
 - jestli jsou ceny s DPH, nebo bez (`CONFIG.dph` v `app.js`)
 - velikosti kontejnerů: 3 m³ / 5 t a 5 m³ / 8 t
+- ochrana osobních údajů (konec `index.html`): adresa sídla podle rejstříku a lhůta 1 rok na smazání nevyužitých poptávek
 
 ## Úpravy
 

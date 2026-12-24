@@ -37,11 +37,15 @@ function startMeasuring(){
 if (CONFIG.ga4 || CONFIG.ads){
   let c = null; try { c = localStorage.getItem('kv-souhlas'); } catch (_){}
   if (c === '1') startMeasuring(); else if (c === null) $('ck').hidden = false;
-  $('ckBtn').hidden = false; $('ckBtn').onclick = () => { $('ck').hidden = false; };
+  $('ckBtn').hidden = $('ckAno').hidden = false; $('ckNe').hidden = true; $('ckBtn').onclick = () => { $('ck').hidden = false; };
   $('ck').addEventListener('click', e => { const b = e.target.closest('[data-ck]'); if (!b) return;
     try { localStorage.setItem('kv-souhlas', b.dataset.ck); } catch (_){}
     $('ck').hidden = true;
-    if (b.dataset.ck === '1') startMeasuring(); else if (measuring) location.reload(); });
+    if (b.dataset.ck === '1') startMeasuring(); else {
+      /* odvolaný souhlas: smazat už uložené cookies Googlu */
+      document.cookie.split('; ').map(c => c.split('=')[0]).filter(n => /^_(ga|gcl|gid)/.test(n)).forEach(n => ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(d => { document.cookie = n + '=; max-age=0; path=/' + d; }));
+      if (measuring) location.reload();
+    } });
 }
 
 /* ---------- data: sazby z ceníku ---------- */
@@ -102,7 +106,7 @@ function render(focus){
       <label class="pic w"><input type="file" id="f-pic" accept="image/*" multiple><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2.5"/><circle cx="12" cy="13" r="3.6"/><path d="M8 6l1.6-2.4h4.8L16 6"/></svg><span id="picT"></span></label>
       <div class="hp" aria-hidden="true"><label>Web<input name="web" tabindex="-1" autocomplete="off"></label></div>
       <p class="err w" id="err" role="alert"></p>
-      <p class="fine w">Odesláním poptávky souhlasíte s <button type="button" data-gdpr>podmínkami ochrany osobních údajů</button>.</p>
+      <p class="fine w">Odesláním poptávky berete na vědomí <button type="button" data-gdpr>podmínky ochrany osobních údajů</button>.</p>
       <button class="btn pri w" type="submit" id="send">Odeslat nezávaznou poptávku</button></form></div>` + back();
   }
   box.innerHTML = h;
@@ -167,12 +171,21 @@ function openGuide(svc, opt = null, calc = null){
   render(); box.querySelector('.g-q').focus({preventScroll:true}); box.scrollIntoView({behavior:'smooth', block:'start'});
 }
 
+/* ---------- ochrana osobních údajů: okno s vlastní adresou /#ochrana-osobnich-udaju ---------- */
+const GD = $('ochrana-osobnich-udaju');
+const privacy = () => { if (!GD.open) GD.showModal(); GD.scrollTop = 0; };
+GD.addEventListener('click', e => { if (e.target === GD) GD.close(); });
+const byHash = () => { if (location.hash === '#ochrana-osobnich-udaju') privacy(); };
+addEventListener('hashchange', byHash); byHash();
+
 /* ---------- společné kliky: poptat, asistent, telefon, údaje ---------- */
 document.addEventListener('click', e => {
   const c = e.target.closest('.js-call'); if (c) track('telefon', {misto:c.dataset.place || ''});
   if (e.target.closest('.js-mail')) track('email');
   const g = e.target.closest('[data-go]'); if (g){ if (!$('as').hidden) assistant(false); openGuide(g.dataset.go); }
-  if (e.target.closest('[data-gdpr]')) $('gdpr').showModal();
+  if (e.target.closest('[data-gdpr]')) privacy();
+  if (e.target.closest('[data-zavrit]')) GD.close();
+  if (e.target.closest('[data-cookies]')){ GD.close(); $('ck').hidden = false; }
   if (e.target.closest('[data-ask]')) assistant(true);
 });
 
