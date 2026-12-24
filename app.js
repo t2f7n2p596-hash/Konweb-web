@@ -102,8 +102,8 @@ function render(focus){
       <label class="pic w"><input type="file" id="f-pic" accept="image/*" multiple><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2.5"/><circle cx="12" cy="13" r="3.6"/><path d="M8 6l1.6-2.4h4.8L16 6"/></svg><span id="picT"></span></label>
       <div class="hp" aria-hidden="true"><label>Web<input name="web" tabindex="-1" autocomplete="off"></label></div>
       <p class="err w" id="err" role="alert"></p>
-      <button class="btn pri w" type="submit" id="send">Odeslat nezávaznou poptávku</button>
-      <p class="fine w">Údaje použijeme jen k vyřízení poptávky. <button type="button" data-gdpr>Více o ochraně údajů</button></p></form></div>` + back();
+      <p class="fine w">Odesláním poptávky souhlasíte s <button type="button" data-gdpr>podmínkami ochrany osobních údajů</button>.</p>
+      <button class="btn pri w" type="submit" id="send">Odeslat nezávaznou poptávku</button></form></div>` + back();
   }
   box.innerHTML = h;
   if (st.step === 3) picText();
