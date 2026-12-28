@@ -9,13 +9,14 @@ Hotový statický web (HTML, CSS a JavaScript v `index.html`) a jeden PHP skript
 | `.htaccess` | https, www a přesměrování starých adres webu |
 | `img/` | fotky, ikona, logo KonWeb |
 
-## Nasazení (Active24, hosting „Firma-16015“)
+## Nasazení (Active24, hosting „Firma-16015“, starší platforma)
 
-1. Ve FTP (`ftp.active24.cz`, účet domény odtahnemevas.cz) založte vedle složky `web` složku `web-novy` a nahrajte do ní obsah této větve včetně skrytého `.htaccess`, bez `README.md`.
-2. Přejmenujte `web` na `web-stary` (záloha starého WordPressu, databáze zůstává beze změny) a `web-novy` na `web`. Návrat zpět je stejné přejmenování obráceně.
-3. PHP 8.2 nebo novější.
-4. Poptávky chodí na `j.jezdinsky@email.cz` (`KOMU` v `poptavka.php`). Odesílatel (`OD`) je `info@odtahnemevas.cz`, schránka, která na hostingu existuje, jinak Active24 zprávu neodešle. Druhou adresu pro kopii lze doplnit do `KOPIE`.
-5. Pošlete zkušební poptávku přes rozcestník a zkontrolujte, že dorazila (i ve spamu).
+Nasazeno 28. 12. 2026 přes bezplatnou shell konzoli z administrace Active24 (odtahnemevas.cz → Konzole).
+
+- Web běží ze složky `~/odtahnemevas.cz/www` (ne `web` jako u KopuVezu). Složka domény je jen pro čtení, vedle `www` nejde nic založit.
+- Záloha starého WordPressu: `~/zaloha-odtahnemevas-www.tar.gz` (370 MB, mimo web). Databáze WordPressu zůstala beze změny. Návrat: vyprázdnit `www` (kromě `.well-known`) a `tar -xzf ~/zaloha-odtahnemevas-www.tar.gz -C ~/odtahnemevas.cz`.
+- Nová verze: stáhnout zip této větve z GitHubu, obsah (bez `README.md`) nakopírovat do `www`.
+- Poptávky chodí na `j.jezdinsky@email.cz` (`KOMU` v `poptavka.php`), odesílatel `info@odtahnemevas.cz`. Druhou adresu lze doplnit do `KOPIE`.
 
 Měření (Google Tag Manager `GTM-KV6XL3J9`, Google tag `GT-M38ZBG9P`, Google Ads `AW-826863271`) je převzaté ze starého webu v `CONFIG` ve skriptu na konci `index.html`. Spouští se jen na odtahnemevas.cz a jen se souhlasem z lišty cookies.
 
