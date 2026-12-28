@@ -981,8 +981,8 @@ function RefPicker({ r, onPick }) {
   return (
     <div ref={box} className="lg:hidden relative z-20 flex gap-2">
       {nav(-1, 'Předchozí web')}
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={'flex-1 min-w-0 min-h-[60px] rounded-[14px] border-2 bg-paper px-3 py-1.5 flex items-center justify-between gap-2 text-left ' + (open ? 'border-forest' : 'border-rule')}>
-        <span className="min-w-0"><span className="block text-[13px] text-stone leading-tight">Obor {at + 1} z {n}</span><span className="block font-bold text-[15px] leading-tight line-clamp-2">{r.obor}</span></span>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={'flex-1 min-w-0 min-h-[60px] rounded-[14px] border-2 bg-paper px-3 py-1.5 flex items-center justify-between gap-2 text-left ' + (open ? 'border-forest' : 'border-forest/40')}>
+        <span className="min-w-0"><span className="block text-[14px] font-bold text-forest leading-tight">Zvolit obor <span className="font-normal text-stone">({at + 1} z {n})</span></span><span className="block font-bold text-[15px] leading-tight line-clamp-2">{r.obor}</span></span>
         <svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true" className={'shrink-0 text-forest transition-transform ' + (open ? 'rotate-180' : '')}><path d="M1.500 1.500L7 7l5.500-5.500" fill="none" stroke="currentColor" strokeWidth="2.200" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
       {nav(1, 'Další web')}
@@ -1025,6 +1025,7 @@ function References() {
         <Reveal className="mt-6 sm:mt-9 grid gap-5 lg:gap-12 grid-cols-[minmax(0,1fr)] lg:grid-cols-[264px_minmax(0,1fr)] lg:items-start">
           <RefPicker r={r} onPick={setId} />
           <div role="group" aria-label="Reference podle oboru" className="hidden lg:block min-w-0 max-h-[660px] overflow-y-auto">
+            <p className="mb-5 text-[22px] font-bold tracking-[-0.02em] text-forest">Zvolit obor</p>
             {groups.map(g => (
               <div key={g} className="mb-7">
                 <p className="text-[14px] text-stone pb-2 border-b border-rule">{g}</p>
@@ -1336,7 +1337,7 @@ const PRICING = [
     items: ['Promyšlený vstup a rozcestník na míru', 'Chytré formuláře a registrace s automatickými připomínkami', 'Sběr kontaktů nebo AI asistent', 'Měření konverzí, abyste viděli, co funguje'] },
   { name: 'Komplexní systém', tag: 'Web na míru a automatizace', price: 'od 90 000 Kč',
     who: 'Máte rozsáhlejší zadání, víc oborů nebo služeb a chcete web propojit s provozem.',
-    items: ['Web na míru s více sekcemi a službami', 'Hlubší automatizace komunikace se zákazníky', 'Přehledy pro vedení a obchodní tým', 'Propojení s nástroji, které už používáte'] },
+    items: ['Web na míru s více sekcemi a službami', 'Hlubší automatizace komunikace se zákazníky', 'Přehledy pro vedení a obchodní tým', 'Propojení s nástroji, které už používáte', 'Případně i externí e-shop propojený s webem'] },
 ];
 function Pricing() {
   return (
