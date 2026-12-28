@@ -150,6 +150,8 @@
   .steps-line { position: relative; height: 22px; } .steps-line::before, .steps-line i { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 4px; border-radius: 2px; background: #E4E1DA; }
   .steps-line i { background: #047857; transform-origin: left; transition: transform 2.2s .2s cubic-bezier(.5,0,.2,1); } .reveal-pre .steps-line i { transform: scaleX(0); }
   .steps-line b { position: absolute; top: 0; width: 22px; height: 22px; border-radius: 50%; background: #FFC94A; border: 4px solid #FAF9F6; box-shadow: 0 0 0 2px #047857; transition: transform .5s cubic-bezier(.2,.9,.3,1.5); } .steps-line b:nth-of-type(1) { left: 28px; } .steps-line b:nth-of-type(2) { left: calc(33.33% + 35px); transition-delay: .9s; } .steps-line b:nth-of-type(3) { left: calc(66.66% + 42px); transition-delay: 1.6s; } .reveal-pre .steps-line b { transform: scale(0); }
+  /* clip: ořízne přesah a na rozdíl od hidden se obsah nedá odscrollovat do strany */
+  .clip { overflow: hidden; overflow: clip; }
   /* pohyby v pozadí */
   .pozadi * { animation-play-state: paused; } .pozadi.on * { animation-play-state: running; }
   @keyframes bgBeam { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
@@ -320,63 +322,36 @@ const QUESTIONS = [
 
 /* ================= Souvislosti ================= */
 const C_PROBLEM = {
-  zakaznici: { title: 'Zájem se nemění v poptávku', leak: 'poptávky', punch: {
+  zakaznici: { title: 'Lidé přijdou, ale neozvou se', punch: {
     sluzba: 'Člověk z webu nepozná, že řešíte právě jeho situaci, a místo poptávky odejde.',
     produkt: 'Nevidí hned to pravé ani cestu k nákupu, a tak nakoupí jinde.',
     kombinace: 'Produkty a služby se míchají bez jasného rozcestí, takže člověk nepokračuje nikudy.' } },
-  prezentace: { title: 'Web podráží důvěru dřív, než začne prodávat', leak: 'důvěra', punch: {
+  prezentace: { title: 'Web kazí první dojem z firmy', punch: {
     sluzba: 'U odborné služby lidé kupují důvěru dřív než samotnou práci. Zastaralý web ji podráží hned na první obrazovce.',
     produkt: 'Neuspořádaný obchod budí obavy o doručení a kvalitu, i když jsou u vás v pořádku.',
     kombinace: 'Víc druhů nabídky bez jasné struktury působí jako chaos, ne jako silná firma.' } },
-  rucni: { title: 'Web přesouvá práci na váš tým', leak: 'čas týmu', punch: {
+  rucni: { title: 'Váš tým dělá práci za web', punch: {
     sluzba: 'Postup, termíny a cenu vysvětlujete ručně pořád dokola, i když by je zvládl web.',
     produkt: 'Dostupnost, doprava a parametry se řeší dotazy, místo aby byly přímo u produktu.',
     kombinace: 'Dotazy na produkty i služby se míchají a tým je musí třídit ručně.' } },
-  obchod: { title: 'Obchod končí u nejmenší položky', leak: 'hodnota objednávek', punch: {
+  obchod: { title: 'Zákazníci končí u nejmenší položky', punch: {
     sluzba: 'Bez srovnání úrovní a navazující péče se volí podle ceny, tedy to nejmenší.',
     produkt: 'Bez doplňků a sad ve chvíli nákupu zůstává košík na minimu.',
     kombinace: 'K produktu se nenabídne služba a ke službě produkt. Hodnota zůstává ležet.' } }
 };
-const C_SOURCE = {
-  reklamy: { title: 'Platíte za návštěvy, které stránka nevyužije', leak: 'rozpočet na reklamu',
-    punch: 'Lidé z reklam a sociálních sítí dají webu na mobilu pár sekund. Bez okamžitého kroku platíte za odchody.' },
-  doporuceni: { title: 'Doporučení přijdou ověřit, ne hledat', leak: 'nejjistější zákazníci',
-    punch: 'Kdo přijde na doporučení, už vám skoro věří. Když to web nepotvrdí jednoduchým krokem, ztrácíte ty nejjistější zákazníky.' },
-  vyhledavani: { title: 'Z vyhledávání vás porovnávají', leak: 'souboj s konkurencí',
-    punch: 'Lidé mají otevřených víc konkurentů. Vyhraje ten, kdo nejrychleji ukáže řešení jejich situace a další krok.' },
-  neresime: { title: 'Bez přehledu se opravuje podle pocitu', leak: 'přehled o zákaznících',
-    punch: 'Nevíte, odkud lidé chodí a kde odchází, takže každá úprava je jen odhad.' }
+/* Co konkrétně ukáže audit: jeden bod za problém, jeden za zdroj, jeden za cíl */
+const CHECKS = {
+  zakaznici: 'kde zájemce přestane pokračovat', prezentace: 'co na webu podráží důvěru jako první', rucni: 'které dotazy by web zvládl za vás', obchod: 'kde se ztrácí dražší varianta',
+  reklamy: 'jestli stránka navazuje na vaši reklamu', doporuceni: 'co uvidí člověk, který přijde na doporučení', vyhledavani: 'jak obstojíte vedle konkurence', neresime: 'co začít měřit jako první',
+  objem: 'jaký první krok návštěvníkům chybí', vzhled: 'co změnit, aby vzhled i prodával', ulehceni: 'co se dá zautomatizovat nejdřív', komplex: 'v jakém pořadí změny dělat',
 };
-const C_GOAL = {
-  objem: { title: 'Nerozhodnutí nemají kam kliknout', leak: 'nerozhodnutí návštěvníci',
-    punch: 'Většina lidí není připravená hned volat. Chybí krok na minutu, který je sám dovede ke kontaktu.' },
-  vzhled: { title: 'Hezčí vizitka sama neprodává', leak: 'konverze z nového vzhledu',
-    punch: 'Nový vzhled bez jasné cesty k akci zůstane jen hezčí vizitkou. Prezentace musí zároveň vést.' },
-  ulehceni: { title: 'Každý zájemce stojí čas týmu', leak: 'kapacita provozu',
-    punch: 'Dokud web sám neodpovídá a netřídí, každá poptávka začíná ručním doptáváním.' },
-  komplex: { title: 'Jeden slabý článek brzdí celý řetěz', leak: 'obrat napříč celou cestou',
-    punch: 'Prezentace, vedení zákazníka, dotazy i hodnota objednávky na sebe navazují. Posun jen jedné části se ztratí v ostatních.' }
-};
-const OVERLAP = { zakaznici: 'objem', prezentace: 'vzhled', rucni: 'ulehceni' };
 
 /* ================= Směry řešení ================= */
 const DIRECTIONS = {
-  rozcestnik: { name: 'Chytrý rozcestník', text: {
-    sluzba: 'Zájemce odpoví na pár otázek a dostane doporučenou službu i další krok. K vám přijde poptávka, která už má kontext.',
-    produkt: 'Průvodce výběrem doporučí konkrétní produkt nebo sadu místo procházení kategorií a filtrů.',
-    kombinace: 'Rozcestník rozliší, jestli člověk potřebuje produkt, službu, nebo obojí, a pošle ho správnou cestou.' } },
-  asistent: { name: 'Asistence a AI asistent', text: {
-    sluzba: 'Odpovídá na dotazy k postupu, termínům a ceně podle vašich podkladů a složitější případy předá týmu i s kontextem.',
-    produkt: 'Odpovídá na dotazy k dostupnosti, dopravě a parametrům přímo u produktu, kdykoli zákazník nakupuje.',
-    kombinace: 'Odpovídá na dotazy k produktům i službám a podle typu dotazu je předá správnému člověku.' } },
-  hodnota: { name: 'Cesta k vyšším poptávkám a objednávkám', text: {
-    sluzba: 'Jasná cesta k poptávce, srovnání úrovní služby s doporučenou variantou a navazující péče.',
-    produkt: 'Jasná cesta k nákupu, doplňky a sady v košíku a doporučení po objednávce.',
-    kombinace: 'Jasná cesta k akci a propojená nabídka: k produktu instalace nebo servis, ke službě vhodný produkt.' } },
-  prezentace: { name: 'Čistá prezentace', text: {
-    sluzba: 'Silné první sdělení, jasná struktura, důkazy u rozhodnutí a rychlost na mobilu, aby web odpovídal úrovni vaší odbornosti.',
-    produkt: 'Přehledná nabídka, kvalitní produktové stránky a jistota u doručení a vrácení, aby obchod působil spolehlivě.',
-    kombinace: 'Jedna srozumitelná struktura pro produkty i služby, která působí jako celek a odpovídá úrovni firmy.' } }
+  rozcestnik: { name: 'Chytrý rozcestník', art: 'neresime' },
+  asistent: { name: 'AI asistent a automatizace', art: 'ulehceni' },
+  hodnota: { name: 'Cesta k vyšším objednávkám', art: 'objem' },
+  prezentace: { name: 'Čistá prezentace', art: 'vzhled' },
 };
 function whyFor(id, a) {
   if (id === 'rozcestnik') return {
@@ -397,72 +372,26 @@ function whyFor(id, a) {
   if (a.source === 'doporuceni') return 'Potvrdí důvěru, se kterou k vám lidé chodí na doporučení.';
   return 'Jasné sdělení a struktura, aby každý další krok měl na čem stát.';
 }
-function stepsFor(id, a) {
-  const o = a.offer, src = a.source;
-  if (id === 'rozcestnik') return [
-    { sluzba: 'Sestavíme 3–4 otázky, podle kterých se vaši klienti rozhodují: typ situace, rozsah a termín.',
-      produkt: 'Sestavíme 3–4 otázky, podle kterých zákazník vybírá: použití, velikost nebo typ a rozpočet.',
-      kombinace: 'Sestavíme 3–4 otázky, které hned rozliší, jestli člověk potřebuje produkt, službu, nebo obojí.' }[o],
-    { reklamy: 'První otázku napojíme přímo na sdělení z reklamy, aby kliknutí plynule pokračovalo bez čtení.',
-      doporuceni: 'Do výsledku doplníme reference a postup, které potvrdí, proč vás lidé doporučují.',
-      vyhledavani: 'Do výsledku přidáme jasné důvody, proč právě vy, aby srovnání s konkurencí skončilo u vás.',
-      neresime: 'Nastavíme měření odpovědí, takže poprvé uvidíte, kdo k vám chodí a s jakým problémem.' }[src],
-    { sluzba: 'Výsledek zakončíme jedním krokem: poptávkou nebo rezervací, která už nese odpovědi z rozcestníku.',
-      produkt: 'Výsledek zakončíme doporučeným produktem nebo sadou s tlačítkem rovnou do košíku.',
-      kombinace: 'Výsledek zakončíme správným krokem: košíkem u produktu, poptávkou u služby, kombinací u obojího.' }[o]
-  ];
-  if (id === 'asistent') return [
-    a.problem === 'rucni' ? 'Od týmu a z recepce sesbíráme dotazy, které se teď řeší pořád dokola.' : 'Sesbíráme otázky, se kterými lidé váhají těsně před rozhodnutím.',
-    { sluzba: 'Z vašich podkladů připravíme odpovědi k postupu, termínům a ceně, ověřené vaším týmem.',
-      produkt: 'Odpovědi napojíme na dostupnost, dopravu a parametry, aby byly přesné u každého produktu.',
-      kombinace: 'Dotazy rozdělíme na produktové a servisní a každé skupině připravíme správné odpovědi.' }[o],
-    'Složitější případy asistent předá člověku i s celým kontextem, takže se nikdo nemusí doptávat.'
-  ];
-  if (id === 'hodnota') return [
-    src === 'reklamy' ? 'Pro hlavní kampaně připravíme vstupní stránky, které na první obrazovce navážou na reklamu.' : 'Projdeme cestu od prvního kliknutí po odeslání a odstraníme každý zbytečný krok.',
-    { sluzba: 'Doplníme srovnání úrovní služby s doporučenou střední variantou, ať se nevolí jen podle ceny.',
-      produkt: 'Do produktu a košíku přidáme sady, doplňky a doporučení, které dávají smysl.',
-      kombinace: 'Propojíme nabídku: k produktu nabídneme instalaci nebo servis, ke službě vhodný produkt.' }[o],
-    'Zkrátíme formulář nebo pokladnu a po odeslání nabídneme navazující krok místo prázdného poděkování.'
-  ];
-  return [
-    'Přepíšeme první obrazovku: pro koho jste, co člověk dostane a co má udělat teď.',
-    { sluzba: 'Doplníme důkazy odbornosti přímo k rozhodnutí: reference, postup a ukázky práce.',
-      produkt: 'Vylepšíme produktové stránky a jasně ukážeme jistoty u doručení, vrácení a reklamace.',
-      kombinace: 'Sjednotíme produkty a služby do jedné srozumitelné struktury, která působí jako celek.' }[o],
-    'Zrychlíme web a vyladíme ho na mobil: krátké bloky textu a velká tlačítka na dosah palce.'
-  ];
-}
 const DIR_BY_PROBLEM = { zakaznici: ['rozcestnik', 'hodnota'], prezentace: ['prezentace'], rucni: ['asistent', 'rozcestnik'], obchod: ['hodnota'] };
 const DIR_BY_GOAL = { objem: ['rozcestnik', 'hodnota'], vzhled: ['prezentace', 'hodnota'], ulehceni: ['asistent', 'rozcestnik'], komplex: ['rozcestnik', 'hodnota', 'asistent', 'prezentace'] };
 
 const SV = { web: 'Konverzní web nebo rozcestník na míru', shop: 'E-shop a snadný nákup', book: 'Online rezervace a objednávky', lang: 'Vícejazyčnost',
   ai: 'AI asistent na webu', rec: 'Online recepce', auto: 'Automatizace provozu', link: 'Propojení nástrojů, které už používáte',
-  measure: 'Měření a ladění konverze', seo: 'Vyhledávání a Google profil', loyal: 'Návratovost zákazníků', care: 'Správa a rozvoj' };
+  measure: 'Měření a ladění konverze', seo: 'Vyhledávání a Google profil', loyal: 'Správa a návrat zákazníků', care: 'Správa a návrat zákazníků', ads: 'Pomoc s reklamou' };
 const BESTSELLER = SV.web;
 function servicesFor(a) {
   const sale = a.offer === 'sluzba' ? [SV.book] : a.offer === 'produkt' ? [SV.shop] : [SV.shop, SV.book];
   const byProblem = { zakaznici: [SV.web, ...sale], prezentace: [SV.web, SV.care], rucni: [SV.rec, SV.auto, SV.ai], obchod: [...sale, SV.loyal] }[a.problem];
   const byGoal = { objem: [SV.web, SV.measure], vzhled: [SV.web, SV.care], ulehceni: [SV.auto, SV.rec, SV.link], komplex: [SV.web, SV.auto, SV.measure, SV.loyal] }[a.goal];
-  const bySource = { reklamy: [SV.measure], doporuceni: [SV.loyal], vyhledavani: [SV.seo], neresime: [SV.measure, SV.seo] }[a.source];
-  const names = [...new Set([...byProblem, ...byGoal, ...bySource])].slice(0, 5);
-  const all = SERVICES.flatMap(g => g.items.map(([t, d]) => ({ t, d, pillar: g.title })));
-  return names.map(n => all.find(x => x.t === n)).filter(Boolean);
+  const bySource = { reklamy: [SV.ads, SV.measure], doporuceni: [SV.loyal], vyhledavani: [SV.seo], neresime: [SV.measure, SV.seo] }[a.source];
+  return [...new Set([...byProblem, ...bySource, ...byGoal])].slice(0, 5);
 }
 
 function diagnose(a) {
-  const p = C_PROBLEM[a.problem], s = C_SOURCE[a.source], g = C_GOAL[a.goal];
-  const connections = [
-    { title: p.title, body: p.punch[a.offer], leak: p.leak },
-    { title: s.title, body: s.punch, leak: s.leak }
-  ];
-  if (OVERLAP[a.problem] !== a.goal) connections.push({ title: g.title, body: g.punch, leak: g.leak });
-  const order = [...DIR_BY_GOAL[a.goal], ...DIR_BY_PROBLEM[a.problem]];
-  if (a.source === 'reklamy') order.push('hodnota');
-  const recIds = [...new Set(order)];
-  const recommended = recIds.map(id => ({ id, name: DIRECTIONS[id].name, why: whyFor(id, a), text: DIRECTIONS[id].text[a.offer], steps: stepsFor(id, a) }));
-  const later = Object.keys(DIRECTIONS).filter(id => !recIds.includes(id)).map(id => DIRECTIONS[id].name);
-  return { connections, recommended, later, picked: recommended.map(d => d.name), services: servicesFor(a) };
+  /* hlavní doporučení vychází z problému, cíl jen doplňuje pořadí */
+  const ids = [...new Set([...DIR_BY_PROBLEM[a.problem], ...DIR_BY_GOAL[a.goal]])];
+  const p = C_PROBLEM[a.problem], main = DIRECTIONS[ids[0]];
+  return { headline: p.title, punch: p.punch[a.offer], main: { ...main, why: whyFor(ids[0], a) }, checks: [a.problem, a.source, a.goal].map(k => CHECKS[k]), picked: ids.map(id => DIRECTIONS[id].name), services: servicesFor(a) };
 }
 
 /* ================= Pomocné ================= */
@@ -501,14 +430,23 @@ function validate(f) {
 const FORMSUBMIT_KEY = 'aeac95289ccdc6b74c401c0b06a93a54';
 const LEAD_ENDPOINT = 'https://formsubmit.co/ajax/' + FORMSUBMIT_KEY;
 
-function AuditForm({ summary, onRestart, p = 'a' }) {
+/* short = nejdřív jen adresa webu, kontakt až v druhém kroku */
+function AuditForm({ summary, details, short, onRestart, p = 'a' }) {
   const [form, setForm] = useState({ url: '', email: '', phone: '' });
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
+  const [ask, setAsk] = useState(!short);
   const set = k => e => { setForm({ ...form, [k]: e.target.value }); if (errors[k]) setErrors({ ...errors, [k]: undefined }); };
   function submit(ev) {
     ev.preventDefault();
     const e = validate(form);
+    if (!ask) {
+      setErrors(e.url ? { url: e.url } : {});
+      if (e.url) { document.getElementById(p + '-url')?.focus(); return; }
+      setAsk(true);
+      setTimeout(() => { const el = document.getElementById(p + '-email'); if (!el) return; el.focus({ preventScroll: true }); if (el.getBoundingClientRect().bottom > window.innerHeight - 180) el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'center' }); }, 30);
+      return;
+    }
     setErrors(e);
     const first = Object.keys(e)[0];
     if (first) { document.getElementById(p + '-' + first)?.focus(); return; }
@@ -523,7 +461,8 @@ function AuditForm({ summary, onRestart, p = 'a' }) {
     fd.append('E-mail', form.email.trim());
     fd.append('Telefon', form.phone.trim());
     fd.append('Odkud', p === 'a' ? 'Výsledek rozcestníku' : 'Sekce Audit na míru');
-    fd.append('Odpovědi v rozcestníku', summary || '—');
+    if (summary) fd.append('Doporučený směr', summary);
+    Object.entries(details || { 'Odpovědi v rozcestníku': '—' }).forEach(([k, v]) => fd.append(k, v));
     fd.append('_replyto', form.email.trim());
 
     setSent(true);
@@ -563,7 +502,13 @@ function AuditForm({ summary, onRestart, p = 'a' }) {
         <input id={p + '-url'} type="url" inputMode="url" autoComplete="url" placeholder="www.vasefirma.cz" value={form.url} onChange={set('url')} className={cls('url')} aria-invalid={!!errors.url} aria-describedby={errors.url ? p + '-url-err' : undefined} />
         <Err k="url" />
       </div>
-      <div className="grid gap-5 sm:grid-cols-2">
+      {!ask && (
+        <button type="submit" className="group w-full min-h-[58px] rounded-[10px] bg-forest hover:bg-forestdeep text-white font-semibold text-[17px] px-5 flex items-center justify-center gap-3 transition-colors">
+          Chci audit zdarma <Arrow className="transition-transform group-hover:translate-x-1" />
+        </button>
+      )}
+      {ask && (<>
+      <div className={(short ? 'in-up gap-3 sm:gap-4 ' : 'gap-5 ') + 'grid sm:grid-cols-2'}>
         <div>
           <label htmlFor={p + '-email'} className={lab}>E-mail</label>
           <input id={p + '-email'} type="email" inputMode="email" autoComplete="email" placeholder="jmeno@vasefirma.cz" value={form.email} onChange={set('email')} className={cls('email')} aria-invalid={!!errors.email} aria-describedby={errors.email ? p + '-email-err' : undefined} />
@@ -576,10 +521,11 @@ function AuditForm({ summary, onRestart, p = 'a' }) {
         </div>
       </div>
       <button type="submit" className="group w-full min-h-[60px] rounded-[10px] bg-forest hover:bg-forestdeep text-white font-medium text-[17px] px-5 flex items-center justify-center gap-3 transition-colors">
-        Domluvit bezplatný audit a 15minutový hovor <Arrow className="transition-transform group-hover:translate-x-1" />
+        {short ? 'Domluvit audit zdarma' : 'Domluvit bezplatný audit a 15minutový hovor'} <Arrow className="transition-transform group-hover:translate-x-1" />
       </button>
-      <p className="text-[15px] text-stone leading-relaxed">Bez závazků a prodejního tlaku. Web projdeme ještě před hovorem a ukážeme konkrétní místa, kde vám utíkají poptávky.</p>
+      {!short && <p className="text-[15px] text-stone leading-relaxed">Bez závazků a prodejního tlaku. Web projdeme ještě před hovorem a ukážeme konkrétní místa, kde vám utíkají poptávky.</p>}
       <p className="text-[13px] text-stone leading-relaxed">Odesláním souhlasíte se <a href="/zasady-ochrany-osobnich-udaju/" className="underline underline-offset-2 hover:text-forest">Zásadami zpracování osobních údajů</a> a berete na vědomí <a href="/obchodni-podminky/" className="underline underline-offset-2 hover:text-forest">Obchodní podmínky</a>.</p>
+      </>)}
     </form>
   );
 }
@@ -781,7 +727,7 @@ function CountUp({ value }) {
 function buzz() { try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} }
 
 function Analyzing() {
-  const items = ['Skládám souvislosti z vašich odpovědí', 'Vybírám směr řešení', 'Připravuji audit na míru'];
+  const items = ['Skládám souvislosti z vašich odpovědí', 'Vybírám směr řešení', 'Připravuji doporučení'];
   const [n, setN] = useState(0);
   useEffect(() => {
     const ts = items.map((_, i) => setTimeout(() => setN(i + 1), 280 + i * 330));
@@ -820,15 +766,15 @@ function Rozcestnik() {
   const firstOpen = QUESTIONS.findIndex(q => !answers[q.id]);
   const maxReach = firstOpen === -1 ? total : firstOpen;
 
-  function keepInView() {
+  function keepInView(whole) {
     const el = panelRef.current; if (!el) return;
-    const top = el.getBoundingClientRect().top;
-    if (top < 0 || top > window.innerHeight * 0.6) el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+    const { top, bottom } = el.getBoundingClientRect();
+    if ((whole === true && bottom > window.innerHeight) || top < 0 || top > window.innerHeight * 0.6) el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
   }
   function showResult() {
     setAnalyzing(true); setDir('r');
     requestAnimationFrame(keepInView);
-    timer.current = setTimeout(() => { setAnalyzing(false); setStep(total); requestAnimationFrame(keepInView); }, reduced() ? 0 : 1350);
+    timer.current = setTimeout(() => { setAnalyzing(false); setStep(total); setTimeout(() => keepInView(true), 30); }, reduced() ? 0 : 1350);
   }
   function go(n) {
     clearTimeout(timer.current);
@@ -874,9 +820,13 @@ function Rozcestnik() {
   const q = QUESTIONS[Math.min(step, total - 1)];
   const answeredPct = Math.round((QUESTIONS.filter(x => answers[x.id]).length / total) * 100);
   const progress = answeredPct;
+  const resultNav = <>
+    <button type="button" onClick={() => go(total - 1)} className="font-medium inline-flex items-center gap-2 min-h-[44px]"><Arrow left /> Upravit odpovědi</button>
+    <button type="button" onClick={restart} className="text-forest underline underline-offset-4 decoration-1 min-h-[44px]">Začít znovu</button>
+  </>;
 
   return (
-    <div ref={panelRef} id="rozcestnik" className="relative bg-paper border border-rule rounded-[18px] overflow-hidden scroll-mt-20 shadow-[0_30px_70px_-40px_rgba(4,120,87,.45)]">
+    <div ref={panelRef} id="rozcestnik" className="relative bg-paper border border-rule rounded-[18px] clip shadow-[0_30px_70px_-40px_rgba(4,120,87,.45)]">
       <div className="px-4 sm:px-10 pt-3 sm:pt-6">
         <div className="flex items-center justify-between gap-3 text-[13px] sm:text-[14px]">
           <ol ref={pillsRef} className="flex items-center gap-0.5 sm:gap-2 min-w-0 overflow-x-auto [scrollbar-width:none]" aria-label="Kroky rozcestníku">
@@ -931,99 +881,29 @@ function Rozcestnik() {
         )}
 
         {done && !analyzing && result && (
-          <div key={'res-' + runId} className="in-r">
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-              <h2 className="display text-[26px] sm:text-[38px] leading-[1.08]">Tady vám web brzdí obrat</h2>
-              <div className="flex gap-6 text-[15px]">
-                <button type="button" onClick={() => go(total - 1)} className="font-medium inline-flex items-center gap-2 min-h-[44px]"><Arrow left /> Zpět</button>
-                <button type="button" onClick={restart} className="text-forest underline underline-offset-4 decoration-1 min-h-[44px]">Začít znovu</button>
-              </div>
-            </div>
-
-            <dl className="mt-5 grid grid-cols-2 lg:grid-cols-4 rounded-[12px] border border-rule overflow-hidden" aria-label="Vaše odpovědi">
-              {QUESTIONS.map((x, i) => (
-                <div key={x.id} className={'min-w-0 p-3.5 sm:p-4 bg-ivory flex flex-col gap-1 ' + (i % 2 ? 'border-l border-rule ' : '') + (i >= 2 ? 'border-t border-rule lg:border-t-0 ' : '') + (i === 2 ? 'lg:border-l ' : '')}>
-                  <dt className="flex items-center justify-between gap-2 text-[13px] text-stone">
-                    <span>{x.label}</span>
-                    <button type="button" onClick={() => go(i)} className="text-forest hover:underline underline-offset-4" aria-label={'Změnit odpověď: ' + x.label}>Změnit</button>
-                  </dt>
-                  <dd className="flex gap-2 text-[14px] sm:text-[15px] font-semibold leading-snug"><Tick className="shrink-0 mt-[3px] text-forest" /><span>{x.options.find(o => o.v === answers[x.id]).t}</span></dd>
+          <div key={'res-' + runId} className="in-r grid gap-5 lg:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:items-stretch">
+            <div className="min-w-0 flex flex-col">
+              <h2 className="display text-[27px] sm:text-[40px] leading-[1.06]">{result.headline}</h2>
+              <p className="mt-2.5 sm:mt-4 text-[16px] sm:text-[18px] text-stone leading-relaxed max-w-[48ch]">{result.punch}</p>
+              <div className="pop mt-4 sm:mt-7 rounded-[16px] border-2 border-rule overflow-hidden grid grid-cols-[96px_minmax(0,1fr)] sm:grid-cols-[150px_minmax(0,1fr)]" style={{ animationDelay: '.25s' }}>
+                <GuideArt v={result.main.art} className="h-full min-h-[84px] sm:min-h-[132px]" />
+                <div className="px-3.5 sm:px-5 py-3 sm:py-4 self-center">
+                  <p className="text-[13px] sm:text-[14px] text-stone">Začali bychom tady</p>
+                  <h3 className="text-[17px] sm:text-[21px] font-bold leading-tight tracking-[-0.01em]">{result.main.name}</h3>
+                  <p className="hidden sm:block mt-1 text-[15px] text-stone leading-snug">{result.main.why}</p>
                 </div>
-              ))}
-            </dl>
-
-            <ol className={'stagger mt-8 grid gap-px bg-rule border border-rule rounded-[12px] overflow-hidden ' + (result.connections.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2')}>
-              {result.connections.map((c, i) => (
-                <li key={i} className="bg-paper p-5 sm:p-6 flex flex-col min-w-0">
-                  <span className="display text-[28px] leading-none text-forest num">{i + 1}</span>
-                  <h3 className="mt-3 text-[18px] font-bold leading-snug">{c.title}</h3>
-                  <p className="mt-2 text-[15px] text-stone leading-relaxed">{c.body}</p>
-                  <p className="mt-auto pt-4 text-[13px] text-alert font-semibold">Utíká: {c.leak}</p>
-                </li>
-              ))}
-            </ol>
-
-            <div className="mt-12 pt-8 border-t border-rule">
-              <h3 className="display text-[24px] sm:text-[32px] leading-[1.1]">Navržený směr řešení</h3>
-              <p className="mt-2 text-stone max-w-2xl">Postavený na vašich odpovědích a s jediným cílem: aby z lidí, kteří už na web chodí, bylo víc poptávek a objednávek. Cenu stanovíme individuálně podle rozsahu.</p>
-              <ol className="stagger mt-6 grid gap-3">
-                {result.recommended.map((d, i) => (
-                  <li key={d.id} className={'rounded-[12px] p-5 sm:p-7 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-10 ' + (i === 0 ? 'bg-forest text-white' : 'bg-mist')}>
-                    <div className="min-w-0">
-                      <p className={'text-[13px] font-semibold ' + (i === 0 ? 'text-white/70' : 'text-forest')}>{i === 0 ? 'Hlavní krok' : 'Navazuje'}</p>
-                      <h4 className="mt-1 text-[19px] sm:text-[21px] font-bold leading-snug">{d.name}</h4>
-                      <p className={'mt-2 text-[15px] leading-relaxed ' + (i === 0 ? 'text-white' : 'text-ink')}>{d.why}</p>
-                      <p className={'mt-3 text-[14px] leading-relaxed ' + (i === 0 ? 'text-white/75' : 'text-stone')}>{d.text}</p>
-                    </div>
-                    <div className="min-w-0">
-                      <p className={'text-[13px] font-semibold ' + (i === 0 ? 'text-white/70' : 'text-stone')}>Co konkrétně uděláme</p>
-                      <ol className="mt-3 grid gap-3">
-                        {d.steps.map((st, k) => (
-                          <li key={k} className={'grid grid-cols-[28px_1fr] gap-3 pt-3 border-t ' + (i === 0 ? 'border-white/20' : 'border-[#C9E7D9]')}>
-                            <span className={'w-7 h-7 rounded-full grid place-items-center text-[13px] font-bold num ' + (i === 0 ? 'bg-white text-forest' : 'bg-forest text-white')}>{k + 1}</span>
-                            <span className="text-[15px] leading-relaxed">{st}</span>
-                          </li>
-                        ))}
-                      </ol>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              {result.later.length > 0 && <p className="mt-4 text-[14px] text-stone">Později můžeme navázat: {result.later.join(', ')}.</p>}
-            </div>
-
-            <div className="mt-12 pt-8 border-t border-rule">
-              <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-                <h3 className="display text-[24px] sm:text-[32px] leading-[1.1]">Co pro vás konkrétně uděláme</h3>
-                <button type="button" onClick={() => goTo('sluzby')} className="text-[15px] text-forest underline underline-offset-4 decoration-1 py-1">Všechny služby</button>
               </div>
-              <p className="mt-2 text-stone max-w-2xl">Služby, které podle vašich odpovědí dávají největší smysl. V auditu je projdeme a řekneme, čím začít.</p>
-              <ul className="stagger mt-6 grid gap-3 sm:grid-cols-2">
-                {result.services.map(sv => (
-                  <li key={sv.t} className={'rounded-[12px] border p-4 sm:p-5 flex gap-3 ' + (sv.t === BESTSELLER ? 'border-forest/40 bg-mist/70' : 'border-rule bg-paper')}>
-                    <Tick className="shrink-0 mt-1 text-forest" />
-                    <div className="min-w-0">
-                      <p className="text-[12px] font-semibold text-stone">{sv.pillar}</p>
-                      <p className="mt-0.5 font-semibold text-[16px] leading-snug">{sv.t}{sv.t === BESTSELLER && <span className="ml-2 align-middle inline-block rounded-full bg-forest text-white text-[11px] font-bold px-2 py-0.5">Bestseller</span>}</p>
-                      <p className="mt-1 text-stone text-[14px] leading-relaxed">{sv.d}</p>
-                    </div>
-                  </li>
-                ))}
+              <div className="hidden lg:flex mt-auto pt-6 gap-6 text-[15px]">{resultNav}</div>
+            </div>
+            <div id="audit" className="min-w-0 rounded-[18px] bg-honeysoft p-4 sm:p-7">
+              <h3 className="text-[21px] sm:text-[26px] font-bold tracking-[-0.02em] leading-tight">Teď to ověříme na vašem webu</h3>
+              <p className="mt-1.5 text-[15px] sm:text-[16px] leading-snug">Audit je zdarma. Za 15 minut vám po telefonu ukážu:</p>
+              <ul className="mt-3 mb-4 sm:mb-5 grid gap-1.5 text-[15px] sm:text-[16px]">
+                {result.checks.map(t => <li key={t} className="flex gap-2.5 font-semibold leading-snug"><Tick className="shrink-0 mt-[3px] text-forest" /><span>{t}</span></li>)}
               </ul>
+              <AuditForm key={runId} short summary={result.picked.join(', ')} details={{ 'Odpovědi v rozcestníku': QUESTIONS.map(x => x.label + ': ' + x.options.find(o => o.v === answers[x.id]).t).join(' | '), 'Doporučené služby': result.services.join(', ') }} onRestart={restart} />
             </div>
-
-            <div id="audit" className="mt-12 pt-8 border-t border-rule grid gap-10 lg:grid-cols-[1fr_1.15fr] scroll-mt-20">
-              <div className="min-w-0">
-                <h3 className="display text-[24px] sm:text-[32px] leading-[1.1]">Ukážeme vám to naživo na vašem webu</h3>
-                <p className="mt-4 text-stone max-w-md">Podívám se na Váš současný web optikou toho, co jste teď naklikali. Na krátkém hovoru ukážu místa, kde ztrácíte poptávky nebo objednávky a rovnou navrhnu konkrétní směr na míru pro Váš byznys.</p>
-                <ul className="mt-6 grid gap-2.5 text-[15px]">
-                  {['Audit zdarma a bez závazků', 'Web projdeme předem na mobilu i na počítači', 'Probereme: ' + result.picked.join(', '), 'Cenu řekneme až podle skutečného rozsahu'].map(t => (
-                    <li key={t} className="flex gap-3"><Tick className="shrink-0 mt-1 text-forest" /><span>{t}</span></li>
-                  ))}
-                </ul>
-              </div>
-              <AuditForm key={runId} summary={result.picked.join(', ') + ' | Služby: ' + result.services.map(x => x.t).join(', ')} onRestart={restart} />
-            </div>
+            <div className="lg:hidden flex justify-between text-[15px] -my-2">{resultNav}</div>
           </div>
         )}
       </div>
@@ -1045,7 +925,7 @@ function Ticker() {
 
 function AuditSection() {
   return (
-    <section id="audit-zdarma" className="relative overflow-hidden text-white scroll-mt-20" style={{ background: 'linear-gradient(135deg, rgba(6,78,59,.97), rgba(3,40,31,.99))' }}>
+    <section id="audit-zdarma" className="relative clip text-white" style={{ background: 'linear-gradient(135deg, rgba(6,78,59,.97), rgba(3,40,31,.99))' }}>
       <Pozadi kind="scan" />
       <div aria-hidden="true" className="blob blob-b" style={{ width: 520, height: 520, right: '-10%', bottom: '-40%', background: 'radial-gradient(circle, rgba(4,120,87,.35), rgba(4,120,87,0) 70%)' }}></div>
       <Reveal className="wrap relative py-10 sm:py-20 grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start">
@@ -1144,7 +1024,7 @@ function References() {
   const groups = [...new Set(REFERENCE.map(x => x.skupina))];
   const preload = x => ['', '-mobil'].forEach(k => { new Image().src = '/reference/' + x.img + k + '.webp'; });
   return (
-    <section id="reference" className="relative overflow-hidden border-t border-rule bg-paper">
+    <section id="reference" className="relative clip border-t border-rule bg-paper">
       <Pozadi kind="build" />
       <div className="wrap relative py-10 sm:py-20">
         <Reveal>
@@ -1257,7 +1137,7 @@ function BeforeAfter() {
     </div>
   );
   return (
-    <section id="pred-a-po" className="relative overflow-hidden bg-honeysoft">
+    <section id="pred-a-po" className="relative clip bg-honeysoft">
       <Pozadi kind="tags" />
       <div className="wrap relative py-10 sm:py-20 grid gap-7 lg:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center">
         <Reveal className="min-w-0">
@@ -1377,7 +1257,7 @@ const SERVICES = [
 ];
 function Services() {
   return (
-    <section id="sluzby" className="border-t border-rule scroll-mt-20">
+    <section id="sluzby" className="border-t border-rule">
       <div className="wrap py-10 sm:py-20">
         <Reveal>
           <h2 className="display text-[34px] sm:text-[50px] leading-[1.04] max-w-3xl">Co konkrétně <span className="mark-word mark-late">řešíme</span></h2>
@@ -1469,7 +1349,7 @@ const PRICING = [
 ];
 function Pricing() {
   return (
-    <section id="cenik" className="border-t border-rule scroll-mt-20">
+    <section id="cenik" className="border-t border-rule">
       <div className="wrap py-10 sm:py-20">
         <Reveal>
           <h2 className="display text-[34px] sm:text-[50px] leading-[1.04] max-w-3xl">Kolik to <span className="mark-word mark-late">stojí</span></h2>
@@ -1522,7 +1402,7 @@ const PRINCIPLES = [
 ];
 function About() {
   return (
-    <section id="filozofie" className="border-t border-rule bg-paper scroll-mt-20">
+    <section id="filozofie" className="border-t border-rule bg-paper">
       <div className="wrap py-10 sm:py-20 grid gap-8 lg:gap-16 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end">
         <Reveal className="min-w-0">
           <h2 className="display text-[32px] sm:text-[50px] leading-[1.05]">Kdo za tím <span className="mark-word mark-late">stojí</span></h2>
@@ -1576,7 +1456,7 @@ function LeverArt({ i }) {
 
 function Konverze() {
   return (
-    <section id="co-zvysuje-konverze" className="border-t border-rule bg-paper scroll-mt-20 relative overflow-hidden">
+    <section id="co-zvysuje-konverze" className="border-t border-rule bg-paper relative clip">
       <Pozadi kind="click" />
       <div className="wrap relative py-10 sm:py-20">
         <Reveal>
@@ -1630,7 +1510,7 @@ function AiDemo() {
     return () => io.disconnect();
   }, []);
   return (
-    <section id="ukazka-ai-poradce" className="border-t border-rule scroll-mt-20 relative overflow-hidden">
+    <section id="ukazka-ai-poradce" className="border-t border-rule relative clip">
       <Pozadi kind="chat" />
       <div className="wrap relative py-10 sm:py-20 grid gap-6 md:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
         <Reveal className="min-w-0">
@@ -1696,7 +1576,7 @@ function AiDemo() {
 
 function Proces() {
   return (
-    <section id="jak-to-probiha" className="border-t border-rule scroll-mt-20">
+    <section id="jak-to-probiha" className="border-t border-rule">
       <div className="wrap py-10 sm:py-20">
         <Reveal>
           <h2 className="display text-[34px] sm:text-[50px] leading-[1.04] max-w-3xl">Jak to u nás <span className="mark-word mark-late">probíhá</span></h2>
@@ -2003,7 +1883,7 @@ function App() {
       </header>
 
       <main id="top">
-        <section className="relative overflow-hidden">
+        <section className="relative clip">
           <div aria-hidden="true" className="blob blob-a" style={{ width: '46vw', height: '46vw', maxWidth: 560, maxHeight: 560, right: '-12%', top: '-18%', background: 'radial-gradient(circle, rgba(4,120,87,.28), rgba(4,120,87,0) 70%)' }}></div>
           <HeroChart />
           <div aria-hidden="true" className="blob blob-b" style={{ width: '38vw', height: '38vw', maxWidth: 460, maxHeight: 460, left: '-14%', top: '30%', background: 'radial-gradient(circle, rgba(110,231,183,.6), rgba(110,231,183,0) 70%)' }}></div>

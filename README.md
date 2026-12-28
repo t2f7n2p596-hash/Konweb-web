@@ -19,11 +19,11 @@ Poptávky z obou formulářů chodí přes službu FormSubmit na e-mail nastaven
 
 ## Úpravy textů
 
-Texty jsou přímo v `index.html` (otázky rozcestníku v `QUESTIONS`, služby v `SERVICES`, souvislosti v `C_PROBLEM` / `C_SOURCE` / `C_GOAL`).
+Texty jsou přímo v `index.html` (otázky rozcestníku v `QUESTIONS`, služby v `SERVICES`, výsledek rozcestníku v `C_PROBLEM` / `DIRECTIONS` / `CHECKS`).
 
 ## Rozcestník
 
-Odpovědi jsou dlaždice s obrázkem. Texty jsou v `QUESTIONS` (`s` krátký popisek na dlaždici, `t` plné znění do výsledku), obrázky v `GUIDE_ART` pod stejným klíčem `v`.
+Odpovědi jsou dlaždice s obrázkem. Texty jsou v `QUESTIONS` (`s` krátký popisek na dlaždici, `t` plné znění do výsledku), obrázky v `GUIDE_ART` pod stejným klíčem `v`. Výsledek je jedna obrazovka: titulek a věta z `C_PROBLEM`, jedno doporučení z `DIRECTIONS` + `whyFor`, tři body auditu z `CHECKS` a formulář, který nejdřív chce jen adresu webu. Odpovědi i doporučené služby přijdou v e-mailu s poptávkou. Názvy v `SV` musí sedět s názvy v `SERVICES`.
 
 ## Reference
 
