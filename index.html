@@ -216,7 +216,8 @@
 <li><h3>Audit a návrh řešení zdarma</h3><p>Projdeme váš web očima zákazníka a na 15minutovém hovoru ukážeme konkrétní koncept, ne obecné rady.</p></li>
 <li><h3>Příprava na míru</h3><p>Rozcestník, kalkulačku nebo AI poradce napojíme na vaše reálné služby a ceník. Od vás potřebujeme jen podklady a krátké odsouhlasení.</p></li>
 <li><h3>Spuštění a ladění podle dat</h3><p>Sledujeme, kde lidé klikají, kde odcházejí a kolik jich poptá. Podle toho dál upravujeme.</p></li>
-</ol></section><section><h2>Kdo za tím stojí</h2><p>Jsem Kristian Müller, student vysoké školy, a při studiu podnikám. Vytvořil jsem ateliermuller.cz, který slouží jako živá ukázka mojí práce. Na web se nedívám jako na obrázek, ale jako na cestu k poptávce: kde může přijít, kde to dře a co s tím.</p></section>
+</ol></section><section><h2>Kdo za tím stojí</h2><p>Jsem Kristian Müller, student vysoké školy, a při studiu podnikám.</p><p>Dlouho mi vrtala hlavou jedna otázka: proč se z jednoho webu lidé ozvou a z jiného odejdou? Začal jsem zjišťovat, jak konverze funguje a co ji dokáže zvednout. Cestou jsem se naučil stavět i weby a systémy pro firmy a rozhodl se to nabízet dál.</p><p>S podnikáním a obchodním jednáním jsem měl zkušenosti už předtím. Proto se vás nejdřív nezeptám na barvy, ale na to, na čem vaše firma stojí, kdo jsou vaši zákazníci a co je přesvědčí.</p><p>Tohle mě na tom baví nejvíc: pochopit konkrétní podnikání, odhalit, co opravdu potřebuje, a postavit web, který tomu odpovídá. Každému klientovi se proto věnuji osobně. Weby stavíme ve dvou s parťákem, jednáte ale vždy přímo se mnou.</p>
+</section>
 <section><h2>Na co se majitelé firem ptají</h2>
 <h3>Za jak dlouho se mi nový web vrátí?</h3><p>Počítejte to obráceně: kolik zakázek navíc musí web přinést, aby se zaplatil? U dražších služeb to bývají jednotky.</p><p>Napište mi třeba „z jedné zakázky mi zůstane 10 000 Kč“ a spočítám to pro vaši firmu.</p>
 <h3>Zaručíte mi, že poptávek bude víc?</h3><p>Číslo vám neslíbíme a buďte opatrní u každého, kdo ho slíbí. Výsledek ovlivňuje i reklama, sezóna, ceny a konkurence.</p><p>V rukou máme cestu zákazníka: srozumitelnou nabídku, snadnou poptávku, měření od prvního dne a úpravy podle toho, co data ukážou.</p>
@@ -1396,14 +1397,13 @@ function About() {
         <Reveal className="min-w-0">
           <h2 className="display text-[32px] sm:text-[50px] leading-[1.05]">Kdo za tím <span className="mark-word mark-late">stojí</span></h2>
           <p className="mt-5 text-[18px] sm:text-[21px] font-semibold tracking-[-0.01em] leading-snug">Jsem Kristian Müller, student vysoké školy, a při studiu podnikám.</p>
-          <Fold label="Víc o mně a o tom, jak pracujeme">
-          <p className="mt-3 text-stone text-[16px] sm:text-[17px] leading-relaxed">Vytvořil jsem ateliermuller.cz, který slouží jako živá ukázka mojí práce. Podnikání se věnuji už nějakou dobu, a proto se na web nedívám jako na obrázek, ale jako na cestu k poptávce: kde může přijít, kde to dře a proč člověk odejde.</p>
-          <p className="mt-3 text-stone text-[16px] sm:text-[17px] leading-relaxed">Přesně to řeším s klienty. Projdeme web očima jejich zákazníka, najdeme místo, kde se zasekne, a opravíme ho. Weby stavíme ve dvou s parťákem, jednáte ale vždy přímo se mnou.</p>
+          <p className="mt-3 text-stone text-[16px] sm:text-[17px] leading-relaxed">Dlouho mi vrtala hlavou jedna otázka: proč se z jednoho webu lidé ozvou a z jiného odejdou? Začal jsem zjišťovat, jak konverze funguje a co ji dokáže zvednout. Cestou jsem se naučil stavět i weby a systémy pro firmy a rozhodl se to nabízet dál.</p>
+          <Fold label="Číst dál">
+          <p className="mt-3 text-stone text-[16px] sm:text-[17px] leading-relaxed">S podnikáním a obchodním jednáním jsem měl zkušenosti už předtím. Proto se vás nejdřív nezeptám na barvy, ale na to, na čem vaše firma stojí, kdo jsou vaši zákazníci a co je přesvědčí.</p>
+          <p className="mt-3 text-stone text-[16px] sm:text-[17px] leading-relaxed">Tohle mě na tom baví nejvíc: pochopit konkrétní podnikání, odhalit, co opravdu potřebuje, a postavit web, který tomu odpovídá. Každému klientovi se proto věnuji osobně. Weby stavíme ve dvou s parťákem, jednáte ale vždy přímo se mnou.</p>
           </Fold>
           <div className="mt-4 md:mt-6 flex flex-col sm:flex-row gap-3">
-            <a href="https://ateliermuller.cz" target="_blank" rel="noopener noreferrer" className="group min-h-[52px] px-6 rounded-[10px] bg-forest hover:bg-forestdeep text-white font-medium inline-flex items-center justify-center gap-2.5 transition-colors">
-              Prohlédnout živou ukázku <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M5 11L11 5M6 5h5v5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            </a>
+            <button type="button" onClick={() => goTo('reference')} className="tap min-h-[52px] px-6 rounded-[10px] bg-forest hover:bg-forestdeep text-white font-medium inline-flex items-center justify-center">Prohlédnout naše weby</button>
             <button type="button" onClick={() => goTo('audit-zdarma', 'b-url')} className="max-md:hidden min-h-[52px] px-6 rounded-[10px] border border-ink/15 bg-paper hover:border-forest hover:text-forest font-medium inline-flex items-center justify-center transition-colors">
               Domluvit audit zdarma
             </button>
