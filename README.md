@@ -21,6 +21,16 @@ Poptávky z obou formulářů chodí přes službu FormSubmit na e-mail nastaven
 
 Texty jsou přímo v `index.html` (otázky rozcestníku v `QUESTIONS`, služby v `SERVICES`, souvislosti v `C_PROBLEM` / `C_SOURCE` / `C_GOAL`).
 
+## Reference
+
+Sekce „Weby, které jsme postavili“ (`<doména>/#reference`) se skládá z konstanty `REFERENCE` v `index.html`. Přidání webu:
+
+1. Do složky `reference/` uložte snímky `<název>.webp` (počítač, 1440×900) a `<název>-mobil.webp` (mobil, 540×1169).
+2. Do `REFERENCE` přidejte objekt podle stávajících. `skupina` je nadpis v seznamu (například Zdraví a krása), `obor` je položka pod ním, `tint` je světlý odstín barvy klienta pod náhledem.
+3. Stejný web doplňte i do statického HTML uvnitř `<div id="root">` a do odpovědi „Můžu vidět něco hotového?“ (je v `ASK`, ve statickém HTML i ve strukturovaných datech).
+
+JBK stavby odkazuje zatím přes `http://`, protože na doméně 28. 12. 2026 ještě nefungovalo zabezpečené připojení. Až poběží, přepište odkaz na `https://` (konstanta i statické HTML).
+
 ## Audity klientů
 
 Složka `audity/` obsahuje interaktivní audity klientských webů, každý jako samostatný `index.html`:
