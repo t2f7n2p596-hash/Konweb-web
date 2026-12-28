@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="cs">
+<script>document.documentElement.classList.add("js")</script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odtahová služba nonstop Praha a celá ČR | ODTAHNEMEVAS.cz</title>
+<meta name="claude:search" content="Jednostránkový web nonstop odtahové služby z Prahy, bílý s modrými akcenty a fotkami odtahových vozů. Hned nahoře je interaktivní rozcestník: návštěvník vybere, co se mu stalo, jaké má vozidlo a kde stojí, a uvidí řešení, orientační cenu, tlačítko pro zavolání a formulář poptávky. Dále odtah a pomoc na místě, ceník, galerie techniky a plovoucí asistent s odpověďmi na časté dotazy.">
+<meta name="description" content="Nonstop odtahová a asistenční služba z Prahy. V Praze u vás od 20 minut, odtahy vozidel do 7 tun po celé ČR, pevná cena předem. Volejte +420 733 291 774.">
+<link rel="icon" href="img/icon.png">
+<meta property="og:title" content="Odtahová služba NONSTOP | ODTAHNEMEVAS.cz">
+<meta property="og:description" content="V Praze od 20 minut, odtahy po celé ČR, pevná cena předem. +420 733 291 774">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutomotiveBusiness","name":"ODTAHNEMEVAS.cz – odtahová služba nonstop","telephone":"+420733291774","email":"j.jezdinsky@email.cz","url":"https://www.odtahnemevas.cz/","image":"https://www.odtahnemevas.cz/img/hero.jpg","address":{"@type":"PostalAddress","streetAddress":"V Mokřinách 283/8","postalCode":"147 00","addressLocality":"Praha 4","addressCountry":"CZ"},"areaServed":"CZ","openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"},"priceRange":"od 2 420 Kč"}
+</script>
+<style>
+:root{color-scheme:light;--blue:#1561e0;--blue2:#0d4bb8;--deep:#0b2a5e;--sky:#eaf1fe;--sky2:#f5f8fe;--line:#e1e8f4;--ink:#0d1b33;--mut:#55637d;--bg:#fff;--ok:#1fb55b;--acc:#ff8a1c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+p{margin:0}
+a{color:var(--blue)}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:700 17px/1 Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-call{background:var(--blue);color:#fff;box-shadow:0 12px 26px -12px rgba(21,97,224,.75)}
+.btn-call:hover{background:var(--blue2)}
+.btn-line{background:#fff;color:var(--deep);border:2px solid var(--line)}
+.btn-line:hover{border-color:var(--blue);color:var(--blue)}
+:focus-visible{outline:3px solid #8db8ff;outline-offset:3px}
+.sec{padding:clamp(56px,8vw,96px) 0}
+.lead{color:var(--mut);font-size:18px;max-width:640px;margin-top:12px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input,textarea{width:100%;font:16px Inter,sans-serif;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{border-color:var(--blue);outline:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1!important;transform:none!important}}
+/* animace */
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes slide{from{opacity:0;transform:translateX(34px)}}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes glow{0%{box-shadow:0 12px 26px -12px rgba(21,97,224,.75),0 0 0 0 rgba(21,97,224,.45)}70%{box-shadow:0 12px 26px -12px rgba(21,97,224,.75),0 0 0 14px rgba(21,97,224,0)}100%{box-shadow:0 12px 26px -12px rgba(21,97,224,.75),0 0 0 0 rgba(21,97,224,0)}}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- ===== HLAVIČKA: logo, nonstop, volat ===== -->
+<style>
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:900 19px/1 Archivo,sans-serif;color:var(--deep);text-decoration:none}
+.logo img{width:36px;height:36px}
+.logo b{color:var(--blue)}
+.ns{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--deep);background:var(--sky2);border:1px solid var(--line);padding:8px 14px;border-radius:999px}
+.ns i{width:9px;height:9px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,181,91,.55)}70%{box-shadow:0 0 0 9px rgba(31,181,91,0)}100%{box-shadow:0 0 0 0 rgba(31,181,91,0)}}
+.ring{min-height:50px;padding:0 8px 0 8px;gap:12px;font-size:16px}
+.ring .ic{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;animation:ring 4s infinite;transform-origin:50% 50%}
+.ring .ic svg{width:18px;height:18px}
+.ring .tx{display:flex;flex-direction:column;line-height:1.1;padding-right:12px;text-align:left;white-space:nowrap}
+.ring .tx small{font-size:11.5px;font-weight:600;opacity:.85}
+@keyframes ring{0%,80%,100%{transform:rotate(0)}83%{transform:rotate(-14deg)}86%{transform:rotate(14deg)}89%{transform:rotate(-10deg)}92%{transform:rotate(10deg)}95%{transform:rotate(-4deg)}}
+@media(max-width:640px){.ns{display:none}.ring{margin-left:auto}.ring .tx small{font-size:10.5px}.logo{font-size:15px;gap:7px}.logo img{width:28px;height:28px}.top .wrap{gap:10px;height:66px}.ring .ic{width:32px;height:32px}.ring{gap:8px;font-size:15px;min-height:46px;padding:0 6px}.ring .tx{padding-right:8px}}
+@media(max-width:350px){.logo span{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="img/icon.png" alt="" width="36" height="36"><span>ODTAHNEMEVAS<b>.cz</b></span></a>
+    <span class="ns"><i></i><span>Nonstop 24/7 · i o svátcích</span></span>
+    <a class="btn btn-call ring js-call" href="tel:+420733291774" data-place="hlavicka" aria-label="Zavolat +420 733 291 774">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span>
+      <span class="tx"><small>Nonstop · volejte</small>733 291 774</span>
+    </a>
+  </div>
+</header>
+
+<!-- ===== ÚVOD = ROZCESTNÍK ===== -->
+<style>
+.banner{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.banner .pic{position:absolute;top:0;right:0;bottom:0;width:66%;margin:0;overflow:hidden}
+.banner .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;animation:kb 16s cubic-bezier(.2,.6,.2,1) both}
+.banner .pic::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--deep) 0,rgba(11,42,94,.55) 12%,rgba(11,42,94,.12) 34%,rgba(11,42,94,0) 50%),linear-gradient(0deg,rgba(11,42,94,.3) 0,rgba(11,42,94,0) 30%)}
+.banner .wrap{position:relative;z-index:2;padding-top:clamp(26px,3.4vw,44px);padding-bottom:clamp(76px,7vw,96px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.b-txt{max-width:560px}
+.b-txt>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.b-txt>:nth-child(2){animation-delay:.1s}.b-txt>:nth-child(3){animation-delay:.2s}.b-txt>:nth-child(4){animation-delay:.3s}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:700;font-size:14.5px}
+.eyebrow svg{color:var(--acc)}
+.eyebrow svg{width:18px;height:18px}
+.banner h1{font-size:clamp(32px,4.2vw,52px);font-weight:900;margin:8px 0 10px;color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.45)}
+.banner .sub,.eyebrow{text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.banner h1 em{font-style:normal;color:#8fbaff}
+.banner .sub{color:#eef4ff;font-size:17px;max-width:500px}
+.b-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.b-pills span{background:rgba(11,42,94,.45);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.b-pills b{font-weight:800;color:#ffc27a}
+.b-pills .mo{display:none}
+.guide{animation:up .8s .35s cubic-bezier(.2,.7,.2,1) both}
+.hero{position:relative;z-index:3;margin-top:clamp(-72px,-6vw,-52px);padding-bottom:clamp(40px,5vw,64px)}
+@media(max-width:900px){.banner .pic{width:100%}.banner .pic::after{background:linear-gradient(90deg,rgba(11,42,94,.82) 0,rgba(11,42,94,.5) 55%,rgba(11,42,94,.2) 100%)}}
+@media(max-width:600px){.b-pills span:nth-child(n+3){display:none}.b-pills .mo{display:inline-block!important}.eyebrow{font-size:13px}.banner .sub{display:none}.banner .wrap{padding-top:22px;padding-bottom:64px}.banner h1{font-size:31px}.b-pills span{font-size:12.5px;padding:5px 10px}.banner .pic img{object-position:62% 55%}}
+/* průvodce */
+.guide{background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(18px,2.6vw,28px);box-shadow:0 30px 60px -40px rgba(11,42,94,.45)}
+.g-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.steps{display:flex;gap:6px;flex:1}
+.steps i{flex:1;height:6px;border-radius:9px;background:var(--line);transition:background .25s}
+.steps i.on{background:var(--blue)}
+.g-n{font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{display:inline-flex;gap:6px;align-items:center;background:var(--sky);color:var(--blue2);border:0;border-radius:999px;padding:7px 12px;font:600 13.5px Inter,sans-serif;cursor:pointer;min-height:34px}
+.chips button::after{content:"✕";font-size:11px;opacity:.6}
+.g-q{font:800 clamp(21px,2.3vw,26px)/1.15 Archivo,sans-serif;color:var(--deep);margin-bottom:4px}
+.g-hint{color:var(--mut);font-size:15px;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px 14px 14px;cursor:pointer;font:inherit;color:var(--ink);min-height:120px;transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
+.guide .opt{animation:up .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 55ms)}
+.res-head,.res-grid,.card.warn,.res-cta,.lead-f{animation:up .55s cubic-bezier(.2,.7,.2,1) both}.res-grid{animation-delay:.08s}.card.warn{animation-delay:.16s}.res-cta{animation-delay:.22s}.lead-f{animation-delay:.3s}
+.res-cta .btn-call{animation:up .55s .22s both,glow 2.6s 1s infinite}
+.opt:hover{border-color:var(--blue);box-shadow:0 14px 28px -20px rgba(21,97,224,.7);transform:translateY(-2px)}
+.opt.sel{border-color:var(--blue);background:var(--sky2)}
+.opt .oi{width:42px;height:42px;border-radius:12px;background:var(--sky);color:var(--blue);display:grid;place-items:center}
+.opt .oi svg{width:24px;height:24px}
+.opt b{font-weight:700;font-size:15.5px;line-height:1.25}
+.opt small{color:var(--mut);font-size:13px;line-height:1.35}
+.opt>span:not(.oi):not(.tag){display:flex;flex-direction:column;flex:1;width:100%}
+.opt>span br{display:none}
+.opt .fx{display:block;margin-top:auto;padding-top:8px;font-style:normal;font-weight:700;font-size:13.5px;color:var(--blue2);line-height:1.3}
+.tag{position:absolute;top:12px;right:12px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tag.t-odtah{background:var(--blue);color:#fff}
+.tag.t-asist{background:#fff;color:var(--blue2);border:1.5px solid #bcd3fb}
+.duo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+.duo h4{margin:0 0 10px;font:700 14px Inter,sans-serif;color:var(--mut)}
+.duo .opts{grid-template-columns:1fr}
+.duo .opt{min-height:0;flex-direction:row;align-items:center;padding:12px 14px}
+.duo .opt .oi{width:38px;height:38px;flex:none}
+.back{margin-top:14px;background:none;border:0;color:var(--mut);font:600 15px Inter,sans-serif;cursor:pointer;padding:10px 0;min-height:44px}
+.back:hover{color:var(--blue)}
+/* výsledek */
+.res-head{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.res-ico{flex:none;width:54px;height:54px;border-radius:16px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.res-ico.as{background:var(--sky);color:var(--blue)}
+.res-ico svg{width:28px;height:28px}
+.res-kind{font-size:13.5px;font-weight:700;color:var(--blue)}
+.res-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h4{margin:0 0 8px;font:700 15px Inter,sans-serif;color:var(--deep)}
+.card ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14.5px}
+.card.warn{background:#fff8ea;border-color:#f2dcaf}
+.pr{display:grid;gap:8px}
+.pr div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:7px;font-size:14.5px}
+.pr div:last-child{border-bottom:0;padding-bottom:0}
+.pr strong{font:800 19px Archivo,sans-serif;color:var(--deep);white-space:nowrap}
+.pr small{flex-basis:100%;color:var(--mut);font-size:12.5px;text-align:right}
+.res-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.res-cta .btn-call{min-height:60px;font-size:19px;flex:1 1 280px}
+.lead-f{margin-top:16px;border:2px dashed #c9daf8;border-radius:18px;padding:16px;background:var(--sky2)}
+.lead-f h4{margin:0 0 2px;font:700 16px Inter,sans-serif;color:var(--deep)}
+.lead-f>p{font-size:14px;color:var(--mut)}
+.f-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.lead-f .btn{margin-top:12px;width:100%}
+.gd{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;font-weight:500;color:var(--mut);cursor:pointer}
+.gd input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--blue);padding:0}
+.gd a{color:var(--blue2);font-weight:600}
+.ok{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:#e8f7ee;color:#11613a;font-weight:600;font-size:14.5px}
+.err,.lead-f .err{color:#c62828;font-size:13.5px;margin-top:6px;display:none}
+.opts{grid-template-columns:repeat(6,minmax(0,1fr))}
+.opt{min-height:168px}
+@media(max-width:1100px){.opts{grid-template-columns:repeat(3,minmax(0,1fr))}.opt{min-height:120px}}
+@media(max-width:700px){.opts{grid-template-columns:1fr 1fr}.opt{min-height:118px}.duo,.res-grid,.f-row{grid-template-columns:1fr}}
+@media(max-width:700px){.opt small{display:none}}
+</style>
+<section class="banner">
+  <figure class="pic"><img src="img/hero.jpg" alt="Bílý odtahový vůz s naloženým osobním autem v Praze" width="1600" height="1067" fetchpriority="high"></figure>
+  <div class="wrap">
+    <div class="b-txt">
+      <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Odtahová služba z Prahy · jezdíme po celé ČR</span>
+      <h1>Co se vám stalo? <em>Vyřešíme to.</em></h1>
+      <p class="sub">Jsme z Prahy a jezdíme nonstop. Ťukněte níže na svou situaci a hned uvidíte, co pro vás uděláme, kolik to orientačně stojí a co dělat, než přijedeme.</p>
+      <div class="b-pills"><span><b>Nonstop</b> 24/7</span><span class="mo">v Praze <b>od 20 min</b></span><span><b>20+ let</b> v terénu</span><span>vozidla <b>do 7 t</b></span><span>posádka <b>až 6 osob</b></span></div>
+    </div>
+  </div>
+</section>
+<section class="hero" id="pruvodce">
+  <div class="wrap">
+    <div class="guide" id="guide" aria-live="polite">
+      <div class="g-q">Načítám průvodce…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ODTAH vs POMOC NA MÍSTĚ ===== -->
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-top:36px;align-items:stretch}
+.tow{position:relative;border-radius:28px;overflow:hidden;color:#fff;background:var(--blue);display:flex;flex-direction:column;min-height:520px}
+.tow>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tow:hover>img{transform:scale(1.05)}
+.tow::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,75,184,.15) 0,rgba(13,75,184,.55) 38%,rgba(11,42,94,.96) 78%);z-index:1}
+.tow .in{position:relative;z-index:2;margin-top:auto;padding:clamp(22px,3vw,34px)}
+.kind{display:inline-block;background:var(--acc);color:#fff;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.tow h3{font-size:clamp(28px,3.4vw,38px);font-weight:900}
+.tow p{color:#dbe7ff;margin:8px 0 18px;max-width:460px}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.specs div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 12px}
+.specs b{display:block;font:800 19px/1.1 Archivo,sans-serif}
+.specs span{font-size:12.5px;color:#cfe0ff;line-height:1.3;display:block}
+.tow .btn{background:#fff;color:var(--deep)}
+.tow .btn svg{color:var(--blue)}
+.fix{border:2px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,34px);background:#fff;display:flex;flex-direction:column}
+.fix .kind{background:#fff1e3;color:#c25e00;align-self:flex-start}
+.fix h3{font-size:clamp(28px,3.4vw,38px);font-weight:900;color:var(--deep)}
+.fix>p{color:var(--mut);margin:8px 0 18px}
+.fixes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.fixes div{transition:transform .25s,border-color .25s;border-radius:18px;background:var(--sky2);border:1px solid var(--line);padding:14px}
+.fixes div:hover{transform:translateY(-3px);border-color:#bcd3fb}
+.fixes .oi{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--blue);display:grid;place-items:center;margin-bottom:10px;border:1px solid var(--line)}
+.fixes .oi svg{width:22px;height:22px}
+.fixes b{display:block;font-size:15px;line-height:1.25}
+.fixes span{font-size:13px;color:var(--mut)}
+.fix .note{font-size:14.5px;color:var(--mut);margin-bottom:16px;display:flex;gap:8px}
+.fix .note b{color:var(--deep)}
+.fix .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:900px){.two{grid-template-columns:1fr}.tow{min-height:600px}.specs{grid-template-columns:1fr 1fr}.tow::before{background:linear-gradient(180deg,rgba(13,75,184,.1) 0,rgba(11,42,94,.85) 32%,rgba(11,42,94,.97) 60%)}}
+@media(max-width:420px){.fixes{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="sluzby">
+  <div class="wrap">
+    <h2 class="rv">Odtáhneme, nebo opravíme na místě</h2>
+    <p class="lead">Asistenční služby pro řidiče v nesnázích. Ne každá porucha znamená odtah: co jde, vyřešíme přímo u vás, co nejde, odvezeme kamkoli po republice.</p>
+    <div class="two">
+      <article class="tow rv">
+        <img src="img/odtah.jpg" alt="Odtahový vůz s naloženým autem" loading="lazy" width="1400" height="1050">
+        <div class="in">
+          <span class="kind">Odtah</span>
+          <h3>Odvezeme auto i vás</h3>
+          <p>Porucha, nehoda nebo auto prostě nejede? Rychle a spolehlivě odtáhneme jakékoli vozidlo nebo jiný náklad do vašeho autoservisu nebo na místo, které si zvolíte, kamkoli po celé ČR.</p>
+          <div class="specs">
+            <div><b>do 7 t</b><span>vozidlo nebo náklad</span></div>
+            <div><b>až 6 osob</b><span>odvezeme i posádku</span></div>
+            <div><b>celá ČR</b><span>kam potřebujete</span></div>
+            <div><b>náhradní auto</b><span>po domluvě</span></div>
+          </div>
+          <a class="btn js-call" href="tel:+420733291774" data-place="sluzba-odtah"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Zavolat odtah</a>
+        </div>
+      </article>
+      <article class="fix rv" style="--d:120ms">
+        <span class="kind">Pomoc na místě</span>
+        <h3>Opravíme to u vás</h3>
+        <p>Natankovali jste špatné palivo, máte defekt nebo auto nechce nastartovat? Naše asistenční služba je připravená pomoci nonstop a často pak odtah ani nepotřebujete.</p>
+        <div class="fixes" id="fixes"></div>
+        <p class="note"><b>Nejde to na místě?</b> Auto rovnou naložíme a odvezeme do servisu.</p>
+        <a class="btn btn-call js-call" href="tel:+420733291774" data-place="sluzba-asistence"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Zavolat pomoc</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CENÍK ===== -->
+<style>
+.prices{background:var(--sky2)}
+.p-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.pc h3{font-size:20px;color:var(--deep)}
+.pc .when{font-size:14px;color:var(--mut);margin-top:-8px}
+.pl{display:grid;gap:10px}
+.pl div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.pl span{font-size:15px}
+.pl strong{font:800 22px/1 Archivo,sans-serif;color:var(--deep);white-space:nowrap}
+.pl small{display:block;text-align:right;font-size:12.5px;color:var(--mut);margin-top:3px}
+.pc.dark{background:var(--blue);border-color:var(--blue);color:#fff}
+.pc.dark h3{color:#fff}
+.pc.dark .when,.pc.dark p{color:#dbe7ff}
+.pc.dark .big{font:900 30px/1.1 Archivo,sans-serif}
+.pc.dark .btn{background:#fff;color:var(--deep);margin-top:auto}
+.pc.dark .btn svg{color:var(--blue)}
+.p-notes{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;font-size:14px;color:var(--mut)}
+.p-notes span::before{content:"•";color:var(--blue);margin-right:8px}
+@media(max-width:900px){.p-grid{grid-template-columns:1fr}}
+</style>
+<section class="sec prices" id="cenik">
+  <div class="wrap">
+    <h2 class="rv">Ceník bez překvapení</h2>
+    <p class="lead">Orientační ceny. Přesnou a pevnou cenu vám řekneme do telefonu ještě před odtahem.</p>
+    <div class="p-grid">
+      <div class="pc rv" style="--d:0ms">
+        <h3>Praha · denní odtah</h3><p class="when">paušál po Praze</p>
+        <div class="pl">
+          <div><span>Osobní vozidlo</span><span><strong>od 2 420 Kč</strong><small>s DPH · 2 000 Kč bez DPH</small></span></div>
+          <div><span>Dodávka</span><span><strong>od 3 630 Kč</strong><small>s DPH · 3 000 Kč bez DPH</small></span></div>
+        </div>
+      </div>
+      <div class="pc rv" style="--d:110ms">
+        <h3>Praha · noční odtah</h3><p class="when">paušál po Praze</p>
+        <div class="pl">
+          <div><span>Osobní vozidlo</span><span><strong>od 3 630 Kč</strong><small>s DPH · 3 000 Kč bez DPH</small></span></div>
+          <div><span>Dodávka</span><span><strong>od 4 840 Kč</strong><small>s DPH · 4 000 Kč bez DPH</small></span></div>
+        </div>
+      </div>
+      <div class="pc dark rv" style="--d:220ms">
+        <h3>Mimo Prahu, po celé ČR</h3><p class="when">odtah kamkoli v republice</p>
+        <p class="big">dohodou</p>
+        <p>Zavolejte, řekněte odkud a kam. Cenu víte předem a je pevná.</p>
+        <a class="btn js-call" href="tel:+420733291774" data-place="cenik"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Zjistit cenu</a>
+      </div>
+    </div>
+    <div class="p-notes">
+      <span>Jsme plátci DPH</span>
+      <span>Nejsme smluvní partner žádné pojišťovny</span>
+      <span>Zrušení závazné objednávky po výjezdu: 50 % domluvené ceny</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TECHNIKA ===== -->
+<style>
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;gap:14px;margin-top:34px}
+.mosaic figure{margin:0;position:relative;border-radius:22px;overflow:hidden;background:var(--sky)}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.mosaic figure:hover img{transform:scale(1.05)}
+.mosaic figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);color:var(--deep);font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:999px}
+.m1{grid-column:span 2;grid-row:span 2}
+.m2{grid-column:span 2}
+@media(max-width:820px){.mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:150px}}
+@media(max-width:520px){.mosaic{grid-template-columns:1fr;grid-auto-rows:210px}.m1,.m2{grid-column:auto;grid-row:auto}}
+</style>
+<section class="sec" id="technika">
+  <div class="wrap">
+    <h2 class="rv">Kryjeme vám záda ve dne v noci</h2>
+    <p class="lead">Nejrychlejší noční odtah v Praze. Odtahujeme 24 hodin denně, 7 dní v týdnu, za pevnou cenu. Naše motto je spolehlivost: na silnicích pomáháme přes 20 let.</p>
+    <div class="mosaic">
+      <figure class="m1 rv" style="--d:0ms"><img src="img/souprava.jpg" alt="Odtahový vůz s přívěsem a dvěma naloženými auty" loading="lazy" width="981" height="658"><figcaption>Souprava na dvě auta</figcaption></figure>
+      <figure class="m2 rv" style="--d:100ms"><img src="img/asistence.jpg" alt="Červený odtahový vůz s naloženým autem" loading="lazy" width="907" height="656"><figcaption>Odtahy po Praze</figcaption></figure>
+      <figure class="rv" style="--d:200ms"><img src="img/noc.jpg" alt="Noční odtah dodávky" loading="lazy" width="1100" height="815"><figcaption>I v noci</figcaption></figure>
+      <figure class="rv" style="--d:300ms"><img src="img/most.jpg" alt="Bílý odtahový vůz s autem pod mostem" loading="lazy" width="1000" height="634"><figcaption>Kabina až pro 6 osob</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KONTAKT / PATIČKA ===== -->
+<style>
+.end{border-top:1px solid var(--line);background:var(--sky2);padding:clamp(48px,6vw,72px) 0 28px}
+.end-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center}
+.end h2{color:var(--deep)}
+.big-tel{display:inline-flex;align-items:center;gap:14px;margin-top:20px;font:900 clamp(30px,4.6vw,46px)/1 Archivo,sans-serif;color:var(--blue);text-decoration:none}
+.big-tel:hover{color:var(--blue2)}
+.c-list{list-style:none;padding:0;margin:0;display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
+.c-list li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;font-size:15.5px}
+.c-list li+li{border-top:1px solid var(--line);padding-top:12px}
+.c-list span{color:var(--mut);font-size:14px}
+.copy{margin-top:34px;font-size:13.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.pp{color:inherit;min-height:44px;display:inline-flex;align-items:center}
+.pp:hover{color:var(--blue)}
+button.pp{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.kw{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none}
+.kw img{height:20px;width:auto;opacity:.8;transition:opacity .15s}
+.kw:hover{color:var(--ink)}
+.kw:hover img{opacity:1}
+@media(max-width:1000px){.copy{padding-bottom:70px}}
+@media(max-width:820px){.end-grid{grid-template-columns:1fr}}
+</style>
+<footer class="end" id="kontakt">
+  <div class="wrap">
+    <div class="end-grid rv">
+      <div>
+        <h2>Stojíte? Zavolejte, vyrážíme.</h2>
+        <p class="lead">Telefon bereme nonstop. Pevnou cenu řekneme předem.</p>
+        <a class="big-tel js-call" href="tel:+420733291774" data-place="paticka">+420 733 291 774</a>
+      </div>
+      <ul class="c-list">
+        <li><span>E-mail</span><a href="mailto:j.jezdinsky@email.cz">j.jezdinsky@email.cz</a></li>
+        <li><span>Adresa</span><div>V Mokřinách 283/8, 147 00 Praha 4</div></li>
+        <li><span>IČ</span><div>72557354</div></li>
+        <li><span>Působnost</span><div>Praha a celá Česká republika</div></li>
+      </ul>
+    </div>
+    <div class="copy"><span>© <span id="yr">2026</span> ODTAHNEMEVAS.cz · Josef Jezdinský</span><span>Odtahová a asistenční služba nonstop</span><a class="pp" href="#ochrana-osobnich-udaju" data-gdpr>Ochrana osobních údajů</a><button type="button" class="pp" id="ckBtn" hidden>Nastavení cookies</button><a class="kw" href="https://konweb.cz/" target="_blank" rel="noopener" aria-label="Web vytvořil KonWeb">Made by <img src="img/konweb.svg" alt="" width="98" height="20"></a></div>
+  </div>
+</footer>
+
+
+<!-- ===== OCHRANA OSOBNÍCH ÚDAJŮ ===== -->
+<style>
+.pdlg{border:1px solid var(--line);padding:0;border-radius:22px;width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 40px);background:#fff;box-shadow:0 24px 60px -24px rgba(11,42,94,.35);color:var(--ink)}
+.pdlg::backdrop{background:#fff}
+.pdlg .ph{position:sticky;top:0;z-index:1;background:#fff;display:flex;align-items:center;gap:12px;padding:20px 28px;border-bottom:1px solid var(--line)}
+.pdlg h2{font-size:clamp(24px,3vw,30px);color:var(--deep)}
+.pdlg .x{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;color:var(--deep);flex:none}
+.pdlg .x:hover{background:var(--sky2)}
+.pdlg .pb{padding:6px 28px 30px;font-size:16.5px;line-height:1.7;color:var(--ink);max-width:68ch}
+.pdlg h3{font-size:19px;color:var(--deep);margin:26px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+.pdlg h3:first-child{border-top:0;padding-top:6px;margin-top:14px}
+.pdlg p,.pdlg li{color:var(--ink)}
+.pdlg ul{padding-left:22px;margin:8px 0 0;display:grid;gap:6px}
+.pdlg a{color:var(--blue2);font-weight:600}
+@media(max-width:600px){.pdlg{width:100vw;max-width:100vw;max-height:100vh;height:100vh;margin:0;border-radius:0;border:0}.pdlg .ph{padding:16px 20px}.pdlg .pb{padding:4px 20px 28px;font-size:16px}}
+</style>
+<dialog class="pdlg" id="ochrana-osobnich-udaju" aria-labelledby="pp-t">
+  <div class="ph"><h2 id="pp-t">Ochrana osobních údajů</h2><button class="x" type="button" data-close aria-label="Zavřít">✕</button></div>
+  <div class="pb">
+    <h3>Kdo vaše údaje zpracovává</h3>
+    <p>Správcem osobních údajů je Josef Jezdinský, IČO 72557354, se sídlem V Mokřinách 283/8, 147 00 Praha 4 (dále „my“). Napsat nám můžete na <a href="mailto:j.jezdinsky@email.cz">j.jezdinsky@email.cz</a>, zavolat na +420 733 291 774.</p>
+    <h3>Jaké údaje zpracováváme</h3>
+    <p>Jen ty, které nám sami pošlete v poptávce nebo sdělíte po telefonu či e-mailem:</p>
+    <ul><li>telefon a/nebo e-mail,</li><li>místo, kde stojíte, případně odkud a kam potřebujete vozidlo převézt,</li><li>situaci a typ vozidla, které vyberete v průvodci.</li></ul>
+    <p>Vyplnění je dobrovolné. Potřebujeme ale alespoň telefon nebo e-mail, jinak se vám nemůžeme ozvat.</p>
+    <h3>Proč a na jakém základě</h3>
+    <ul><li><b>Vyřízení poptávky a zakázky:</b> abychom vás kontaktovali, sdělili cenu a provedli odtah nebo pomoc na místě. Základem je jednání o smlouvě a její plnění a váš souhlas udělený ve formuláři (čl. 6 odst. 1 písm. b) a a) GDPR).</li><li><b>Účetnictví a daně:</b> plníme zákonné povinnosti (čl. 6 odst. 1 písm. c) GDPR).</li><li><b>Ochrana našich práv:</b> například při reklamaci nebo sporu. Základem je náš oprávněný zájem (čl. 6 odst. 1 písm. f) GDPR).</li><li><b>Měření návštěvnosti a reklamy:</b> jen s vaším souhlasem (čl. 6 odst. 1 písm. a) GDPR).</li></ul>
+    <p>Údaje z poptávky nepoužíváme k zasílání reklamy a nerozhodujeme podle nich automatizovaně.</p>
+    <h3>Jak dlouho je uchováváme</h3>
+    <p>Pokud z poptávky nevznikne zakázka, smažeme údaje nejpozději do 1 roku od jejího odeslání. Údaje o zakázce uchováváme po dobu promlčecích lhůt a doklady po dobu, kterou ukládají účetní a daňové zákony.</p>
+    <h3>Komu údaje předáváme</h3>
+    <p>Údaje neprodáváme. Přístup k nim mohou mít jen poskytovatelé webhostingu a e-mailu, správce webu a účetní, vždy jen v rozsahu nutném pro jejich práci. Úřadům je předáme, jen pokud nám to ukládá zákon.</p>
+    <h3>Vaše práva</h3>
+    <ul><li>získat přístup ke svým údajům a jejich kopii,</li><li>požádat o opravu, výmaz nebo omezení zpracování,</li><li>vznést námitku proti zpracování z oprávněného zájmu,</li><li>získat údaje v přenositelné podobě,</li><li>kdykoli odvolat souhlas, odvolání nemá vliv na dřívější zpracování.</li></ul>
+    <p>Stačí nám napsat nebo zavolat, odpovíme nejpozději do jednoho měsíce. Stížnost můžete podat u Úřadu pro ochranu osobních údajů, Pplk. Sochora 27, 170 00 Praha 7, <a href="https://uoou.gov.cz/" target="_blank" rel="noopener">uoou.gov.cz</a>.</p>
+    <div id="ckAno" hidden><h3>Cookies a měření</h3><p>Analytické a reklamní cookies spouštíme, až když je povolíte. Používáme služby společnosti Google, která může údaje zpracovávat i v USA:</p><ul><li>Google Analytics měří návštěvnost, cookies začínají na _ga a platí nejvýše 2 roky,</li><li>Google Ads měří účinnost reklamy a hovory z webu, cookies začínají na _gcl a platí nejvýše 90 dní.</li></ul><p>Vaši volbu si pamatuje váš prohlížeč. Změníte ji kdykoli tady: <button type="button" class="lk" data-cookies>Nastavení cookies</button></p></div>
+    <p style="margin-top:22px;font-size:14px;color:var(--mut)">Platí od 28. 12. 2026</p>
+  </div>
+</dialog>
+<style>
+.lk{background:none;border:0;padding:0;font:inherit;color:var(--blue2);font-weight:600;text-decoration:underline;cursor:pointer}
+.ck{position:fixed;left:16px;bottom:16px;z-index:90;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 24px 50px -20px rgba(11,42,94,.45);font-size:15px}
+.ck[hidden]{display:none}
+.ck .row{display:flex;gap:10px;margin-top:12px}
+.ck .btn{min-height:44px;font-size:15px;flex:1;padding:0 14px}
+@media(max-width:600px){.ck{left:12px;right:12px;max-width:none;bottom:84px}}
+</style>
+<div class="ck" id="ck" role="region" aria-label="Souhlas s cookies" hidden><p>Můžeme měřit návštěvnost a účinnost reklamy? Pomůže nám to web zlepšovat, funguje ale i bez toho. <button type="button" class="lk" data-gdpr>Více o cookies</button></p><div class="row"><button class="btn btn-line" data-ck="0">Odmítnout</button><button class="btn btn-line" data-ck="1">Povolit</button></div></div>
+
+<!-- ===== ASISTENT (časté dotazy) ===== -->
+<style>
+.as-btn{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:10px;background:#fff;color:var(--deep);border:1px solid var(--line);border-radius:999px;padding:8px 18px 8px 8px;font:700 15px Inter,sans-serif;cursor:pointer;box-shadow:0 16px 34px -14px rgba(11,42,94,.55);min-height:56px}
+.as-btn .av{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;position:relative}
+.as-btn .av svg{width:22px;height:22px}
+.as-btn .av::after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:var(--ok);border:2px solid #fff}
+.as-btn.hide{display:none}
+.as{position:fixed;right:18px;bottom:18px;z-index:80;width:min(390px,calc(100vw - 24px));height:min(600px,calc(100vh - 110px));background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 70px -20px rgba(11,42,94,.55);display:none;flex-direction:column;overflow:hidden}
+.as.open{display:flex;animation:pop .2s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.as-h{display:flex;align-items:center;gap:10px;padding:14px 14px 14px 16px;border-bottom:1px solid var(--line)}
+.as-h .av{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}
+.as-h .av svg{width:20px;height:20px}
+.as-h b{display:block;font-size:15px}
+.as-h small{color:var(--mut);font-size:12.5px}
+.as-x{margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:var(--sky2);font-size:18px;cursor:pointer;color:var(--deep)}
+.as-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--sky2)}
+.msg{max-width:88%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.45;white-space:pre-line}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--blue);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.msg .btn{margin-top:10px;min-height:44px;font-size:15px;width:100%;white-space:nowrap}
+.qs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
+.qs button{background:#fff;border:1.5px solid #c9daf8;color:var(--blue2);border-radius:999px;padding:7px 11px;font:600 13px Inter,sans-serif;cursor:pointer;min-height:36px}
+.qs button:hover{background:var(--sky)}
+.as-f{display:flex;gap:8px;padding:10px 12px 12px}
+.as-f input{padding:11px 13px}
+.as-f button{flex:none;width:48px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center}
+.as-f button svg{width:20px;height:20px}
+@media(max-width:520px){.as{right:0;bottom:0;width:100%;height:calc(100% - 66px);border-radius:22px 22px 0 0}.as-btn{right:12px;bottom:12px}.as-btn span{display:none}.as-btn{padding:8px}}
+</style>
+<button class="as-btn" id="as-btn" type="button" aria-controls="as" aria-expanded="false"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span><span>Máte dotaz?</span></button>
+<div class="as" id="as" role="dialog" aria-label="Asistent ODTAHNEMEVAS">
+  <div class="as-h">
+    <span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+    <div><b>Asistent ODTAHNEMEVAS</b><small>Odpovídá z ceníku a služeb, nonstop</small></div>
+    <button class="as-x" id="as-x" type="button" aria-label="Zavřít">✕</button>
+  </div>
+  <div class="as-log" id="as-log"></div>
+  <div class="qs" id="as-qs"></div>
+  <form class="as-f" id="as-f"><input id="as-in" placeholder="Napište dotaz…" autocomplete="off" aria-label="Váš dotaz"><button type="submit" aria-label="Odeslat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</div>
+
+<script>
+{
+/* ================== NASTAVENÍ (vyplnit při nasazení) ================== */
+const CONFIG = {
+  phone: '+420733291774',
+  phoneLabel: '+420 733 291 774',
+  email: 'j.jezdinsky@email.cz',
+  formEndpoint: 'poptavka.php',   // skript na hostingu, který pošle poptávku e-mailem (příjemce je nastavený v poptavka.php)
+  gtm: 'GTM-KV6XL3J9',            // Google Tag Manager (převzato ze starého webu)
+  gtag: 'GT-M38ZBG9P',            // Google tag / Analytics (převzato ze starého webu)
+  ads: 'AW-826863271'             // Google Ads (převzato ze starého webu)
+};
+/* měří se jen na ostrém webu, náhledy a zkoušky statistiky nezkreslí */
+if (!/(^|\.)odtahnemevas\.cz$/.test(location.hostname)) CONFIG.gtm = CONFIG.gtag = CONFIG.ads = '';
+const PRICE = {osobni:{den:2000, noc:3000}, dodavka:{den:3000, noc:4000}}; // bez DPH, z ceníku
+const VAT = 1.21;
+
+/* ---------- měření telefonátů a poptávek (Analytics / Google Ads přes dataLayer) ---------- */
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+let measuring = false;
+const EV = {poptavka:'submit_lead_form', telefon:'telefon_click'};   // názvy událostí jako u KopuVezu
+const track = (event, data = {}) => {
+  if (!measuring) return;
+  gtag('event', EV[event] || event, data);
+  window.dataLayer.push({event: EV[event] || event, ...data});      // pro spouštěče v Tag Manageru
+};
+function startMeasuring(){
+  if (measuring || !(CONFIG.gtm || CONFIG.gtag || CONFIG.ads)) return;
+  measuring = true;
+  gtag('consent', 'default', {ad_storage:'granted', ad_user_data:'granted', ad_personalization:'granted', analytics_storage:'granted'});
+  gtag('js', new Date());
+  if (CONFIG.gtag) gtag('config', CONFIG.gtag);
+  if (CONFIG.ads) gtag('config', CONFIG.ads);
+  const add = src => { const s = document.createElement('script'); s.async = true; s.src = src; document.head.append(s); };
+  if (CONFIG.gtag || CONFIG.ads) add('https://www.googletagmanager.com/gtag/js?id=' + (CONFIG.gtag || CONFIG.ads));
+  if (CONFIG.gtm){ window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'}); add('https://www.googletagmanager.com/gtm.js?id=' + CONFIG.gtm); }
+}
+document.addEventListener('click', e => { const a = e.target.closest('.js-call'); if (a) track('telefon', {misto: a.dataset.place || ''}); });
+
+const fmt = n => Math.round(n).toLocaleString('cs-CZ').replace(/\u00a0/g, ' ') + ' Kč';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P = '<path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/>';
+const callSvg = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${P}</svg>`;
+const I = {
+  stop:'<path d="M5 17h14M6 17l1.5-5h9L18 17M7.5 12 9 8h6l1.5 4"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>',
+  crash:'<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/>',
+  fuel:'<path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 21h10M4 10h10M14 8h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V9l-3-3"/>',
+  tire:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>',
+  key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
+  move:'<path d="M3 16V8h11v8M14 11h4l3 3v2h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+  car:'<path d="M5 16h14M6 16l1.5-5h9L18 16M3 16v2h2M19 16v2h2"/><circle cx="8" cy="16" r="1.6"/><circle cx="16" cy="16" r="1.6"/>',
+  van:'<path d="M2 16V7h12l4 4h3v5H2z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+  truck:'<path d="M2 15V6h11v9M13 9h5l3 3v3h-8"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+  city:'<path d="M3 21h18M5 21V9l5-3v15M10 21V4l9 4v13M14 10h2M14 14h2M7 12h1M7 16h1"/>',
+  road:'<path d="M5 21 9 3M19 21 15 3M12 4v3M12 11v3M12 18v3"/>',
+  wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'
+};
+const svg = (k, w = 1.9) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+
+/* ---------- data průvodce ---------- */
+const SIT = [
+  {v:'porucha', t:'Porucha, auto nejede', s:'Stojím a dál to nepůjde', fix:'Odtáhneme do servisu', i:'stop', type:'odtah'},
+  {v:'nehoda', t:'Dopravní nehoda', s:'Auto je po nehodě', fix:'Odvezeme auto i posádku', i:'crash', type:'odtah', safety:true},
+  {v:'palivo', t:'Špatně natankované palivo', s:'Benzín místo nafty nebo naopak', fix:'Odsajeme ho na místě', i:'fuel', type:'asistence'},
+  {v:'defekt', t:'Defekt pneumatiky', s:'Píchlé nebo prasklé kolo', fix:'Vyměníme ho na místě', i:'tire', type:'asistence'},
+  {v:'start', t:'Auto nejde nastartovat', s:'Baterie, nic nereaguje', fix:'Pomůžeme nastartovat', i:'key', type:'asistence'},
+  {v:'prevoz', t:'Převoz auta', s:'Nepojízdné auto do servisu nebo jinam', fix:'Převezeme kamkoli po ČR', i:'move', type:'odtah'}
+];
+const VEH = [
+  {v:'osobni', t:'Osobní auto', i:'car'},
+  {v:'dodavka', t:'Dodávka', i:'van'},
+  {v:'jine', t:'Jiné vozidlo do 7 t', i:'truck'}
+];
+const WHERE = [
+  {v:'praha', t:'V Praze', s:'u vás od 20 minut', i:'city'},
+  {v:'mimo', t:'Mimo Prahu, v ČR', s:'cenu domluvíme předem', i:'road'}
+];
+const find = (arr, v) => arr.find(o => o.v === v);
+
+/* pomoc na místě: dlaždice v sekci služeb */
+document.getElementById('fixes').innerHTML = [
+  ['fuel','Odsátí paliva','špatně natankováno'],
+  ['key','Nastartování','když auto nechytá'],
+  ['tire','Výměna defektu','přímo na místě'],
+  ['wrench','Prostě to nejede','přijedeme a podíváme se']
+].map(([i, b, s]) => `<div><span class="oi">${svg(i)}</span><b>${b}</b><span>${s}</span></div>`).join('');
+
+/* ---------- průvodce ---------- */
+const st = {step:0, co:null, auto:null, kde:null};
+const box = document.getElementById('guide');
+
+const bar = n => `<div class="g-top"><div class="steps" aria-hidden="true">${[0,1,2].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div><span class="g-n">Krok ${n + 1} ze 3</span></div>`;
+const chips = () => {
+  const c = [];
+  if (st.co) c.push(`<button type="button" data-edit="co">${find(SIT, st.co).t}</button>`);
+  if (st.auto) c.push(`<button type="button" data-edit="auto">${find(VEH, st.auto).t}</button>`);
+  if (st.kde) c.push(`<button type="button" data-edit="kde">${find(WHERE, st.kde).t}</button>`);
+  return c.length ? `<div class="chips">${c.join('')}</div>` : '';
+};
+let oi = 0;
+const opt = (k, o, sel) => `<button type="button" class="opt${sel ? ' sel' : ''}" style="--i:${oi++}" data-k="${k}" data-v="${o.v}"><span class="oi">${svg(o.i)}</span><span><b>${o.t}</b>${o.s ? `<br><small>${o.s}</small>` : ''}${o.fix ? `<em class="fx">→ ${o.fix}</em>` : ''}</span>${o.type ? `<span class="tag ${o.type === 'odtah' ? 't-odtah' : 't-asist'}">${o.type === 'odtah' ? 'odtah' : 'na místě'}</span>` : ''}</button>`;
+
+function render(){
+  oi = 0;
+  if (st.step === 0){
+    box.innerHTML = bar(0) + `<div class="g-q">Vyberte, co se děje</div><p class="g-hint">Odtah, nebo pomoc přímo na místě. Řešíme obojí, nonstop.</p><div class="opts">${SIT.map(o => opt('co', o, st.co === o.v)).join('')}</div>`;
+  } else if (st.step === 1){
+    box.innerHTML = bar(1) + chips() + `<div class="g-q">Jaké máte vozidlo a kde stojíte?</div><p class="g-hint">Vyberte obojí a hned uvidíte řešení i cenu.</p>
+      <div class="duo"><div><h4>Vozidlo</h4><div class="opts">${VEH.map(o => opt('auto', o, st.auto === o.v)).join('')}</div></div>
+      <div><h4>Kde jste</h4><div class="opts">${WHERE.map(o => opt('kde', o, st.kde === o.v)).join('')}</div></div></div>
+      <button type="button" class="back" data-back>← Zpět</button>`;
+  } else {
+    box.innerHTML = bar(2) + chips() + result();
+    bindLead();
+  }
+}
+
+function result(){
+  const co = find(SIT, st.co), asist = co.type === 'asistence', praha = st.kde === 'praha';
+  const what = {
+    porucha:['Přijedeme, auto naložíme a odvezeme do vašeho servisu nebo kam určíte.','Odvezeme i posádku, až 6 osob.','Po domluvě přistavíme náhradní vozidlo.'],
+    nehoda:['Přijedeme, auto po nehodě naložíme a odvezeme do servisu nebo kam určíte.','Odvezeme i posádku, až 6 osob.','Po domluvě přistavíme náhradní vozidlo.'],
+    prevoz:['Domluvíme čas, auto naložíme a převezeme na zvolené místo.','Převezeme i nepojízdné vozidlo.','Cenu víte předem a je pevná.'],
+    palivo:['Špatně natankované palivo odsajeme přímo na místě.','Když to na místě nepůjde, auto rovnou odtáhneme do servisu.'],
+    defekt:['Defekt vyměníme přímo na místě.','Když to na místě nepůjde, auto rovnou odtáhneme do servisu.'],
+    start:['Pomůžeme s nastartováním přímo na místě.','Když to na místě nepůjde, auto rovnou odtáhneme do servisu.']
+  }[st.co];
+  const todo = co.safety
+    ? ['Zapněte výstražná světla, oblečte reflexní vestu.','Postavte výstražný trojúhelník.','Posádka ať počká mimo vozovku, na dálnici za svodidly.','Při zranění volejte nejdřív 155 nebo 112.']
+    : ['Zapněte výstražná světla.','Na rušné silnici oblečte vestu a postavte trojúhelník.','Na dálnici počkejte mimo auto, za svodidly.','Připravte si přesnou polohu, budeme u vás dřív.'];
+
+  let price;
+  if (!praha) price = `<div><span>Mimo Prahu, v ČR</span><strong>dohodou</strong><small>pevnou cenu řekneme předem do telefonu</small></div>`;
+  else if (asist) price = `<div><span>Pomoc na místě</span><strong>dle situace</strong><small>pevnou cenu řekneme předem</small></div><div><span>Kdyby byl potřeba odtah</span><strong>od ${fmt(PRICE.osobni.den * VAT)}</strong><small>s DPH, osobní auto po Praze ve dne</small></div>`;
+  else if (st.auto === 'jine') price = `<div><span>Jiné vozidlo do 7 t</span><strong>dohodou</strong><small>pevnou cenu řekneme předem</small></div>`;
+  else { const p = PRICE[st.auto]; price = `<div><span>Praha, ve dne</span><strong>od ${fmt(p.den * VAT)}</strong><small>s DPH · ${fmt(p.den)} bez DPH</small></div><div><span>Praha, v noci</span><strong>od ${fmt(p.noc * VAT)}</strong><small>s DPH · ${fmt(p.noc)} bez DPH</small></div>`; }
+
+  const title = asist ? 'Pomůžeme vám přímo na místě' : (st.co === 'prevoz' ? 'Auto vám převezeme' : 'Přijedeme a odtáhneme vás');
+  return `<div class="res-head"><div class="res-ico${asist ? ' as' : ''}">${svg(co.i, 2)}</div><div><div class="res-kind">${asist ? 'Pomoc na místě' : 'Odtah'}${praha ? ' · v Praze od 20 minut' : ' · kdekoli v ČR'}</div><div class="g-q">${title}</div></div></div>
+  <div class="res-grid">
+    <div class="card"><h4>Co pro vás uděláme</h4><ul>${what.map(x => `<li>${x}</li>`).join('')}</ul></div>
+    <div class="card"><h4>Orientační cena</h4><div class="pr">${price}</div></div>
+  </div>
+  ${st.co === 'prevoz' ? '' : `<div class="card warn"><h4>Než přijedeme</h4><ul>${todo.map(x => `<li>${x}</li>`).join('')}</ul></div>`}
+  <div class="res-cta">
+    <a class="btn btn-call js-call" href="tel:${CONFIG.phone}" data-place="pruvodce-vysledek">${callSvg}Zavolat ${CONFIG.phoneLabel}</a>
+  </div>
+  <form class="lead-f" id="lead-f" novalidate>
+    <h4>Nemůžete teď volat? Pošlete poptávku</h4>
+    <p>Stačí telefon nebo e-mail. Ozveme se vám s přesnou cenou.</p>
+    <div class="f-row">
+      <div><label for="l-tel">Telefon</label><input id="l-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+420 …"></div>
+      <div><label for="l-mail">E-mail</label><input id="l-mail" type="email" autocomplete="email" placeholder="vas@email.cz"></div>
+    </div>
+    <div style="margin-top:10px"><label for="l-where">${st.co === 'prevoz' ? 'Odkud a kam' : 'Kde stojíte'}</label><input id="l-where" placeholder="${st.co === 'prevoz' ? 'Např. Praha 4 → Brno, termín' : 'Ulice, obec nebo km na dálnici'}"></div>
+    <p class="err" id="l-err">Vyplňte prosím telefon nebo e-mail.</p>
+    <input type="text" id="l-web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <label class="gd"><input type="checkbox" id="l-gdpr"><span>Souhlasím se zpracováním osobních údajů podle <a href="#ochrana-osobnich-udaju" data-gdpr>zásad ochrany osobních údajů</a>.</span></label>
+    <p class="err" id="l-gerr">Pro odeslání poptávky prosím potvrďte souhlas.</p>
+    <button class="btn btn-call" type="submit">Odeslat poptávku</button>
+    <div class="ok" id="l-ok" role="status"></div>
+  </form>
+  <button type="button" class="back" data-reset>↺ Začít znovu</button>`;
+}
+
+box.addEventListener('click', e => {
+  const o = e.target.closest('.opt');
+  if (o){
+    st[o.dataset.k] = o.dataset.v;
+    track('pruvodce_krok', {krok:o.dataset.k, volba:o.dataset.v});
+    if (st.step === 0) st.step = 1;
+    else if (st.auto && st.kde) st.step = 2;
+    render();
+    if (st.step === 2) box.scrollIntoView({block:'start', behavior:'smooth'});
+    return;
+  }
+  const ed = e.target.closest('[data-edit]');
+  if (ed){ const k = ed.dataset.edit; if (k === 'co'){ st.step = 0; } else { st[k] = null; st.step = 1; } render(); return; }
+  if (e.target.closest('[data-back]')){ st.step = 0; render(); return; }
+  if (e.target.closest('[data-reset]')){ Object.assign(st, {step:0, co:null, auto:null, kde:null}); render(); box.scrollIntoView({block:'start', behavior:'smooth'}); }
+});
+
+function bindLead(){
+  const f = document.getElementById('lead-f');
+  f.onsubmit = e => {
+    e.preventDefault();
+    const tel = document.getElementById('l-tel').value.trim(), mail = document.getElementById('l-mail').value.trim();
+    const okTel = tel.replace(/\D/g, '').length >= 9, okMail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail);
+    const okG = document.getElementById('l-gdpr').checked;
+    document.getElementById('l-err').style.display = (okTel || okMail) ? 'none' : 'block';
+    document.getElementById('l-gerr').style.display = okG ? 'none' : 'block';
+    if ((!okTel && !okMail) || !okG) return;
+    const co = find(SIT, st.co);
+    send({
+      typ: co.type === 'odtah' ? 'Odtah' : 'Pomoc na místě',
+      situace: co.t, vozidlo: find(VEH, st.auto).t, oblast: find(WHERE, st.kde).t,
+      telefon: tel, email: mail, misto: document.getElementById('l-where').value.trim(), souhlas: 'ano'
+    }, document.getElementById('l-ok'), f);
+  };
+}
+
+/* ---------- odeslání poptávky na e-mail ---------- */
+async function send(data, okEl, form){
+  track('poptavka', {typ:data.typ, situace:data.situace});
+  const subject = `Poptávka z webu: ${data.typ} – ${data.situace}, ${data.oblast}`;
+  const lines = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
+  okEl.style.display = 'block';
+  if (CONFIG.formEndpoint){
+    try {
+      const fd = new FormData();
+      Object.entries(data).forEach(([k, v]) => fd.append(k, v || ''));
+      fd.append('web', document.getElementById('l-web')?.value || '');
+      const r = await fetch(CONFIG.formEndpoint, {method:'POST', body:fd, headers:{Accept:'application/json'}});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw 0;
+      okEl.textContent = 'Děkujeme, poptávka dorazila. Ozveme se co nejdřív. Když spěcháte, volejte ' + CONFIG.phoneLabel + '.';
+      form.reset();
+      return;
+    } catch (_){ /* pokračuje e-mailem níže */ }
+  }
+  location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines)}`;
+  okEl.textContent = 'Otevřeli jsme vám e-mail s předvyplněnou poptávkou, stačí ho odeslat. Rychlejší je zavolat: ' + CONFIG.phoneLabel + '.';
+}
+
+/* ---------- asistent ---------- */
+const FAQ = [
+  {q:'Kolik stojí odtah?', k:['kolik','cena','cen','stoj','paušál','pausal','platit','drah','levn'],
+   a:`Po Praze máme paušál:\n• osobní auto ve dne od ${fmt(2420)}, v noci od ${fmt(3630)}\n• dodávka ve dne od ${fmt(3630)}, v noci od ${fmt(4840)}\n(vše s DPH)\n\nMimo Prahu cenu domlouváme. Vždy ji řekneme předem a je pevná.`, call:true},
+  {q:'Jak rychle přijedete?', k:['rychl','jak dlouho','kdy','čeka','ceka','minut','příjezd','prijezd','hned'],
+   a:'V Praze jsme na místě už od 20 minut po zavolání. Jezdíme nonstop, 24/7, i o víkendech a svátcích.', call:true},
+  {q:'Jezdíte i mimo Prahu?', k:['mimo','brno','ostrav','plzeň','plzen','republik','čr','dálnic','dalnic','kraj','km','daleko'],
+   a:'Ano, odtahujeme kamkoli po celé České republice. Cenu mimo Prahu domluvíme předem po telefonu, je pevná.', call:true},
+  {q:'Odvezete i posádku?', k:['posád','posad','osob','lidi','děti','deti','spolujezd','odvez'],
+   a:'Ano. Odvezeme auto i posádku, až šest osob. Po domluvě můžeme přistavit i náhradní vozidlo.'},
+  {q:'Spolupracujete s pojišťovnou?', k:['pojišť','pojist','asistenc'],
+   a:'Nejsme smluvním partnerem žádné pojišťovny. Odtah uděláme za pevnou cenu, kterou znáte předem.'},
+  {q:'Jaká vozidla odtáhnete?', k:['tun','dodávk','dodavk','nákladn','nakladn','obytn','motork','vozidl','náklad'],
+   a:'Odtáhneme jakékoli vozidlo nebo náklad do 7 tun: osobní auta, dodávky i jiná vozidla.'},
+  {q:'Pomůžete i bez odtahu?', k:['palivo','nafta','benz','natank','defekt','pneu','kolo','startov','baterie','nechytá','na místě','oprav'],
+   a:'Ano, nonstop pomáháme přímo na místě:\n• odsátí špatně natankovaného paliva\n• pomoc s nastartováním\n• výměna defektu\nKdyž to na místě nepůjde, auto rovnou odtáhneme do servisu.', call:true},
+  {q:'Co když objednávku zruším?', k:['zruš','zrus','storno','odvol'],
+   a:'Pokud závaznou objednávku zrušíte až po výjezdu odtahové služby, hradí se 50 % domluvené ceny.'},
+  {q:'Platí se DPH?', k:['dph','faktur','firm','ičo','ico'],
+   a:'Ano, jsme plátci DPH. Ceny uvádíme s DPH i bez DPH.'},
+  {q:'Jezdíte do zahraničí?', k:['zahrani','evrop','německ','nemeck','rakous','slovens','polsk'],
+   a:'Teď jezdíme po celé České republice. Na konkrétní případ se klidně zeptejte po telefonu.', call:true},
+  {q:'Kde vás najdu?', k:['adres','kde jste','sídl','sidl','email','e-mail','kontakt','ič'],
+   a:'ODTAHNEMEVAS.cz · Josef Jezdinský\nV Mokřinách 283/8, 147 00 Praha 4\nIČ 72557354\nj.jezdinsky@email.cz\nTelefon nonstop: ' + CONFIG.phoneLabel, call:true}
+];
+const URGENT = ['nehod','bour','havár','havar','zraněn','zranen','stojím','stojim','teď','ted ','hned','dálnic','dalnic','krajnic'];
+const log = document.getElementById('as-log'), qs = document.getElementById('as-qs');
+const panel = document.getElementById('as'), openBtn = document.getElementById('as-btn');
+const say = (who, html) => { const d = document.createElement('div'); d.className = 'msg ' + who; d.innerHTML = html; log.append(d); log.scrollTop = log.scrollHeight; };
+const callBtn = place => `<a class="btn btn-call js-call" href="tel:${CONFIG.phone}" data-place="${place}">${callSvg}Zavolat nonstop</a>`;
+let started = false;
+
+function answer(text){
+  const t = ' ' + text.toLowerCase() + ' ';
+  track('asistent_dotaz', {text: text.slice(0, 80)});
+  let best = null, score = 0;
+  for (const f of FAQ){ const s = f.k.filter(k => t.includes(k)).length; if (s > score){ score = s; best = f; } }
+  const urgent = URGENT.some(k => t.includes(k));
+  setTimeout(() => {
+    if (urgent && (!best || best === FAQ[1] || score < 2)){
+      say('bot', 'Jestli jste právě v nesnázích, nejrychlejší je zavolat. Telefon bereme nonstop a v Praze jsme u vás od 20 minut.\n\nDo příjezdu: výstražná světla, vesta, trojúhelník a posádka mimo vozovku. Při zranění volejte 155 nebo 112.' + callBtn('asistent-akutni'));
+    } else if (best){
+      say('bot', esc(best.a) + (best.call ? callBtn('asistent') : ''));
+    } else {
+      say('bot', 'Tohle vám nejlépe zodpoví dispečer, telefon bereme nonstop. Nebo projděte průvodce nahoře a pošlete nám poptávku, ozveme se.' + callBtn('asistent-nevim'));
+    }
+  }, 350);
+}
+function openAs(){
+  panel.classList.add('open'); openBtn.classList.add('hide'); openBtn.setAttribute('aria-expanded', 'true');
+  if (!started){
+    started = true;
+    say('bot', 'Dobrý den, s čím vám můžu pomoct? Vyberte dotaz, nebo napište vlastní.\n\nKdyž stojíte a spěcháte, rovnou volejte.' + callBtn('asistent-uvod'));
+    qs.innerHTML = FAQ.slice(0, 7).map((f, i) => `<button type="button" data-i="${i}">${f.q}</button>`).join('');
+  }
+  track('asistent_otevren', {});
+  setTimeout(() => document.getElementById('as-in').focus({preventScroll:true}), 50);
+}
+openBtn.onclick = openAs;
+document.getElementById('as-x').onclick = () => { panel.classList.remove('open'); openBtn.classList.remove('hide'); openBtn.setAttribute('aria-expanded', 'false'); };
+qs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const f = FAQ[+b.dataset.i]; say('me', esc(f.q)); setTimeout(() => say('bot', esc(f.a) + (f.call ? callBtn('asistent') : '')), 300); });
+document.getElementById('as-f').addEventListener('submit', e => { e.preventDefault(); const i = document.getElementById('as-in'); const v = i.value.trim(); if (!v) return; say('me', esc(v)); i.value = ''; answer(v); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) document.getElementById('as-x').click(); });
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+const pdlg = document.getElementById('ochrana-osobnich-udaju');
+const openPP = () => { try { pdlg.showModal(); } catch (_){ pdlg.setAttribute('open', ''); } };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-gdpr]')){ e.preventDefault(); openPP(); }
+  if (e.target.closest('[data-close]') || e.target === pdlg) pdlg.close();
+});
+if (location.hash === '#ochrana-osobnich-udaju') openPP();
+const ck = document.getElementById('ck');
+document.addEventListener('click', e => { if (e.target.closest('[data-cookies]')){ pdlg.close(); ck.hidden = false; } });
+if (CONFIG.gtm || CONFIG.gtag || CONFIG.ads){
+  let c = null; try { c = localStorage.getItem('ov-souhlas'); } catch (_){}
+  if (c === '1') startMeasuring(); else if (c === null) ck.hidden = false;
+  document.getElementById('ckBtn').hidden = document.getElementById('ckAno').hidden = false;
+  document.getElementById('ckBtn').onclick = () => { ck.hidden = false; };
+  ck.addEventListener('click', e => { const b = e.target.closest('[data-ck]'); if (!b) return;
+    try { localStorage.setItem('ov-souhlas', b.dataset.ck); } catch (_){}
+    ck.hidden = true;
+    if (b.dataset.ck === '1') startMeasuring(); else {
+      /* odvolaný souhlas: smazat už uložené cookies Googlu */
+      document.cookie.split('; ').map(c => c.split('=')[0]).filter(n => /^_(ga|gcl|gid)/.test(n)).forEach(n => ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(d => { document.cookie = n + '=; max-age=0; path=/' + d; }));
+      if (measuring) location.reload();
+    } });
+}
+const rvs = document.querySelectorAll('.rv');
+if ('IntersectionObserver' in window){
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  rvs.forEach(el => io.observe(el));
+} else rvs.forEach(el => el.classList.add('in'));
+render();
+}
+</script>
+</body>
+</html>

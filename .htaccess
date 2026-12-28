@@ -1,0 +1,15 @@
+DirectoryIndex index.html
+RewriteEngine On
+# https končí na proxy před webem, proto i X-Forwarded-Proto (jinak nekonečné přesměrování)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://www.odtahnemevas.cz%{REQUEST_URI} [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^odtahnemevas\.cz$ [NC]
+RewriteRule ^ https://www.odtahnemevas.cz%{REQUEST_URI} [R=301,L,NE]
+# staré podstránky -> odpovídající místo nového webu (kvůli Googlu a běžící reklamě, parametry z reklamy zůstávají)
+RewriteCond %{QUERY_STRING} .
+RewriteRule ^(contact|kontakt)/?$ https://www.odtahnemevas.cz/?%{QUERY_STRING}#kontakt [R=301,L,NE]
+RewriteRule ^(contact|kontakt)/?$ https://www.odtahnemevas.cz/#kontakt [R=301,L,NE]
+RewriteRule ^zasady-cookies-eu/?$ https://www.odtahnemevas.cz/#ochrana-osobnich-udaju [R=301,L,NE]
+# zbytky WordPressu (feed, přihlášení apod.) -> úvod
+RewriteRule ^(feed|comments/feed|wp-login\.php|wp-admin|wp-json|xmlrpc\.php)(/.*)?$ https://www.odtahnemevas.cz/ [R=301,L,NE]
