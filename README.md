@@ -23,6 +23,8 @@ Texty jsou přímo v `index.html` (otázky rozcestníku v `QUESTIONS`, služby v
 
 ## Rozcestník
 
+Animace u nadpisu (vizitka → web → poptávky) je `HeroScene`, texty na lístečcích jsou v ní v poli `chips`.
+
 Odpovědi jsou dlaždice s obrázkem. Texty jsou v `QUESTIONS` (`s` krátký popisek na dlaždici, `t` plné znění do výsledku), obrázky v `GUIDE_ART` pod stejným klíčem `v`. Výsledek je jedna obrazovka: titulek a věta z `C_PROBLEM`, jedno doporučení z `DIRECTIONS` + `whyFor`, tři body auditu z `CHECKS` a formulář, který nejdřív chce jen adresu webu. Odpovědi i doporučené služby přijdou v e-mailu s poptávkou. Názvy v `SV` musí sedět s názvy v `SERVICES`.
 
 ## Reference
