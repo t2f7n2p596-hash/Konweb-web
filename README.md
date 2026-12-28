@@ -64,4 +64,6 @@ Malá hra: návštěvník hledá cenu opravy střechy na dvou webech smyšlené 
 
 Data sekcí jsou v konstantách `LEVERS` (animace k nim v `LeverArt`), `STEPS`, `DEMO` a `PRINCIPLES`. Protože se web vykresluje JavaScriptem a AI vyhledávače ho většinou nespouští, hlavní texty a otázky jsou navíc jako statické HTML uvnitř `<div id="root">` (React ho po načtení nahradí) a otázky i jako strukturovaná data `FAQPage` v `<head>`. Při změně textů upravte všechna místa, ať se neliší.
 
-Na mobilu jsou podrobnosti schované pod tlačítkem (komponenta `Fold`), od šířky 768 px je vidět vše.
+Mobil má vlastní rozvržení (do 767 px): podrobnosti jsou pod tlačítkem (`Fold`), metodika jsou karty na přejetí prstem (`Swipe`) a co se jinde na stránce opakuje, je skryté třídou `max-md:hidden`. Od 768 px je vidět vše.
+
+Pohyby v pozadí sekcí kreslí komponenta `Pozadi` (`scan`, `rain`, `click`, `chat`). Vypnutí = smazat její řádek v dané sekci.

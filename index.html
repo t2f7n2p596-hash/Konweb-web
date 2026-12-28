@@ -150,7 +150,20 @@
   .steps-line { position: relative; height: 22px; } .steps-line::before, .steps-line i { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 4px; border-radius: 2px; background: #E4E1DA; }
   .steps-line i { background: #047857; transform-origin: left; transition: transform 2.2s .2s cubic-bezier(.5,0,.2,1); } .reveal-pre .steps-line i { transform: scaleX(0); }
   .steps-line b { position: absolute; top: 0; width: 22px; height: 22px; border-radius: 50%; background: #FFC94A; border: 4px solid #FAF9F6; box-shadow: 0 0 0 2px #047857; transition: transform .5s cubic-bezier(.2,.9,.3,1.5); } .steps-line b:nth-of-type(1) { left: 28px; } .steps-line b:nth-of-type(2) { left: calc(33.33% + 35px); transition-delay: .9s; } .steps-line b:nth-of-type(3) { left: calc(66.66% + 42px); transition-delay: 1.6s; } .reveal-pre .steps-line b { transform: scale(0); }
-  @media (prefers-reduced-motion: reduce) { .lv *, .hop, .nudge, .buzz { animation: none !important; } html { scroll-behavior: auto; } .in-r, .in-l, .in-up, .stagger > *, .ln, .dot, .pulse, .pop, .shimmer, .tick-in, .blob-a, .blob-b, .marquee, .mark-word::before { animation: none !important; } .tap:active { transform: none; } .reveal-pre { opacity: 1; transform: none; } * { transition: none !important; } }
+  /* pohyby v pozadí */
+  .pozadi * { animation-play-state: paused; } .pozadi.on * { animation-play-state: running; }
+  @keyframes bgBeam { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
+  .bg-beam { position: absolute; top: 0; bottom: 0; left: 0; width: 22vw; min-width: 140px; background: linear-gradient(90deg, rgba(110,231,183,0), rgba(110,231,183,.16) 85%, rgba(167,243,208,.28) 99%, rgba(110,231,183,0)); animation: bgBeam 9s linear infinite; }
+  @keyframes bgDrop { 0% { transform: translateY(-40px); opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(1150px); opacity: 0; } }
+  .bg-drop { position: absolute; top: 0; width: 9px; height: 14px; border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%; background: rgba(66,140,190,.34); clip-path: polygon(50% 0, 78% 32%, 100% 66%, 82% 94%, 50% 100%, 18% 94%, 0 66%, 22% 32%); animation: bgDrop 4s linear infinite; }
+  @keyframes bgCur { 0% { transform: translate(46px, 40px); opacity: 0; } 18% { opacity: .3; } 38% { transform: none; } 44% { transform: scale(.82); } 50%, 72% { transform: none; opacity: .3; } 100% { transform: translate(-34px, 26px); opacity: 0; } }
+  @keyframes bgRing { 0%, 43% { transform: scale(.2); opacity: 0; } 46% { opacity: .55; } 66%, 100% { transform: scale(1.5); opacity: 0; } }
+  .bg-cur { position: absolute; opacity: 0; animation: bgCur 6s ease-in-out infinite; } .bg-cur b { position: absolute; left: -23px; top: -24px; width: 52px; height: 52px; border-radius: 50%; border: 3px solid #E9AE1E; opacity: 0; animation: bgRing 6s ease-out infinite; }
+  @keyframes bgBub { 0% { transform: translateY(0); opacity: 0; } 12%, 70% { opacity: 1; } 100% { transform: translateY(-720px); opacity: 0; } }
+  .bg-bub { position: absolute; bottom: -50px; border-radius: 16px 16px 16px 4px; background: #E2F1EA; animation: bgBub 15s linear infinite; } .bg-bub:nth-child(even) { background: #FFF0C4; border-radius: 16px 16px 4px 16px; }
+  /* karty na přejetí prstem */
+  @media (max-width: 767px) { .swipe { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; scrollbar-width: none; } .swipe::-webkit-scrollbar { display: none; } .swipe > * { flex: 0 0 84%; height: auto; scroll-snap-align: start; } }
+  @media (prefers-reduced-motion: reduce) { .bg-beam, .bg-drop, .bg-bub, .bg-cur { display: none !important; } .lv *, .hop, .nudge, .buzz { animation: none !important; } html { scroll-behavior: auto; } .in-r, .in-l, .in-up, .stagger > *, .ln, .dot, .pulse, .pop, .shimmer, .tick-in, .blob-a, .blob-b, .marquee, .mark-word::before { animation: none !important; } .tap:active { transform: none; } .reveal-pre { opacity: 1; transform: none; } * { transition: none !important; } }
   .prerender { visibility: hidden; height: 100vh; overflow: hidden; }
   .assist-fab { right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
   .assist { left: 0; right: 0; bottom: 0; height: calc(100vh - 72px); height: calc(100dvh - 72px); border-radius: 22px 22px 0 0; }
@@ -573,14 +586,58 @@ function Reveal({ children, className = '' }) {
 }
 
 /* Na mobilu schová podrobnosti pod tlačítko, od šířky 768 px je vše vidět. */
-function Fold({ label, light = false, children }) {
+function Fold({ label, light = false, cls = 'md:block', children }) {
   const [open, setOpen] = useState(false);
   return (<>
-    <div className={(open ? 'in-up ' : 'hidden ') + 'md:block'}>{children}</div>
+    <div className={(open ? 'in-up ' : 'hidden ') + cls}>{children}</div>
     <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={'md:hidden mt-3 min-h-[44px] w-full flex items-center justify-between gap-3 text-[15px] font-semibold ' + (light ? 'text-white' : 'text-forest')}>
       {open ? 'Skrýt' : label}
       <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true" className={'transition-transform ' + (open ? 'rotate-45' : '')}><path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
     </button>
+  </>);
+}
+
+/* ================= Tematické pohyby v pozadí =================
+   Jen dekorace za obsahem. Běží, pouze když je sekce vidět. Vypnutí v dané sekci = smazat řádek <Pozadi … />. */
+function Pozadi({ kind }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([e]) => el.classList.toggle('on', e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const inside = {
+    /* audit: paprsek projíždí obrysy webu */
+    scan: () => <><svg className="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 640" fill="none" stroke="#fff" strokeOpacity=".09" strokeWidth="2">
+      <rect x="-60" y="548" width="330" height="230" rx="14" /><path d="M-60 588h330" />
+      <rect x="420" y="330" width="360" height="250" rx="14" /><path d="M420 372h360M450 410h170v120H450zM650 416h100M650 442h70M650 468h100M650 512h80" />
+      <rect x="850" y="40" width="300" height="240" rx="14" /><path d="M850 82h300M880 122h240M880 150h180M880 196h70v50h-70zM970 196h70v50h-70z" /></svg><i className="bg-beam"></i></>,
+    /* hra: teče střecha, tak trochu prší */
+    rain: () => Array.from({ length: 16 }, (_, i) => <i key={i} className={'bg-drop' + (i % 2 ? ' hidden sm:block' : '')} style={{ left: (i * 37 + 5) % 100 + '%', animationDelay: -(i * 1.37 % 5) + 's', animationDuration: 3.6 + i % 4 * .7 + 's', transformOrigin: 'top' }}></i>),
+    /* metodika: návštěvníci klikají */
+    click: () => [['62%', 60, 0], ['78%', 150, 1.6], ['91%', 64, 3.1], ['70%', 236, 4.4]].map(([l, t, d], i) => <span key={i} className={'bg-cur' + (i === 2 ? '' : ' hidden md:block')} style={{ left: l, top: t, animationDelay: d + 's' }}><b style={{ animationDelay: d + 's' }}></b><svg width="26" height="28" viewBox="0 0 26 28"><path d="M3 2l19 11-8.500 2.200L9.500 24z" fill="#047857" /></svg></span>),
+    /* AI poradce: bubliny dotazů stoupají vzhůru */
+    chat: () => [[3, 74, 0], [17, 46, -5], [34, 60, -9], [49, 40, -2], [88, 66, -7], [95, 44, -12]].map(([l, w, d], i) => <i key={i} className={'bg-bub' + (i % 2 ? ' hidden sm:block' : '')} style={{ left: l + '%', width: w, height: w * .62, animationDelay: d + 's' }}></i>),
+  }[kind]();
+  return <div ref={ref} aria-hidden="true" className="pozadi absolute inset-0 overflow-hidden pointer-events-none">{inside}</div>;
+}
+
+/* Na mobilu karty vedle sebe na přejetí prstem, od 768 px běžná mřížka */
+function Swipe({ n, className, children }) {
+  const ref = useRef(null);
+  const [at, setAt] = useState(0);
+  const step = () => { const c = ref.current.children; return c[1].offsetLeft - c[0].offsetLeft; };
+  return (<>
+    <div ref={ref} onScroll={() => setAt(Math.min(n - 1, Math.round(ref.current.scrollLeft / step())))} className={'swipe ' + className}>{children}</div>
+    <div className="md:hidden mt-3 flex justify-center">
+      {Array.from({ length: n }, (_, i) => (
+        <button key={i} type="button" aria-label={'Karta ' + (i + 1) + ' z ' + n} aria-current={at === i ? 'true' : undefined} onClick={() => ref.current.scrollTo({ left: i * step(), behavior: reduced() ? 'auto' : 'smooth' })} className="grid place-items-center w-8 h-11">
+          <span className={'block h-2.5 rounded-full transition-all ' + (at === i ? 'w-6 bg-forest' : 'w-2.5 bg-rule')}></span>
+        </button>
+      ))}
+    </div>
   </>);
 }
 
@@ -947,6 +1004,7 @@ function Ticker() {
 function AuditSection() {
   return (
     <section id="audit-zdarma" className="relative overflow-hidden text-white scroll-mt-20" style={{ background: 'linear-gradient(135deg, rgba(6,78,59,.97), rgba(3,40,31,.99))' }}>
+      <Pozadi kind="scan" />
       <div aria-hidden="true" className="blob blob-b" style={{ width: 520, height: 520, right: '-10%', bottom: '-40%', background: 'radial-gradient(circle, rgba(4,120,87,.35), rgba(4,120,87,0) 70%)' }}></div>
       <Reveal className="wrap relative py-10 sm:py-20 grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start">
         <div className="min-w-0">
@@ -958,7 +1016,7 @@ function AuditSection() {
                 <li key={t} className="flex gap-3"><Tick className="shrink-0 mt-1 text-[#6EE7B7]" /><span>{t}</span></li>
               ))}
             </ul>
-            <div className="shrink-0 w-[120px] sm:w-[200px] lg:w-[190px]"><AuditArt /></div>
+            <div className="max-md:hidden shrink-0 w-[120px] sm:w-[200px] lg:w-[190px]"><AuditArt /></div>
           </div>
         </div>
         <div className="min-w-0 rounded-[16px] bg-white/[.93] backdrop-blur text-ink p-5 sm:p-8 ring-1 ring-white/40 shadow-[0_30px_60px_-30px_rgba(0,0,0,.6)]">
@@ -1045,19 +1103,19 @@ function References() {
               </div>
               <a href={r.url} target="_blank" rel="noopener" className="tap shrink-0 min-h-[52px] px-6 rounded-[10px] border border-ink/15 bg-paper hover:border-forest hover:text-forest font-semibold text-[16px] inline-flex items-center justify-center">Otevřít {r.domena}</a>
             </div>
-            <ul className="mt-6 pt-6 border-t border-rule grid gap-4 md:grid-cols-3 md:gap-7">
+            <Fold label="Co ten web umí"><ul className="mt-5 pt-5 md:mt-6 md:pt-6 border-t border-rule grid gap-4 md:grid-cols-3 md:gap-7">
               {r.prvky.map(([t, d]) => (
                 <li key={t}>
                   <p className="font-semibold text-[16px] leading-snug">{t}</p>
                   <p className="mt-1 text-stone text-[15px] leading-relaxed">{d}</p>
                 </li>
               ))}
-            </ul>
+            </ul></Fold>
           </article>
         </Reveal>
         <Reveal className="mt-8 sm:mt-10">
-          <div className="rounded-[18px] bg-mist/60 border border-rule p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
-            <p className="flex-1 text-[17px] leading-relaxed"><span className="font-bold">Váš obor tu zatím není?</span> <span className="text-stone">Další postupně přidáváme. V bezplatném auditu vám ukážu, jak by mohl vypadat web právě pro ten váš.</span></p>
+          <div className="rounded-[18px] bg-mist/60 border border-rule p-5 sm:p-8 flex flex-col md:flex-row md:items-center gap-3 md:gap-8">
+            <p className="flex-1 text-[17px] leading-relaxed"><span className="font-bold">Váš obor tu zatím není?</span> <span className="text-stone max-md:hidden">Další postupně přidáváme. V bezplatném auditu vám ukážu, jak by mohl vypadat web právě pro ten váš.</span></p>
             <button type="button" onClick={() => goTo('audit-zdarma', 'b-url')} className="tap shrink-0 min-h-[52px] px-6 rounded-[10px] bg-forest hover:bg-forestdeep text-white font-medium inline-flex items-center justify-center">Chci audit zdarma</button>
           </div>
         </Reveal>
@@ -1114,8 +1172,9 @@ function BeforeAfter() {
     </div>
   );
   return (
-    <section id="pred-a-po" className="bg-honeysoft">
-      <div className="wrap py-10 sm:py-20 grid gap-7 lg:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center">
+    <section id="pred-a-po" className="relative overflow-hidden bg-honeysoft">
+      <Pozadi kind="rain" />
+      <div className="wrap relative py-10 sm:py-20 grid gap-7 lg:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center">
         <Reveal className="min-w-0">
           <h2 className="display text-[34px] sm:text-[50px] leading-[1.04]">Zahrajte si na zákazníka</h2>
           <p className="mt-4 text-[17px] sm:text-[19px] leading-relaxed max-w-md">Teče vám do domu a chcete vědět, na kolik přijde oprava střechy. <span className="font-bold">Najdete cenu na obou webech?</span></p>
@@ -1253,12 +1312,12 @@ function Services() {
                 <button type="button" onClick={() => goTo('audit-zdarma', 'b-url')} className="group min-h-[52px] px-6 rounded-[10px] bg-white text-forestdeep hover:bg-mist font-semibold inline-flex items-center justify-center gap-2.5 transition-colors">
                   Chci to pro svůj web <Arrow className="transition-transform group-hover:translate-x-1" />
                 </button>
-                <button type="button" onClick={() => goTo('rozcestnik')} className="min-h-[52px] px-6 rounded-[10px] border border-white/35 hover:border-white text-white font-medium inline-flex items-center justify-center transition-colors">
+                <button type="button" onClick={() => goTo('rozcestnik')} className="max-md:hidden min-h-[52px] px-6 rounded-[10px] border border-white/35 hover:border-white text-white font-medium inline-flex items-center justify-center transition-colors">
                   Vyzkoušet rozcestník
                 </button>
               </div>
             </div>
-            <ul className="relative grid gap-3 self-center">
+            <ul className="max-md:hidden relative grid gap-3 self-center">
               {['Rozcestník postavený na skutečných problémech vašich zákazníků', 'Texty a struktura psané pro poptávku, ne pro výplň', 'Navržené nejdřív pro mobil, rychlé a přehledné', 'Poptávky rovnou do e-mailu nebo vašich nástrojů', 'Měření od prvního dne, abyste viděl, co web přináší', 'Ladění po spuštění podle toho, jak se lidé na webu chovají'].map((t, i) => (
                 <li key={t} className={(i > 2 ? 'hidden md:flex' : 'flex') + ' gap-3 rounded-[12px] bg-white/10 border border-white/15 px-4 py-3 text-[15px] leading-snug backdrop-blur-sm'}>
                   <Tick className="shrink-0 mt-0.5 text-[#A7F3D0]" /><span>{t}</span>
@@ -1267,18 +1326,17 @@ function Services() {
             </ul>
           </div>
         </Reveal>
-        <div className="mt-5 grid gap-4 sm:gap-5 lg:grid-cols-3">
+        <div className="mt-4 md:mt-5 grid gap-3 sm:gap-5 lg:grid-cols-3">
           {SERVICES.map((sv) => (
             <Reveal key={sv.title} className="h-full">
-              <article className="lift h-full bg-paper border border-rule rounded-[18px] px-5 pt-5 pb-2 md:p-7 flex flex-col">
+              <article className="lift h-full bg-paper border border-rule rounded-[18px] px-5 pt-4 pb-1 md:p-7 flex flex-col">
                 <div className="flex items-center gap-3.5">
                   <span className="grid place-items-center w-11 h-11 rounded-[12px] bg-mist text-forest shrink-0">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[sv.icon]}</svg>
                   </span>
                   <h3 className="text-[21px] font-bold tracking-[-0.02em] leading-tight">{sv.title}</h3>
                 </div>
-                <p className="mt-3 md:mt-4 text-stone text-[16px] leading-relaxed">{sv.lead}</p>
-                <Fold label="Co to zahrnuje"><ul className="mt-5 border-t border-rule">
+                <Fold label="Co to zahrnuje"><p className="mt-3 md:mt-4 text-stone text-[16px] leading-relaxed">{sv.lead}</p><ul className="mt-5 border-t border-rule">
                   {sv.items.map(([t, d]) => (
                     <li key={t} className="flex gap-3 py-4 border-b border-rule last:border-b-0 last:pb-0">
                       <Tick className="shrink-0 mt-1 text-forest" />
@@ -1293,7 +1351,7 @@ function Services() {
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-8">
+        <Reveal className="max-md:hidden mt-8">
           <div className="rounded-[18px] border border-rule bg-mist/60 p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
             <p className="flex-1 text-[17px] leading-relaxed"><span className="font-bold">Nevíte, co z toho potřebujete?</span> <span className="text-stone">To je v pořádku. Projděte rozcestník a v bezplatném auditu vám řekneme, které kroky mají u vás největší smysl a co naopak řešit nemusíte.</span></p>
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
@@ -1330,29 +1388,30 @@ function Pricing() {
       <div className="wrap py-10 sm:py-20">
         <Reveal>
           <h2 className="display text-[34px] sm:text-[50px] leading-[1.04] max-w-3xl">Kolik to <span className="mark-word mark-late">stojí</span></h2>
-          <p className="mt-4 text-stone text-[17px] sm:text-lg leading-relaxed max-w-2xl">Tři úrovně spolupráce podle toho, kolik toho váš web potřebuje. Ceny jsou orientační. Přesnou částku vám řekneme po bezplatném auditu, kdy už víme, co u vás dává smysl.</p>
+          <p className="mt-4 text-stone text-[17px] sm:text-lg leading-relaxed max-w-2xl">Tři úrovně spolupráce podle toho, kolik toho váš web potřebuje. <span className="max-md:hidden">Ceny jsou orientační. </span>Přesnou částku vám řekneme po bezplatném auditu<span className="max-md:hidden">, kdy už víme, co u vás dává smysl</span>.</p>
         </Reveal>
-        <div className="mt-6 sm:mt-9 grid gap-4 sm:gap-5 lg:grid-cols-3 lg:items-stretch">
+        <div className="mt-6 sm:mt-9 grid gap-3 sm:gap-5 lg:grid-cols-3 lg:items-stretch">
           {PRICING.map(p => (
             <Reveal key={p.name} className="h-full">
-              <article className={'lift h-full rounded-[18px] p-5 sm:p-7 flex flex-col ' + (p.featured ? 'text-white' : 'bg-paper border border-rule')}
+              <article className={'lift h-full rounded-[18px] px-5 pt-4 pb-1 md:p-7 flex flex-col ' + (p.featured ? 'text-white' : 'bg-paper border border-rule')}
                 style={p.featured ? { background: 'linear-gradient(135deg, rgba(6,78,59,.97), rgba(4,120,87,.92))' } : null}>
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-[22px] font-bold tracking-[-0.02em] leading-tight">{p.name}</h3>
                   {p.featured && <span className="shrink-0 rounded-full bg-honey text-ink px-3 py-1 text-[12px] font-bold tracking-[0.04em]">Doporučujeme</span>}
                 </div>
                 <p className={'mt-1 text-[15px] ' + (p.featured ? 'text-white/80' : 'text-stone')}>{p.tag}</p>
-                <p className="mt-4 md:mt-6 text-[26px] sm:text-[28px] font-bold tracking-[-0.03em] leading-none whitespace-nowrap">{p.price}</p>
+                <p className="mt-3 md:mt-6 text-[26px] sm:text-[28px] font-bold tracking-[-0.03em] leading-none whitespace-nowrap">{p.price}</p>
                 {p.note && <p className="mt-2 text-[13px] text-white/75 leading-snug">{p.note}</p>}
+                <Fold label="Pro koho je a co obsahuje" light={p.featured} cls="md:flex md:flex-col md:flex-1">
                 <p className={'mt-3 md:mt-5 text-[16px] leading-relaxed ' + (p.featured ? 'text-white/90' : 'text-ink')}><span className="font-semibold">Pro koho: </span>{p.who}</p>
-                <Fold label="Co je v ceně" light={p.featured}><ul className={'mt-4 md:mt-5 border-t ' + (p.featured ? 'border-white/20' : 'border-rule')}>
+                <ul className={'mt-4 md:mt-5 border-t ' + (p.featured ? 'border-white/20' : 'border-rule')}>
                   {p.items.map(t => (
                     <li key={t} className={'flex gap-3 py-3 border-b last:border-b-0 ' + (p.featured ? 'border-white/20' : 'border-rule')}>
                       <Tick className={'shrink-0 mt-1 ' + (p.featured ? 'text-white' : 'text-forest')} />
                       <span className="text-[15px] leading-relaxed">{t}</span>
                     </li>
                   ))}
-                </ul></Fold>
+                </ul>
                 <div className="mt-auto pt-3 md:pt-6">
                 <button type="button" onClick={() => goTo('audit-zdarma', 'b-url')}
                   className={'w-full group min-h-[52px] px-5 rounded-[10px] text-[15px] font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2.5 transition-colors ' + (p.featured ? 'bg-white text-forestdeep hover:bg-mist' : 'border border-ink/15 bg-paper hover:border-forest hover:text-forest')}
@@ -1360,6 +1419,7 @@ function Pricing() {
                   Začít bezplatným auditem <Arrow className="transition-transform group-hover:translate-x-1" />
                 </button>
                 </div>
+                </Fold>
               </article>
             </Reveal>
           ))}
@@ -1382,18 +1442,20 @@ function About() {
         <Reveal className="min-w-0">
           <h2 className="display text-[32px] sm:text-[50px] leading-[1.05]">Kdo za tím <span className="mark-word mark-late">stojí</span></h2>
           <p className="mt-5 text-[18px] sm:text-[21px] font-semibold tracking-[-0.01em] leading-snug">Jsem Kristian Müller, student vysoké školy, a při studiu podnikám.</p>
+          <Fold label="Víc o mně a o tom, jak pracujeme">
           <p className="mt-3 text-stone text-[16px] sm:text-[17px] leading-relaxed">Vytvořil jsem ateliermuller.cz, který slouží jako živá ukázka mojí práce. Podnikání se věnuji už nějakou dobu, a proto se na web nedívám jako na obrázek, ale jako na cestu k poptávce: kde může přijít, kde to dře a proč člověk odejde.</p>
           <p className="mt-3 text-stone text-[16px] sm:text-[17px] leading-relaxed">Přesně to řeším s klienty. Projdeme web očima jejich zákazníka, najdeme místo, kde se zasekne, a opravíme ho. Weby stavíme ve dvou s parťákem, jednáte ale vždy přímo se mnou.</p>
-          <div className="mt-6 flex flex-col sm:flex-row gap-3">
+          </Fold>
+          <div className="mt-4 md:mt-6 flex flex-col sm:flex-row gap-3">
             <a href="https://ateliermuller.cz" target="_blank" rel="noopener noreferrer" className="group min-h-[52px] px-6 rounded-[10px] bg-forest hover:bg-forestdeep text-white font-medium inline-flex items-center justify-center gap-2.5 transition-colors">
               Prohlédnout živou ukázku <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><path d="M5 11L11 5M6 5h5v5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </a>
-            <button type="button" onClick={() => goTo('audit-zdarma', 'b-url')} className="min-h-[52px] px-6 rounded-[10px] border border-ink/15 bg-paper hover:border-forest hover:text-forest font-medium inline-flex items-center justify-center transition-colors">
+            <button type="button" onClick={() => goTo('audit-zdarma', 'b-url')} className="max-md:hidden min-h-[52px] px-6 rounded-[10px] border border-ink/15 bg-paper hover:border-forest hover:text-forest font-medium inline-flex items-center justify-center transition-colors">
               Domluvit audit zdarma
             </button>
           </div>
         </Reveal>
-        <Reveal className="min-w-0">
+        <Reveal className="max-md:hidden min-w-0">
           <p className="font-bold text-[18px] sm:text-[20px] tracking-[-0.02em] leading-snug">Nestavíme weby, na které se jen hezky dívá. Stavíme weby, které posouvají byznys.</p>
           <ul className="mt-4 border-t border-rule">
             {PRINCIPLES.map(([t, d]) => (
@@ -1429,31 +1491,32 @@ function LeverArt({ i }) {
 
 function Konverze() {
   return (
-    <section id="co-zvysuje-konverze" className="border-t border-rule bg-paper scroll-mt-20">
-      <div className="wrap py-10 sm:py-20">
+    <section id="co-zvysuje-konverze" className="border-t border-rule bg-paper scroll-mt-20 relative overflow-hidden">
+      <Pozadi kind="click" />
+      <div className="wrap relative py-10 sm:py-20">
         <Reveal>
           <p className="text-[12px] sm:text-[13px] font-bold tracking-[0.14em] text-forest">NAŠE METODIKA</p>
           <h2 className="display mt-4 text-[34px] sm:text-[50px] leading-[1.04] max-w-3xl">Co reálně <span className="mark-word mark-late">zvyšuje konverze</span></h2>
-          <p className="mt-4 text-stone text-[17px] sm:text-lg leading-relaxed max-w-2xl">Žádná kouzla. Pět konkrétních prvků, na kterých stavíme weby klientům. Každý odstraňuje jeden důvod, proč zákazník odejde bez poptávky.</p>
+          <p className="mt-4 text-stone text-[17px] sm:text-lg leading-relaxed max-w-2xl">Žádná kouzla. Pět konkrétních prvků, na kterých stavíme weby klientům.<span className="max-md:hidden"> Každý odstraňuje jeden důvod, proč zákazník odejde bez poptávky.</span></p>
         </Reveal>
-        <div className="mt-6 sm:mt-9 grid gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-6">
+        <Swipe n={LEVERS.length} className="mt-6 sm:mt-9 md:grid md:gap-5 md:grid-cols-2 lg:grid-cols-6">
           {LEVERS.map((l, i) => (
-            <Reveal key={l.title} className={'h-full ' + (i < 3 ? 'lg:col-span-2' : 'lg:col-span-3') + (i === LEVERS.length - 1 ? ' md:col-span-2' : '')}>
+            <Reveal key={l.title} className={'md:h-full ' + (i < 3 ? 'lg:col-span-2' : 'lg:col-span-3') + (i === LEVERS.length - 1 ? ' md:col-span-2' : '')}>
               <article className="lift h-full bg-ivory border border-rule rounded-[18px] overflow-hidden flex flex-col">
                 <LeverArt i={i} />
-                <div className="px-5 pt-4 pb-2 md:px-7 md:pt-6 md:pb-7">
+                <div className="px-5 pt-4 pb-5 md:px-7 md:pt-6 md:pb-7">
                 <div className="flex items-center gap-3">
                   <h3 className="text-[20px] font-bold tracking-[-0.02em] leading-snug">{l.title}</h3>
                 </div>
-                <Fold label="Co je špatně a jak to řešíme"><dl className="mt-4 md:mt-5 grid gap-3 text-[15px] leading-relaxed">
+                <dl className="mt-4 md:mt-5 grid gap-3 text-[15px] leading-relaxed">
                   <div className="flex gap-2.5 text-stone"><Cross className="shrink-0 mt-1.5 text-faint" /><div><dt className="sr-only">Běžný web</dt><dd><span className="font-semibold text-ink/70">Běžný web: </span>{l.before}</dd></div></div>
                   <div className="flex gap-2.5 rounded-[12px] bg-mist/70 px-3 py-2.5 -mx-1"><Tick className="shrink-0 mt-1 text-forest" /><div><dt className="sr-only">Konverzní web</dt><dd><span className="font-semibold text-forestdeep">Konverzní web: </span>{l.after}</dd></div></div>
-                </dl></Fold>
+                </dl>
                 </div>
               </article>
             </Reveal>
           ))}
-        </div>
+        </Swipe>
       </div>
     </section>
   );
@@ -1482,18 +1545,19 @@ function AiDemo() {
     return () => io.disconnect();
   }, []);
   return (
-    <section id="ukazka-ai-poradce" className="border-t border-rule scroll-mt-20">
-      <div className="wrap py-10 sm:py-20 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
+    <section id="ukazka-ai-poradce" className="border-t border-rule scroll-mt-20 relative overflow-hidden">
+      <Pozadi kind="chat" />
+      <div className="wrap relative py-10 sm:py-20 grid gap-6 md:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
         <Reveal className="min-w-0">
           <p className="text-[12px] sm:text-[13px] font-bold tracking-[0.14em] text-forest">VYZKOUŠEJTE SI NAŽIVO</p>
           <h2 className="display mt-4 text-[32px] sm:text-[46px] leading-[1.05]">Jak odpovídá AI poradce</h2>
           <p className="mt-4 text-stone text-[17px] leading-relaxed max-w-md">Položte typický dotaz zákazníka. Poradce odpovídá rychle, věcně a jen z ověřených podkladů firmy. Když odpověď nezná, nevymýšlí si a dotaz předá dál.</p>
-          <ul className="mt-6 grid gap-2.5 text-[15px]">
+          <ul className="max-md:hidden mt-6 grid gap-2.5 text-[15px]">
             {['Odpovídá i večer a o víkendu', 'U každé odpovědi ví, z jakého podkladu čerpá', 'Rozpracovanou poptávku předá vám'].map(t => (
               <li key={t} className="flex gap-3"><Tick className="shrink-0 mt-1 text-forest" /><span>{t}</span></li>
             ))}
           </ul>
-          <button type="button" onClick={() => goTo('rozcestnik')} className="mt-8 group min-h-[52px] px-6 rounded-[10px] border border-ink/15 bg-paper hover:border-forest hover:text-forest font-medium inline-flex items-center justify-center gap-2.5 transition-colors">
+          <button type="button" onClick={() => goTo('rozcestnik')} className="max-md:hidden mt-8 group min-h-[52px] px-6 rounded-[10px] border border-ink/15 bg-paper hover:border-forest hover:text-forest font-medium inline-flex items-center justify-center gap-2.5 transition-colors">
             Vyzkoušet i rozcestník <Arrow className="transition-transform group-hover:translate-x-1" />
           </button>
         </Reveal>
@@ -1509,7 +1573,7 @@ function AiDemo() {
                 <p className="text-[13px] text-stone leading-tight mt-0.5">{DEMO.note}</p>
               </div>
             </div>
-            <div ref={boxRef} className="h-[300px] sm:h-[320px] overflow-y-auto px-5 py-5 grid content-start gap-3 bg-ivory/60" aria-live="polite">
+            <div ref={boxRef} className="h-[250px] sm:h-[320px] overflow-y-auto px-5 py-5 grid content-start gap-3 bg-ivory/60" aria-live="polite">
               <div className="max-w-[85%] rounded-[14px] rounded-tl-[4px] bg-paper border border-rule px-4 py-3 text-[15px] leading-relaxed">Dobrý den, s čím vám můžu pomoct?</div>
               {log.map((m, i) => (
                 <React.Fragment key={i}>
@@ -1557,8 +1621,8 @@ function Proces() {
         <ol className="mt-6 md:mt-5 grid gap-3 sm:gap-5 md:grid-cols-3">
           {STEPS.map(([t, d], i) => (
             <Reveal key={t} className="h-full">
-              <li className="lift h-full bg-paper border border-rule rounded-[18px] p-5 md:p-7 list-none flex md:block gap-4">
-                <span className="text-[44px] font-bold tracking-[-0.04em] leading-none text-forest num">{i + 1}</span>
+              <li className="lift h-full bg-paper border border-rule rounded-[18px] p-4 md:p-7 list-none flex md:block gap-4">
+                <span className="text-[36px] md:text-[44px] font-bold tracking-[-0.04em] leading-none text-forest num">{i + 1}</span>
                 <div className="min-w-0">
                   <h3 className="md:mt-4 text-[19px] md:text-[20px] font-bold tracking-[-0.02em] leading-snug">{t}</h3>
                   <p className="mt-1.5 md:mt-2.5 text-stone text-[15px] md:text-[16px] leading-relaxed">{d}</p>
@@ -1567,7 +1631,7 @@ function Proces() {
             </Reveal>
           ))}
         </ol>
-        <Reveal className="mt-8">
+        <Reveal className="mt-5 md:mt-8">
           <button type="button" onClick={() => goTo('audit-zdarma', 'b-url')} className="group min-h-[56px] px-7 rounded-[10px] bg-forest hover:bg-forestdeep text-white font-medium inline-flex items-center justify-center gap-3 transition-colors w-full sm:w-auto">
             Začít krokem 1: audit zdarma <Arrow className="transition-transform group-hover:translate-x-1" />
           </button>
