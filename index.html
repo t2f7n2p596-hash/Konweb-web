@@ -102,6 +102,7 @@
   .mark-word { position: relative; z-index: 0; white-space: nowrap; }
   .mark-word::before { content: ""; position: absolute; z-index: -1; left: -0.05em; right: -0.05em; bottom: 0.06em; height: .3em; background: #FFC94A; border-radius: .08em; transform: scaleX(1); transform-origin: left center; animation: markIn .9s .4s cubic-bezier(.65,0,.25,1) both; }
   @keyframes markIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (max-width: 639px) { .hero-chart { opacity: .4; } }
   .hero-chart { -webkit-mask-image: linear-gradient(to left, #000 80%, rgba(0,0,0,.35)); mask-image: linear-gradient(to left, #000 80%, rgba(0,0,0,.35)); }
   @keyframes hcLine { 0% { stroke-dashoffset: 1; opacity: 1; } 46% { stroke-dashoffset: 0; opacity: 1; } 88% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
   @keyframes hcArea { 0%, 30% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
@@ -109,7 +110,6 @@
   .hc-line { stroke-dasharray: 1; animation: hcLine 7s cubic-bezier(.4,0,.2,1) infinite; }
   .hc-area { animation: hcArea 7s ease infinite; }
   .hc-bar { transform-box: fill-box; transform-origin: bottom; animation: hcBar 7s cubic-bezier(.2,.7,.2,1) infinite; }
-  .ref-list { scrollbar-width: none; } .ref-list::-webkit-scrollbar { display: none; }
   .phone-zoom { zoom: .64; }
   @media (min-width: 640px) { .phone-zoom { zoom: .84; } }
   .bar { transition: width .45s cubic-bezier(.2,.7,.2,1); }
@@ -154,16 +154,31 @@
   .pozadi * { animation-play-state: paused; } .pozadi.on * { animation-play-state: running; }
   @keyframes bgBeam { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
   .bg-beam { position: absolute; top: 0; bottom: 0; left: 0; width: 22vw; min-width: 140px; background: linear-gradient(90deg, rgba(110,231,183,0), rgba(110,231,183,.16) 85%, rgba(167,243,208,.28) 99%, rgba(110,231,183,0)); animation: bgBeam 9s linear infinite; }
-  @keyframes bgDrop { 0% { transform: translateY(-40px); opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(1150px); opacity: 0; } }
-  .bg-drop { position: absolute; top: 0; width: 9px; height: 14px; border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%; background: rgba(66,140,190,.34); clip-path: polygon(50% 0, 78% 32%, 100% 66%, 82% 94%, 50% 100%, 18% 94%, 0 66%, 22% 32%); animation: bgDrop 4s linear infinite; }
-  @keyframes bgCur { 0% { transform: translate(46px, 40px); opacity: 0; } 18% { opacity: .3; } 38% { transform: none; } 44% { transform: scale(.82); } 50%, 72% { transform: none; opacity: .3; } 100% { transform: translate(-34px, 26px); opacity: 0; } }
-  @keyframes bgRing { 0%, 43% { transform: scale(.2); opacity: 0; } 46% { opacity: .55; } 66%, 100% { transform: scale(1.5); opacity: 0; } }
-  .bg-cur { position: absolute; opacity: 0; animation: bgCur 6s ease-in-out infinite; } .bg-cur b { position: absolute; left: -23px; top: -24px; width: 52px; height: 52px; border-radius: 50%; border: 3px solid #E9AE1E; opacity: 0; animation: bgRing 6s ease-out infinite; }
-  @keyframes bgBub { 0% { transform: translateY(0); opacity: 0; } 12%, 70% { opacity: 1; } 100% { transform: translateY(-720px); opacity: 0; } }
-  .bg-bub { position: absolute; bottom: -50px; border-radius: 16px 16px 16px 4px; background: #E2F1EA; animation: bgBub 15s linear infinite; } .bg-bub:nth-child(even) { background: #FFF0C4; border-radius: 16px 16px 4px 16px; }
+  @keyframes bgFind { 0% { transform: scale(0); } 3% { transform: scale(1.35); } 6%, 38% { transform: none; opacity: 1; } 46%, 100% { transform: scale(.6); opacity: 0; } }
+  .bg-find { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: #FFC94A; color: #053B2E; font: 800 15px/1 Manrope, sans-serif; animation: bgFind 9s ease both infinite; }
+  @keyframes bgSwing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+  @keyframes bgFlip { 0%, 40% { transform: none; } 48%, 88% { transform: rotateY(180deg); } 96%, 100% { transform: rotateY(360deg); } }
+  .bg-tag { position: absolute; top: -4px; width: 52px; transform-origin: top center; animation: bgSwing 4.4s ease-in-out infinite; } .bg-tag u { display: block; width: 2px; margin: 0 auto; background: #DDB452; } .bg-tag > span { display: block; perspective: 300px; }
+  .bg-tag em { position: relative; display: block; height: 62px; transform-style: preserve-3d; animation: bgFlip 7s ease-in-out infinite; }
+  .bg-tag b { position: absolute; inset: 0; display: grid; place-items: center; padding-top: 10px; border-radius: 26px 26px 11px 11px; background: radial-gradient(circle at 50% 12px, #FFF3D0 4px, transparent 4.500px), #FFC94A; color: #7A5200; font: 800 25px/1 Manrope, sans-serif; backface-visibility: hidden; -webkit-backface-visibility: hidden; } .bg-tag b + b { transform: rotateY(180deg); background: radial-gradient(circle at 50% 12px, #FFF3D0 4px, transparent 4.500px), #047857; color: #fff; font-size: 19px; }
+  .bg-click { position: absolute; top: 78px; left: calc(50% + 180px); width: 340px; height: 130px; } .bg-click-s { top: 34px; left: auto; right: -10px; width: 120px; transform: scale(.8); }
+  .bg-btn { position: absolute; width: 96px; height: 40px; border-radius: 12px; background: #EFEDE7; } .bg-btn i { position: absolute; inset: 0; border-radius: 12px; background: #047857 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7.500'/%3E%3C/svg%3E") center no-repeat; opacity: 0; } .bg-btn b { position: absolute; right: 6px; top: -6px; color: #B97F00; font: 800 16px/1 Manrope, sans-serif; opacity: 0; }
+  @keyframes bgOn0 { 0%, 11% { opacity: 0; transform: scale(.9); } 14%, 88% { opacity: .85; transform: none; } 96%, 100% { opacity: 0; } } @keyframes bgOn1 { 0%, 36% { opacity: 0; transform: scale(.9); } 39%, 88% { opacity: .85; transform: none; } 96%, 100% { opacity: 0; } } @keyframes bgOn2 { 0%, 61% { opacity: 0; transform: scale(.9); } 64%, 88% { opacity: .85; transform: none; } 96%, 100% { opacity: 0; } }
+  @keyframes bgUp0 { 0%, 11% { opacity: 0; transform: none; } 14% { opacity: 1; } 26%, 100% { opacity: 0; transform: translateY(-26px); } } @keyframes bgUp1 { 0%, 36% { opacity: 0; transform: none; } 39% { opacity: 1; } 51%, 100% { opacity: 0; transform: translateY(-26px); } } @keyframes bgUp2 { 0%, 61% { opacity: 0; transform: none; } 64% { opacity: 1; } 76%, 100% { opacity: 0; transform: translateY(-26px); } }
+  .bg-btn0 i { animation: bgOn0 8s infinite; } .bg-btn1 i { animation: bgOn1 8s infinite; } .bg-btn2 i { animation: bgOn2 8s infinite; } .bg-btn0 b { animation: bgUp0 8s infinite; } .bg-btn1 b { animation: bgUp1 8s infinite; } .bg-btn2 b { animation: bgUp2 8s infinite; }
+  @keyframes bgHand { 0% { transform: translate(20px, 110px); opacity: 0; } 9% { transform: translate(60px, 36px); opacity: 1; } 11% { transform: translate(60px, 36px) scale(.8); } 14%, 20% { transform: translate(60px, 36px); } 34% { transform: translate(178px, 100px); } 36% { transform: translate(178px, 100px) scale(.8); } 39%, 45% { transform: translate(178px, 100px); } 59% { transform: translate(296px, 44px); } 61% { transform: translate(296px, 44px) scale(.8); } 64%, 80% { transform: translate(296px, 44px); opacity: 1; } 90%, 100% { transform: translate(330px, 100px); opacity: 0; } }
+  @keyframes bgHandS { 0% { transform: translate(100px, 90px); opacity: 0; } 9% { transform: translate(60px, 36px); opacity: 1; } 11% { transform: translate(60px, 36px) scale(.8); } 14%, 60% { transform: translate(60px, 36px); opacity: 1; } 75%, 100% { transform: translate(100px, 90px); opacity: 0; } }
+  .bg-hand { position: absolute; left: 0; top: 0; animation: bgHand 8s ease-in-out infinite; } .bg-click-s .bg-hand { animation-name: bgHandS; }
+  .bg-build { position: absolute; top: 44px; left: calc(50% + 250px); width: 250px; } @media (max-width: 1023px) { .bg-build { left: auto; right: 16px; top: 32px; width: 112px; } }
+  @keyframes bgBrick { 0% { opacity: 0; transform: translateY(-46px); } 6% { opacity: 1; transform: translateY(4px); } 8%, 78% { opacity: 1; transform: none; } 86%, 100% { opacity: 0; transform: none; } } .bg-brick { animation: bgBrick 9s cubic-bezier(.3,.7,.3,1) both infinite; }
+  @keyframes bgBub { 0% { transform: none; opacity: 0; } 12% { opacity: 1; } 30% { transform: translate(14px, -240px); } 55% { transform: translate(-10px, -440px); } 75% { opacity: 1; } 100% { transform: translate(8px, -780px); opacity: 0; } }
+  .bg-bub { position: absolute; display: grid; place-items: center; bottom: -50px; width: 58px; height: 42px; border-radius: 16px 16px 16px 4px; background: #DCEFE6; color: #3E9475; font: 800 20px/1 Manrope, sans-serif; animation: bgBub 16s linear infinite; } .bg-bub:nth-child(even) { background: #FFECB3; color: #B97F00; border-radius: 16px 16px 4px 16px; }
+  /* obrázky v rozcestníku */
+  .ra { transform-box: fill-box; transform-origin: center; animation: guideBob 3.6s ease-in-out infinite; } .ra2 { animation-delay: -1.8s; } @keyframes guideBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+  @media (hover: hover) { .guide[aria-checked="false"]:hover { border-color: rgba(4,120,87,.5); } .guide svg { transition: transform .35s cubic-bezier(.2,.9,.3,1.4); } .guide:hover svg { transform: scale(1.1) rotate(-2deg); } }
   /* karty na přejetí prstem */
   @media (max-width: 767px) { .swipe { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; scrollbar-width: none; } .swipe::-webkit-scrollbar { display: none; } .swipe > * { flex: 0 0 84%; height: auto; scroll-snap-align: start; } }
-  @media (prefers-reduced-motion: reduce) { .bg-beam, .bg-drop, .bg-bub, .bg-cur { display: none !important; } .lv *, .hop, .nudge, .buzz { animation: none !important; } html { scroll-behavior: auto; } .in-r, .in-l, .in-up, .stagger > *, .ln, .dot, .pulse, .pop, .shimmer, .tick-in, .blob-a, .blob-b, .marquee, .mark-word::before { animation: none !important; } .tap:active { transform: none; } .reveal-pre { opacity: 1; transform: none; } * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .bg-beam, .bg-find, .bg-bub, .bg-tag, .bg-click, .bg-build { display: none !important; } .ra { animation: none !important; } .lv *, .hop, .nudge, .buzz { animation: none !important; } html { scroll-behavior: auto; } .in-r, .in-l, .in-up, .stagger > *, .ln, .dot, .pulse, .pop, .shimmer, .tick-in, .blob-a, .blob-b, .marquee, .mark-word::before { animation: none !important; } .tap:active { transform: none; } .reveal-pre { opacity: 1; transform: none; } * { transition: none !important; } }
   .prerender { visibility: hidden; height: 100vh; overflow: hidden; }
   .assist-fab { right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
   .assist { left: 0; right: 0; bottom: 0; height: calc(100vh - 72px); height: calc(100dvh - 72px); border-radius: 22px 22px 0 0; }
@@ -280,26 +295,27 @@
 const { useState, useRef, useMemo, useEffect } = React;
 
 /* ================= Otázky ================= */
+/* t = plné znění do výsledku, s = krátký popisek na dlaždici, d = doplnění na větší obrazovce */
 const QUESTIONS = [
   { id: 'problem', label: 'Problém', q: 'Jaký problém nyní se svým webem nebo prezentací řešíte?', options: [
-    { v: 'zakaznici', t: 'Získávání zákazníků a poptávek', d: 'Málo poptávek, nebo lidé přijdou a nikam to nevede' },
-    { v: 'prezentace', t: 'Prezentace a úroveň firmy', d: 'Web neodpovídá úrovni firmy, působí zastarale nebo neuspořádaně' },
-    { v: 'rucni', t: 'Ruční práce, opakující se dotazy a zatížení týmu / recepce', d: 'Nepřehledný web, pořád dokola ty samé dotazy a zdržování' },
-    { v: 'obchod', t: 'Nedotažený obchod a nízká hodnota objednávek', d: 'Zájemci skončí u nejmenší věci nebo to nedotáhnou do plné hodnoty' } ] },
+    { v: 'zakaznici', s: 'Málo poptávek', t: 'Získávání zákazníků a poptávek', d: 'Lidé na web přijdou, ale nikam to nevede' },
+    { v: 'prezentace', s: 'Web neodpovídá úrovni firmy', t: 'Prezentace a úroveň firmy', d: 'Působí zastarale nebo neuspořádaně' },
+    { v: 'rucni', s: 'Dotazy a ruční práce', t: 'Ruční práce, opakující se dotazy a zatížení týmu / recepce', d: 'Nepřehledný web, pořád dokola ty samé dotazy a zdržování' },
+    { v: 'obchod', s: 'Nízká hodnota objednávek', t: 'Nedotažený obchod a nízká hodnota objednávek', d: 'Zájemci skončí u nejmenší věci nebo to nedotáhnou do plné hodnoty' } ] },
   { id: 'offer', label: 'Nabídka', q: 'Co hlavně prodáváte / doručujete?', options: [
-    { v: 'sluzba', t: 'Službu / práci na míru / odbornou péči' },
-    { v: 'produkt', t: 'Produkty / zboží' },
-    { v: 'kombinace', t: 'Kombinaci obojího' } ] },
+    { v: 'sluzba', s: 'Služby nebo práci na míru', t: 'Službu / práci na míru / odbornou péči' },
+    { v: 'produkt', s: 'Zboží', t: 'Produkty / zboží' },
+    { v: 'kombinace', s: 'Služby i zboží', t: 'Kombinaci obojího' } ] },
   { id: 'source', label: 'Zdroj', q: 'Jak se k vám dnes lidé nejčastěji dostávají?', options: [
-    { v: 'reklamy', t: 'Přes reklamy / sociální sítě' },
-    { v: 'doporuceni', t: 'Přes doporučení nebo stálé klienty' },
-    { v: 'vyhledavani', t: 'Přes vyhledávání' },
-    { v: 'neresime', t: 'Různě, spíš to moc neřešíme' } ] },
+    { v: 'reklamy', s: 'Reklamy a sociální sítě', t: 'Přes reklamy / sociální sítě' },
+    { v: 'doporuceni', s: 'Doporučení a stálí klienti', t: 'Přes doporučení nebo stálé klienty' },
+    { v: 'vyhledavani', s: 'Vyhledávání', t: 'Přes vyhledávání' },
+    { v: 'neresime', s: 'Různě, jak kdy', t: 'Různě, spíš to moc neřešíme' } ] },
   { id: 'goal', label: 'Cíl', q: 'Co byste chtěli zlepšit v prezentaci, směru a fungování?', options: [
-    { v: 'objem', t: 'Zvýšit objem poptávek a rezervací' },
-    { v: 'vzhled', t: 'Zlepšit vzhled, prezentaci a srozumitelnost webu' },
-    { v: 'ulehceni', t: 'Ulehčit si ruční práci a dotazy', d: 'Chytrý rozcestník / asistence' },
-    { v: 'komplex', t: 'Komplexně posunout celý web a obchod na vyšší úroveň', d: 'Včetně vyšší hodnoty objednávek' } ] }
+    { v: 'objem', s: 'Víc poptávek a rezervací', t: 'Zvýšit objem poptávek a rezervací' },
+    { v: 'vzhled', s: 'Lepší vzhled a srozumitelnost', t: 'Zlepšit vzhled, prezentaci a srozumitelnost webu' },
+    { v: 'ulehceni', s: 'Méně ruční práce', t: 'Ulehčit si ruční práci a dotazy', d: 'Chytrý rozcestník / asistence' },
+    { v: 'komplex', s: 'Posunout celý web i obchod', t: 'Komplexně posunout celý web a obchod na vyšší úroveň', d: 'Včetně vyšší hodnoty objednávek' } ] }
 ];
 
 /* ================= Souvislosti ================= */
@@ -613,13 +629,16 @@ function Pozadi({ kind }) {
     scan: () => <><svg className="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 640" fill="none" stroke="#fff" strokeOpacity=".09" strokeWidth="2">
       <rect x="-60" y="548" width="330" height="230" rx="14" /><path d="M-60 588h330" />
       <rect x="420" y="330" width="360" height="250" rx="14" /><path d="M420 372h360M450 410h170v120H450zM650 416h100M650 442h70M650 468h100M650 512h80" />
-      <rect x="850" y="40" width="300" height="240" rx="14" /><path d="M850 82h300M880 122h240M880 150h180M880 196h70v50h-70zM970 196h70v50h-70z" /></svg><i className="bg-beam"></i></>,
-    /* hra: teče střecha, tak trochu prší */
-    rain: () => Array.from({ length: 16 }, (_, i) => <i key={i} className={'bg-drop' + (i % 2 ? ' hidden sm:block' : '')} style={{ left: (i * 37 + 5) % 100 + '%', animationDelay: -(i * 1.37 % 5) + 's', animationDuration: 3.6 + i % 4 * .7 + 's', transformOrigin: 'top' }}></i>),
-    /* metodika: návštěvníci klikají */
-    click: () => [['62%', 60, 0], ['78%', 150, 1.6], ['91%', 64, 3.1], ['70%', 236, 4.4]].map(([l, t, d], i) => <span key={i} className={'bg-cur' + (i === 2 ? '' : ' hidden md:block')} style={{ left: l, top: t, animationDelay: d + 's' }}><b style={{ animationDelay: d + 's' }}></b><svg width="26" height="28" viewBox="0 0 26 28"><path d="M3 2l19 11-8.500 2.200L9.500 24z" fill="#047857" /></svg></span>),
-    /* AI poradce: bubliny dotazů stoupají vzhůru */
-    chat: () => [[3, 74, 0], [17, 46, -5], [34, 60, -9], [49, 40, -2], [88, 66, -7], [95, 44, -12]].map(([l, w, d], i) => <i key={i} className={'bg-bub' + (i % 2 ? ' hidden sm:block' : '')} style={{ left: l + '%', width: w, height: w * .62, animationDelay: d + 's' }}></i>),
+      <rect x="850" y="40" width="300" height="240" rx="14" /><path d="M850 82h300M880 122h240M880 150h180M880 196h70v50h-70zM970 196h70v50h-70z" /></svg><i className="bg-beam"></i>{[[83, 14], [93, 52], [6, 91], [52, 93], [72, 95]].map(([x, y], i) => <b key={i} className={'bg-find' + (i % 2 ? ' hidden sm:grid' : '')} style={{ left: x + '%', top: y + '%', animationDelay: (x + 8) / 140 * 9 + 's' }}>!</b>)}</>,
+    /* hra: visící cenovky, otazník se občas otočí na cenu */
+    tags: () => [['2.5%', 150, 'hidden xl:block'], ['43.5%', 70, 'hidden lg:block'], ['66.5%', 26, 'hidden lg:block'], ['94%', 210, 'hidden xl:block'], ['64%', 8, 'sm:hidden'], ['82%', 40, 'sm:hidden']].map(([l, h, c], i) => <span key={i} className={'bg-tag ' + c} style={{ left: l, animationDelay: -i * 1.3 + 's' }}><u style={{ height: h }}></u><span><em style={{ animationDelay: i * 1.1 + 's' }}><b>?</b><b>Kč</b></em></span></span>),
+    /* metodika: návštěvník kliká a z tlačítek jsou poptávky */
+    click: () => <><div className="bg-click hidden lg:block">{[[0, 14], [118, 78], [236, 22]].map(([x, y], i) => <span key={i} className={'bg-btn bg-btn' + i} style={{ left: x, top: y }}><i></i><b>+1</b></span>)}<svg className="bg-hand" width="30" height="32" viewBox="0 0 26 28"><path d="M3 2l19 11-8.500 2.200L9.500 24z" fill="#111" stroke="#fff" strokeWidth="1.500" /></svg></div>
+      <div className="bg-click bg-click-s lg:hidden"><span className="bg-btn bg-btn0" style={{ left: 0, top: 14 }}><i></i><b>+1</b></span><svg className="bg-hand" width="26" height="28" viewBox="0 0 26 28"><path d="M3 2l19 11-8.500 2.200L9.500 24z" fill="#111" stroke="#fff" strokeWidth="1.500" /></svg></div></>,
+    /* reference: web se skládá z kostek */
+    build: () => <svg className="bg-build" viewBox="0 0 240 160" fill="none"><rect x="8" y="8" width="224" height="144" rx="12" stroke="#D6D2C8" strokeWidth="2.500" strokeDasharray="6 7" />{[[20, 20, 200, 14, '#CFE7DC'], [20, 44, 92, 96, '#FFE39A'], [124, 44, 96, 18, '#D9EFE5'], [124, 72, 96, 9, '#ECE9E2'], [124, 90, 72, 9, '#ECE9E2'], [124, 114, 64, 26, '#58AE8D']].map(([x, y, w, h, c], i) => <rect key={i} className="bg-brick" style={{ animationDelay: i * .45 + 's' }} x={x} y={y} width={w} height={h} rx="6" fill={c} />)}</svg>,
+    /* AI poradce: dotazy stoupají, cestou se mění v odpovědi */
+    chat: () => [[3, 0, '?'], [15, -5, '…'], [33, -9, '?'], [48, -2, '✓'], [87, -7, '?'], [95, -12, '✓']].map(([l, d, t], i) => <i key={i} className={'bg-bub' + (i === 4 ? '' : ' max-sm:hidden')} style={{ left: l + '%', animationDelay: d + 's' }}><b style={{ animationDelay: d + 's' }}>{t}</b></i>),
   }[kind]();
   return <div ref={ref} aria-hidden="true" className="pozadi absolute inset-0 overflow-hidden pointer-events-none">{inside}</div>;
 }
@@ -714,6 +733,30 @@ function AuditArt() {
       <path className="ln late" pathLength="1" d="M271 195 L 296 220" stroke="#047857" strokeWidth="5" strokeLinecap="round" />
     </svg>
   );
+}
+
+/* Obrázky k odpovědím v rozcestníku. Klíč = hodnota odpovědi (v), část s třídou .ra se jemně hýbe. */
+const G = '#047857', H = '#FFC94A', K = '#111111', R = '#E2725B', S = '#6BA9C9';
+const GUIDE_ART = {
+  zakaznici: ['#E8F5EF', <><path d="M34 26h52L68 50v16l-16 6V50z" fill={G} /><rect x="30" y="20" width="60" height="9" rx="4.5" fill="#065F46" /><g className="ra"><circle cx="42" cy="10" r="4.500" fill={H} /><circle cx="59" cy="7" r="4.500" fill={R} /><circle cx="77" cy="11" r="4.500" fill={S} /></g><circle className="ra ra2" cx="60" cy="80" r="3.500" fill={H} /></>],
+  prezentace: ['#FFF3D0', <><g transform="rotate(-5 60 44)"><rect x="24" y="16" width="72" height="54" rx="6" fill="#fff" stroke={K} strokeWidth="3" /><path d="M24 29h72" stroke={K} strokeWidth="3" /><rect x="32" y="37" width="24" height="22" rx="2" fill="#D9D5CC" /><path d="M63 40h24M63 48h18M63 56h21" stroke="#D9D5CC" strokeWidth="4" strokeLinecap="round" /></g><g className="ra"><circle cx="92" cy="62" r="13" fill={R} /><path d="M92 55v8M92 68v.5" stroke="#fff" strokeWidth="4" strokeLinecap="round" /></g></>],
+  rucni: ['#FBE6DF', <><rect x="44" y="30" width="32" height="48" rx="7" fill={K} /><rect x="48" y="36" width="24" height="34" rx="2" fill="#fff" /><path d="M54 45h12M54 53h12M54 61h7" stroke={R} strokeWidth="3" strokeLinecap="round" />{[[12, 12, H, ''], [80, 6, G, ' ra2'], [84, 40, S, '']].map(([x, y, c, k]) => <g key={x} className={'ra' + k}><rect x={x} y={y} width="26" height="21" rx="7" fill={c} /><text x={x + 13} y={y + 16} textAnchor="middle" fontSize="15" fontWeight="800" fill={c === H ? K : '#fff'}>?</text></g>)}</>],
+  obchod: ['#E1EEF6', <><path d="M22 24h12l9 34h38l8-25H38" fill="none" stroke={K} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /><circle cx="49" cy="70" r="6" fill={K} /><circle cx="75" cy="70" r="6" fill={K} /><rect x="50" y="42" width="13" height="12" rx="2" fill={H} /><g className="ra"><path d="M92 28V8M84 15l8-8 8 8" fill="none" stroke={G} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /></g></>],
+  sluzba: ['#E8F5EF', <><g className="ra"><path d="M82 14a17 17 0 0 0-21 22L33 64a8 8 0 0 0 11 11l28-28a17 17 0 0 0 22-21L83 37l-9-2-2-9z" fill={G} /></g><circle cx="38.500" cy="69.500" r="3" fill="#fff" /></>],
+  produkt: ['#FFF3D0', <><g className="ra"><path d="M60 10l32 14v36L60 74 28 60V24z" fill={H} /><path d="M60 38l32-14M60 38L28 24M60 38v36" stroke="#B97F00" strokeWidth="3" /><path d="M44 17l32 14v12" fill="none" stroke="#fff" strokeWidth="5" /></g></>],
+  kombinace: ['#E1EEF6', <><path d="M44 26l24 10v27L44 73 20 63V36z" fill={H} /><path d="M44 46l24-10M44 46L20 36M44 46v27" stroke="#B97F00" strokeWidth="3" /><g transform="translate(44 -4) scale(.72)"><g className="ra"><path d="M82 14a17 17 0 0 0-21 22L33 64a8 8 0 0 0 11 11l28-28a17 17 0 0 0 22-21L83 37l-9-2-2-9z" fill={G} /></g></g></>],
+  reklamy: ['#FBE6DF', <><path d="M30 34h16l32-18v52L46 50H30a5 5 0 0 1-5-5v-6a5 5 0 0 1 5-5z" fill={R} /><path d="M38 51l5 20h10l-5-19" fill={K} /><g className="ra" fill="none" stroke={K} strokeWidth="4.500" strokeLinecap="round"><path d="M88 30l10-6M90 42h12M88 54l10 6" /></g></>],
+  doporuceni: ['#E8F5EF', <><circle cx="38" cy="42" r="11" fill={G} /><path d="M18 78c0-14 9-21 20-21s20 7 20 21z" fill={G} /><circle cx="82" cy="42" r="11" fill={K} /><path d="M62 78c0-14 9-21 20-21s20 7 20 21z" fill={K} /><g className="ra"><path d="M46 4h28a7 7 0 0 1 7 7v9a7 7 0 0 1-7 7H64l-6 6v-6H46a7 7 0 0 1-7-7v-9a7 7 0 0 1 7-7z" fill={H} /><path d="M60 21l-6-5.500a3.700 3.700 0 0 1 6-4 3.700 3.700 0 0 1 6 4z" fill={R} /></g></>],
+  vyhledavani: ['#E1EEF6', <><rect x="14" y="16" width="78" height="22" rx="11" fill="#fff" stroke={K} strokeWidth="3" /><path d="M26 27h34" stroke="#C9D6DD" strokeWidth="5" strokeLinecap="round" /><path d="M20 50h46M20 60h30" stroke="#B9CFDB" strokeWidth="5" strokeLinecap="round" /><g className="ra"><circle cx="80" cy="48" r="15" fill="#fff" fillOpacity=".7" stroke={G} strokeWidth="6" /><path d="M91 60l12 13" stroke={G} strokeWidth="8" strokeLinecap="round" /></g></>],
+  neresime: ['#FFF3D0', <><path d="M60 12v66" stroke={K} strokeWidth="6" strokeLinecap="round" /><path d="M56 16h32l9 8-9 8H56z" fill={G} /><path d="M64 38H32l-9 8 9 8h32z" fill={R} /><text className="ra" x="97" y="66" fontSize="26" fontWeight="800" fill={K} textAnchor="middle">?</text></>],
+  objem: ['#E8F5EF', <><path d="M22 76h78" stroke={K} strokeWidth="4" strokeLinecap="round" />{[[28, 20, '#A7D9C3'], [46, 30, '#5DB08F'], [64, 42, G]].map(([x, h, c]) => <rect key={x} x={x} y={74 - h} width="13" height={h} rx="3" fill={c} />)}<rect x="82" y="16" width="13" height="58" rx="3" fill={H} /><path className="ra" d="M26 40L48 28l14 4 20-22M70 9h13v13" fill="none" stroke={K} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></>],
+  vzhled: ['#FBE6DF', <><rect x="20" y="16" width="72" height="54" rx="7" fill="#fff" stroke={K} strokeWidth="3" /><path d="M20 29h72" stroke={K} strokeWidth="3" /><rect x="28" y="37" width="28" height="25" rx="4" fill={R} /><path d="M64 41h20M64 49h13" stroke="#E5D3CD" strokeWidth="4" strokeLinecap="round" /><rect x="64" y="55" width="20" height="8" rx="4" fill={G} /><path className="ra" d="M96 4l3.500 10L110 17l-10.500 3.500L96 31l-3.500-10.500L82 17l10.500-3z" fill={H} /></>],
+  ulehceni: ['#E1EEF6', <><rect x="32" y="26" width="56" height="42" rx="13" fill={G} /><path d="M60 26V14" stroke={G} strokeWidth="4" /><circle className="ra" cx="60" cy="11" r="6" fill={H} /><circle cx="49" cy="44" r="5" fill="#fff" /><circle cx="71" cy="44" r="5" fill="#fff" /><path d="M51 56c5 5 13 5 18 0" stroke="#fff" strokeWidth="3.500" strokeLinecap="round" fill="none" /><path d="M25 40v14M95 40v14" stroke={K} strokeWidth="6" strokeLinecap="round" /></>],
+  komplex: ['#FFF3D0', <><g transform="rotate(38 60 42)"><g className="ra"><path d="M60 4c11 10 14 24 11 42H49C46 28 49 14 60 4z" fill="#fff" stroke={K} strokeWidth="3" /><path d="M49 34L37 50l12-1zM71 34l12 16-12-1z" fill={R} /><circle cx="60" cy="25" r="6" fill={S} stroke={K} strokeWidth="3" /><path d="M53 50h14l-7 21z" fill={H} /></g></g></>],
+};
+function GuideArt({ v, className }) {
+  const [bg, art] = GUIDE_ART[v];
+  return <span aria-hidden="true" className={'grid place-items-center ' + className} style={{ background: bg }}><svg viewBox="0 0 120 86" className="block h-[76px] sm:h-[104px] w-auto" style={{ overflow: 'visible' }}>{art}</svg></span>;
 }
 
 /* ================= Rozcestník ================= */
@@ -860,24 +903,23 @@ function Rozcestnik() {
         {!done && !analyzing && (
           <div key={'q' + step + '-' + runId} className={dir === 'r' ? 'in-r' : 'in-l'}>
             <h2 className="display text-[21px] sm:text-[32px] leading-[1.15] max-w-3xl">{q.q}</h2>
-            <div className={'stagger mt-3 sm:mt-6 grid gap-2 sm:gap-3 ' + (q.options.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2')} role="radiogroup" aria-label={q.q}>
-              {q.options.map(o => {
-                const sel = answers[q.id] === o.v;
+            <div className={'stagger mt-3 sm:mt-6 grid grid-cols-2 gap-2.5 sm:gap-4 ' + (q.options.length === 3 ? 'sm:grid-cols-3' : 'lg:grid-cols-4')} role="radiogroup" aria-label={q.q}>
+              {q.options.map((o, i) => {
+                const sel = answers[q.id] === o.v, wide = q.options.length === 3 && i === 2;
                 return (
                   <button key={o.v} type="button" role="radio" aria-checked={sel} onClick={() => choose(q.id, o.v)}
-                    className={'tap lift min-h-[56px] sm:min-h-[68px] text-left rounded-[12px] border px-4 sm:px-5 py-2.5 sm:py-4 flex items-start gap-3 sm:gap-4 transition-colors ' + (sel ? 'border-forest bg-mist' : 'border-rule hover:border-[#B8B3AA] bg-paper')}>
-                    <span className={'mt-1 shrink-0 w-5 h-5 rounded-full border grid place-items-center transition-colors ' + (sel ? 'border-forest bg-forest' : 'border-[#B8B3AA]')}>
-                      {sel && <span className="pop w-2 h-2 rounded-full bg-white"></span>}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-[16px] sm:text-[17px] leading-snug font-medium">{o.t}</span>
-                      {o.d && <span className="block mt-0.5 text-[13px] sm:text-[15px] leading-snug text-stone">{o.d}</span>}
+                    className={'guide tap lift relative text-left rounded-[16px] border-2 overflow-hidden flex flex-col bg-paper transition-colors ' + (wide ? 'max-sm:col-span-2 ' : '') + (sel ? 'border-forest' : 'border-rule')}>
+                    <GuideArt v={o.v} className="w-full h-[92px] sm:h-[128px]" />
+                    {sel && <span className="pop absolute right-2 top-2 grid place-items-center w-7 h-7 rounded-full bg-forest text-white"><Tick /></span>}
+                    <span className={'flex-1 px-3 sm:px-4 py-2.5 sm:py-4 max-sm:min-h-[62px] flex flex-col max-sm:justify-center ' + (sel ? 'bg-mist' : '')}>
+                      <span className="block text-[15px] sm:text-[18px] leading-tight font-bold tracking-[-0.01em]">{o.s}</span>
+                      {o.d && <span className="hidden sm:block mt-1.5 text-[14px] leading-snug text-stone">{o.d}</span>}
                     </span>
                   </button>
                 );
               })}
             </div>
-            <div className="mt-3 sm:mt-6 pt-3 sm:pt-5 border-t border-rule flex items-center justify-between gap-4">
+            <div className={'mt-3 sm:mt-6 pt-2 sm:pt-5 border-t border-rule items-center justify-between gap-4 ' + (step === 0 && !answers[q.id] ? 'hidden sm:flex' : 'flex')}>
               <button type="button" onClick={() => go(step - 1)} disabled={step === 0}
                 className="tap min-h-[48px] px-1 inline-flex items-center gap-2 font-medium text-ink disabled:text-[#C9C4BC] disabled:cursor-default"><Arrow left /> Zpět</button>
               <button type="button" onClick={() => go(step + 1)} disabled={!answers[q.id]}
@@ -1050,33 +1092,76 @@ const REFERENCE = [
       ['Orientační cena předem', 'Stačí tři kroky a řidič ví, s čím má počítat.'],
       ['Telefon vždy po ruce', 'Nonstop číslo je v záhlaví i u výsledku rozcestníku.'] ] },
 ];
+/* Výběr oboru na mobilu: šipky na další web a rozbalovací seznam po skupinách. Od 9 webů se přidá hledání. */
+function RefPicker({ r, onPick }) {
+  const [open, setOpen] = useState(false);
+  const [find, setFind] = useState('');
+  const box = useRef(null);
+  const at = REFERENCE.indexOf(r), n = REFERENCE.length;
+  const list = REFERENCE.filter(x => plain(x.obor + ' ' + x.firma + ' ' + x.skupina).includes(plain(find.trim())));
+  useEffect(() => {
+    if (!open) return;
+    const out = e => { if (!box.current.contains(e.target)) setOpen(false); }, esc = e => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('pointerdown', out); document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', out); document.removeEventListener('keydown', esc); };
+  }, [open]);
+  const pick = x => { onPick(x.id); setOpen(false); setFind(''); };
+  const nav = (d, l) => <button type="button" aria-label={l} onClick={() => pick(REFERENCE[(at + d + n) % n])} className="tap grid place-items-center w-[48px] shrink-0 rounded-[14px] bg-mist text-forest"><Arrow left={d < 0} /></button>;
+  return (
+    <div ref={box} className="lg:hidden relative z-20 flex gap-2">
+      {nav(-1, 'Předchozí web')}
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={'flex-1 min-w-0 min-h-[60px] rounded-[14px] border-2 bg-paper px-3 py-1.5 flex items-center justify-between gap-2 text-left ' + (open ? 'border-forest' : 'border-rule')}>
+        <span className="min-w-0"><span className="block text-[13px] text-stone leading-tight">Obor {at + 1} z {n}</span><span className="block font-bold text-[15px] leading-tight line-clamp-2">{r.obor}</span></span>
+        <svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true" className={'shrink-0 text-forest transition-transform ' + (open ? 'rotate-180' : '')}><path d="M1.500 1.500L7 7l5.500-5.500" fill="none" stroke="currentColor" strokeWidth="2.200" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+      {nav(1, 'Další web')}
+      {open && (
+        <div className="in-up absolute inset-x-0 top-[68px] rounded-[18px] bg-paper border border-rule shadow-[0_30px_60px_-20px_rgba(3,40,31,.5)] overflow-hidden">
+          {n > 8 && <div className="p-3 border-b border-rule"><input value={find} onChange={e => setFind(e.target.value)} aria-label="Najít obor" placeholder="Najít svůj obor" className="w-full h-12 rounded-[10px] border border-rule px-4 text-[16px] outline-none focus:border-forest" /></div>}
+          <div className="max-h-[min(380px,56vh)] overflow-y-auto overscroll-contain px-3 py-2">
+            {[...new Set(list.map(x => x.skupina))].map(g => (
+              <div key={g} className="py-1.5">
+                <p className="px-2 pb-1 text-[13px] text-stone">{g}</p>
+                {list.filter(x => x.skupina === g).map(x => (
+                  <button key={x.id} type="button" aria-pressed={x === r} onClick={() => pick(x)} className={'w-full min-h-[60px] rounded-[12px] px-2 py-1.5 flex items-center gap-3 text-left ' + (x === r ? 'bg-mist' : '')}>
+                    <span className="shrink-0 w-[68px] h-[44px] rounded-[8px] overflow-hidden" style={{ background: x.tint }}><img src={'/reference/' + x.img + '.webp'} alt="" loading="lazy" className="w-full h-full object-cover object-top" /></span>
+                    <span className="min-w-0 flex-1"><span className="block font-semibold text-[15px] leading-tight">{x.obor}</span><span className="block text-[13px] text-stone">{x.firma}</span></span>
+                    {x === r && <Tick className="shrink-0 text-forest" />}
+                  </button>
+                ))}
+              </div>
+            ))}
+            {!list.length && <p className="px-2 py-4 text-[15px] text-stone">Tenhle obor tu zatím není. Napište nám o audit a ukážeme, jak by web vypadal.</p>}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 function References() {
   const [id, setId] = useState(REFERENCE[0].id);
   const r = REFERENCE.find(x => x.id === id);
   const groups = [...new Set(REFERENCE.map(x => x.skupina))];
   const preload = x => ['', '-mobil'].forEach(k => { new Image().src = '/reference/' + x.img + k + '.webp'; });
-  function pick(e, x) {
-    setId(x.id);
-    const b = e.currentTarget, row = b.closest('.ref-list');
-    if (row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: b.offsetLeft - 20, behavior: reduced() ? 'auto' : 'smooth' });
-  }
   return (
-    <section id="reference" className="border-t border-rule bg-paper">
-      <div className="wrap py-10 sm:py-20">
+    <section id="reference" className="relative overflow-hidden border-t border-rule bg-paper">
+      <Pozadi kind="build" />
+      <div className="wrap relative py-10 sm:py-20">
         <Reveal>
           <h2 className="display text-[34px] sm:text-[50px] leading-[1.04] max-w-3xl">Weby, které jsme <span className="mark-word mark-late">postavili</span></h2>
           <p className="mt-4 text-stone text-[17px] sm:text-lg leading-relaxed max-w-2xl">Každý obor má jiného zákazníka, a proto i jinou cestu k poptávce. Vyberte ten, který je vám nejblíž.</p>
         </Reveal>
-        <Reveal className="mt-6 sm:mt-9 grid gap-5 lg:gap-12 lg:grid-cols-[264px_minmax(0,1fr)] lg:items-start">
-          <div role="group" aria-label="Reference podle oboru" className="ref-list relative -mx-5 px-5 lg:mx-0 lg:px-0 flex lg:block gap-2 overflow-x-auto lg:overflow-visible min-w-0">
+        <Reveal className="mt-6 sm:mt-9 grid gap-5 lg:gap-12 grid-cols-[minmax(0,1fr)] lg:grid-cols-[264px_minmax(0,1fr)] lg:items-start">
+          <RefPicker r={r} onPick={setId} />
+          <div role="group" aria-label="Reference podle oboru" className="hidden lg:block min-w-0 max-h-[660px] overflow-y-auto">
             {groups.map(g => (
-              <div key={g} className="contents lg:block lg:mb-7">
-                <p className="hidden lg:block text-[14px] text-stone pb-2 border-b border-rule">{g}</p>
+              <div key={g} className="mb-7">
+                <p className="text-[14px] text-stone pb-2 border-b border-rule">{g}</p>
                 {REFERENCE.filter(x => x.skupina === g).map(x => (
-                  <button key={x.id} type="button" aria-pressed={x.id === id} onClick={e => pick(e, x)} onPointerEnter={() => preload(x)} onFocus={() => preload(x)}
-                    className={'tap shrink-0 min-h-[46px] text-left whitespace-nowrap lg:whitespace-normal rounded-full lg:rounded-none border lg:border-0 lg:border-b lg:border-rule px-4 lg:px-0 lg:py-3.5 lg:w-full lg:block ' + (x.id === id ? 'bg-forest border-forest text-white lg:bg-transparent lg:text-forest' : 'bg-paper border-rule text-ink hover:text-forest')}>
-                    <span className="block text-[15px] lg:text-[17px] font-semibold leading-snug">{x.obor}</span>
-                    <span className="hidden lg:block mt-0.5 text-[14px] text-stone">{x.firma}</span>
+                  <button key={x.id} type="button" aria-pressed={x.id === id} onClick={() => setId(x.id)} onPointerEnter={() => preload(x)} onFocus={() => preload(x)}
+                    className={'tap block w-full min-h-[46px] py-3.5 text-left border-b border-rule ' + (x.id === id ? 'text-forest' : 'text-ink hover:text-forest')}>
+                    <span className="block text-[17px] font-semibold leading-snug">{x.obor}</span>
+                    <span className="block mt-0.5 text-[14px] text-stone">{x.firma}</span>
                   </button>
                 ))}
               </div>
@@ -1173,7 +1258,7 @@ function BeforeAfter() {
   );
   return (
     <section id="pred-a-po" className="relative overflow-hidden bg-honeysoft">
-      <Pozadi kind="rain" />
+      <Pozadi kind="tags" />
       <div className="wrap relative py-10 sm:py-20 grid gap-7 lg:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:items-center">
         <Reveal className="min-w-0">
           <h2 className="display text-[34px] sm:text-[50px] leading-[1.04]">Zahrajte si na zákazníka</h2>

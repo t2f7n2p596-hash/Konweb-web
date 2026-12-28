@@ -21,7 +21,13 @@ Poptávky z obou formulářů chodí přes službu FormSubmit na e-mail nastaven
 
 Texty jsou přímo v `index.html` (otázky rozcestníku v `QUESTIONS`, služby v `SERVICES`, souvislosti v `C_PROBLEM` / `C_SOURCE` / `C_GOAL`).
 
+## Rozcestník
+
+Odpovědi jsou dlaždice s obrázkem. Texty jsou v `QUESTIONS` (`s` krátký popisek na dlaždici, `t` plné znění do výsledku), obrázky v `GUIDE_ART` pod stejným klíčem `v`.
+
 ## Reference
+
+Na mobilu se obor vybírá v rozbalovacím seznamu (`RefPicker`), od devíti webů se v něm samo objeví hledání.
 
 Sekce „Weby, které jsme postavili“ (`<doména>/#reference`) se skládá z konstanty `REFERENCE` v `index.html`. Přidání webu:
 
@@ -66,4 +72,4 @@ Data sekcí jsou v konstantách `LEVERS` (animace k nim v `LeverArt`), `STEPS`, 
 
 Mobil má vlastní rozvržení (do 767 px): podrobnosti jsou pod tlačítkem (`Fold`), metodika jsou karty na přejetí prstem (`Swipe`) a co se jinde na stránce opakuje, je skryté třídou `max-md:hidden`. Od 768 px je vidět vše.
 
-Pohyby v pozadí sekcí kreslí komponenta `Pozadi` (`scan`, `rain`, `click`, `chat`). Vypnutí = smazat její řádek v dané sekci.
+Pohyby v pozadí sekcí kreslí komponenta `Pozadi` (`scan`, `build`, `tags`, `click`, `chat`). Vypnutí = smazat její řádek v dané sekci.
