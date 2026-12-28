@@ -54,10 +54,14 @@ Odkazy na obě stránky jsou pod tlačítkem formuláře a v patičce `index.htm
 
 ## Asistent v rohu („Zeptejte se“)
 
-Nahradil sekci Časté otázky. Otázky, odpovědi, tlačítka a klíčová slova jsou v konstantě `ASK` v `index.html`, témata v `ASK_THEMES`, první nabídka v `ASK_TOP`. Asistent běží jen v prohlížeči: nic neodesílá ani neukládá a neznámý dotaz předá na telefon nebo formulář. Z věty typu „ze zakázky mi zůstane 10 000 Kč“ spočítá návratnost konverzního balíčku (`payback`; při změně ceníku upravte i tam).
+Nahradil sekci Časté otázky. Otázky, odpovědi, tlačítka a klíčová slova jsou v konstantě `ASK` v `index.html`, témata v `ASK_THEMES` (každá otázka patří právě do jednoho), první nabídka v `ASK_TOP`. Při psaní našeptává `suggest`. Asistent běží jen v prohlížeči: nic neodesílá ani neukládá a neznámý dotaz předá na telefon nebo formulář. Z věty typu „ze zakázky mi zůstane 10 000 Kč“ spočítá návratnost konverzního balíčku (`payback`; při změně ceníku upravte i tam).
+
+## Před a Po
+
+Malá hra: návštěvník hledá cenu opravy střechy na dvou webech smyšlené firmy. Stránky starého webu jsou v `OLD`, kroky nového v `NEW_STEPS` a `NEW_PRICE`.
 
 ## Další obsah a texty pro vyhledávače
 
-Data sekcí jsou v konstantách `LEVERS`, `LEAKS`, `STEPS`, `DEMO` a `PRINCIPLES`. Protože se web vykresluje JavaScriptem a AI vyhledávače ho většinou nespouští, hlavní texty a otázky jsou navíc jako statické HTML uvnitř `<div id="root">` (React ho po načtení nahradí) a otázky i jako strukturovaná data `FAQPage` v `<head>`. Při změně textů upravte všechna místa, ať se neliší.
+Data sekcí jsou v konstantách `LEVERS` (animace k nim v `LeverArt`), `STEPS`, `DEMO` a `PRINCIPLES`. Protože se web vykresluje JavaScriptem a AI vyhledávače ho většinou nespouští, hlavní texty a otázky jsou navíc jako statické HTML uvnitř `<div id="root">` (React ho po načtení nahradí) a otázky i jako strukturovaná data `FAQPage` v `<head>`. Při změně textů upravte všechna místa, ať se neliší.
 
 Na mobilu jsou podrobnosti schované pod tlačítkem (komponenta `Fold`), od šířky 768 px je vidět vše.
