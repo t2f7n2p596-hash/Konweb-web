@@ -1,13 +1,24 @@
+DirectoryIndex index.html
 RewriteEngine On
+# https končí na proxy před webem, proto i X-Forwarded-Proto (jinak nekonečné přesměrování)
 RewriteCond %{HTTPS} !=on
-RewriteRule ^ https://www.kopuvezu.cz%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://www.kopuvezu.cz%{REQUEST_URI} [R=301,L,NE]
 RewriteCond %{HTTP_HOST} ^kopuvezu\.cz$ [NC]
-RewriteRule ^ https://www.kopuvezu.cz%{REQUEST_URI} [R=301,L]
-# staré podstránky -> odpovídající místo nového webu (kvůli Googlu a běžící reklamě)
-RewriteRule ^vykopove-prace/?$ /?sluzba=vykop [R=301,L,QSA,NE]
-RewriteRule ^kontejnerova-autodoprava/?$ /?sluzba=kontejner [R=301,L,QSA,NE]
-RewriteRule ^pronajem-leseni-a-prodej-materialu/?$ /?sluzba=jine [R=301,L,QSA,NE]
-RewriteRule ^vykopove-prace-cenik/?$ /#cenik [R=301,L,NE]
-RewriteRule ^fotogalerie-vykopove-prace/?$ /#galerie [R=301,L,NE]
-RewriteRule ^kontakt/?$ /#kontakt [R=301,L,NE]
-RewriteRule ^(pro-firmy|pro-domacnosti|pro-obce-a-mesta)/?$ /#pro-koho [R=301,L,NE]
+RewriteRule ^ https://www.kopuvezu.cz%{REQUEST_URI} [R=301,L,NE]
+# staré podstránky -> odpovídající místo nového webu (kvůli Googlu a běžící reklamě, parametry z reklamy zůstávají)
+RewriteRule ^vykopove-prace/?$ https://www.kopuvezu.cz/?sluzba=vykop [R=301,L,QSA,NE]
+RewriteRule ^kontejnerova-autodoprava/?$ https://www.kopuvezu.cz/?sluzba=kontejner [R=301,L,QSA,NE]
+RewriteRule ^pronajem-leseni-a-prodej-materialu/?$ https://www.kopuvezu.cz/?sluzba=jine [R=301,L,QSA,NE]
+RewriteCond %{QUERY_STRING} .
+RewriteRule ^vykopove-prace-cenik/?$ https://www.kopuvezu.cz/?%{QUERY_STRING}#cenik [R=301,L,NE]
+RewriteRule ^vykopove-prace-cenik/?$ https://www.kopuvezu.cz/#cenik [R=301,L,NE]
+RewriteCond %{QUERY_STRING} .
+RewriteRule ^fotogalerie-vykopove-prace/?$ https://www.kopuvezu.cz/?%{QUERY_STRING}#galerie [R=301,L,NE]
+RewriteRule ^fotogalerie-vykopove-prace/?$ https://www.kopuvezu.cz/#galerie [R=301,L,NE]
+RewriteCond %{QUERY_STRING} .
+RewriteRule ^kontakt/?$ https://www.kopuvezu.cz/?%{QUERY_STRING}#kontakt [R=301,L,NE]
+RewriteRule ^kontakt/?$ https://www.kopuvezu.cz/#kontakt [R=301,L,NE]
+RewriteCond %{QUERY_STRING} .
+RewriteRule ^(pro-firmy|pro-domacnosti|pro-obce-a-mesta)/?$ https://www.kopuvezu.cz/?%{QUERY_STRING}#pro-koho [R=301,L,NE]
+RewriteRule ^(pro-firmy|pro-domacnosti|pro-obce-a-mesta)/?$ https://www.kopuvezu.cz/#pro-koho [R=301,L,NE]

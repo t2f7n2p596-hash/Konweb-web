@@ -3,13 +3,15 @@
 const CONFIG = {
   tel: '+420733291774', telText: '733 291 774', mail: 'napis@kopuvezu.cz',
   endpoint: 'poptavka.php',   // skript na hostingu, který pošle poptávku e-mailem
-  ga4: '',                    // Google Analytics, např. G-XXXXXXXXXX
-  ads: '',                    // Google Ads, např. AW-123456789
-  adsForm: '',                // štítek konverze: odeslaná poptávka
+  ga4: 'G-KC5WR8PETS',  // Google Analytics (převzato ze starého webu)
+  ads: 'AW-17145063007',  // Google Ads (převzato ze starého webu)
+  adsForm: '-WrsCNTUitQaEN_Ms-8_',  // štítek konverze: odeslaná poptávka
   adsCall: '',                // štítek konverze: ťuknutí na telefon
-  adsPhone: '',               // štítek konverze: hovory z webu (Google přepíše číslo a měří délku hovoru)
+  adsPhone: '57nGCLfC09YcEN_Ms-8_',  // štítek konverze: hovory z webu (Google přepíše číslo a měří délku hovoru)
   dph: ''                     // věta o DPH k cenám, např. 'Ceny jsou bez DPH.'
 };
+/* měří se jen na ostrém webu, náhledy a zkoušky statistiky nezkreslí */
+if (!/(^|\.)kopuvezu\.cz$/.test(location.hostname)) CONFIG.ga4 = CONFIG.ads = '';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kc = n => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0Kč';
@@ -20,7 +22,7 @@ function gtag(){ window.dataLayer.push(arguments); }
 let measuring = false;
 const track = (name, data = {}) => {
   if (!measuring) return;
-  gtag('event', name, data);
+  gtag('event', {poptavka:'submit_lead_form', telefon:'telefon_click', email:'email_click'}[name] || name, data);   // názvy jako na starém webu
   const label = {poptavka: CONFIG.adsForm, telefon: CONFIG.adsCall}[name];
   if (CONFIG.ads && label) gtag('event', 'conversion', {send_to: CONFIG.ads + '/' + label});
 };

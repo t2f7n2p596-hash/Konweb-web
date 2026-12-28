@@ -1,10 +1,10 @@
 <?php
 /* Příjem poptávky z webu kopuvezu.cz a odeslání e-mailem (hosting s PHP, např. Active24). */
 const KOMU = 'napis@kopuvezu.cz';
-const OD   = 'web@kopuvezu.cz';      // schránka na vlastní doméně, jinak zprávy končí ve spamu
+const OD   = 'napis@kopuvezu.cz';    // musí to být schránka, která na hostingu opravdu existuje, jinak Active24 zprávu neodešle
 
 header('Content-Type: application/json; charset=utf-8');
-function konec(int $kod, bool $ok, string $chyba = ''): never {
+function konec(int $kod, bool $ok, string $chyba = ''): void {
     http_response_code($kod);
     echo json_encode(['ok' => $ok, 'chyba' => $chyba], JSON_UNESCAPED_UNICODE);
     exit;
