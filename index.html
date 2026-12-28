@@ -35,6 +35,7 @@
     "Zvýšení konverzí webu",
     "Více poptávek z webu",
     "Tvorba webů na míru",
+    "Pomoc s reklamou a reklamní materiály",
     "Audit webu"
   ]
 }
@@ -73,7 +74,7 @@
    "name": "Nestačí přidat peníze do reklamy?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Reklama lidi přivede, poptávku z nich udělá až web. Když se ze 100 návštěvníků ozve jeden, vyšší rozpočet zaplatí hlavně další odchody. Když se ozvou dva, máte dvakrát víc poptávek za stejné peníze. Proto dává smysl nejdřív opravit web a teprve pak přidávat na reklamě."
+    "text": "Reklama lidi přivede, poptávku z nich udělá až web. Když se ze 100 návštěvníků ozve jeden, vyšší rozpočet zaplatí hlavně další odchody. Když se ozvou dva, máte dvakrát víc poptávek za stejné peníze. Proto dává smysl nejdřív opravit web a teprve pak přidávat na reklamě. S reklamou i materiály k ní vám pak rádi pomůžeme."
    }
   },
   {
@@ -347,7 +348,7 @@
   .hc-bar { transform-box: fill-box; transform-origin: bottom; animation: hcBar 7s cubic-bezier(.2,.7,.2,1) infinite; }
   .ref-list { scrollbar-width: none; } .ref-list::-webkit-scrollbar { display: none; }
   .phone-zoom { zoom: .64; }
-  @media (min-width: 640px) { .phone-zoom { zoom: 1; } }
+  @media (min-width: 640px) { .phone-zoom { zoom: .84; } }
   .bar { transition: width .45s cubic-bezier(.2,.7,.2,1); }
   @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @keyframes popIn { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
@@ -402,7 +403,7 @@
 <h3>Za jak dlouho se mi nový web vrátí?</h3><p>Počítejte to obráceně: kolik zakázek navíc musí web přinést, aby se zaplatil? U dražších služeb to bývají jednotky.</p><p>Napište mi třeba „z jedné zakázky mi zůstane 10 000 Kč“ a spočítám to pro vaši firmu.</p>
 <h3>Zaručíte mi, že poptávek bude víc?</h3><p>Číslo vám neslíbíme a buďte opatrní u každého, kdo ho slíbí. Výsledek ovlivňuje i reklama, sezóna, ceny a konkurence.</p><p>V rukou máme cestu zákazníka: srozumitelnou nabídku, snadnou poptávku, měření od prvního dne a úpravy podle toho, co data ukážou.</p>
 <h3>Lidé na web chodí. Proč se neozvou?</h3><p>Nejčastěji narazí na jednu ze čtyř pochybností: jsem tu správně, kolik to asi bude stát, jak by to probíhalo a není jednodušší podívat se jinam?</p><p>Která z nich brzdí váš web, zjistíme v auditu. Rychlý odhad dostanete v rozcestníku.</p>
-<h3>Nestačí přidat peníze do reklamy?</h3><p>Reklama lidi přivede, poptávku z nich udělá až web. Když se ze 100 návštěvníků ozve jeden, vyšší rozpočet zaplatí hlavně další odchody. Když se ozvou dva, máte dvakrát víc poptávek za stejné peníze.</p><p>Proto dává smysl nejdřív opravit web a teprve pak přidávat na reklamě.</p>
+<h3>Nestačí přidat peníze do reklamy?</h3><p>Reklama lidi přivede, poptávku z nich udělá až web. Když se ze 100 návštěvníků ozve jeden, vyšší rozpočet zaplatí hlavně další odchody. Když se ozvou dva, máte dvakrát víc poptávek za stejné peníze.</p><p>Proto dává smysl nejdřív opravit web a teprve pak přidávat na reklamě. S reklamou i materiály k ní vám pak rádi pomůžeme.</p>
 <h3>Žiju z doporučení. K čemu mi je lepší web?</h3><p>I doporučený člověk si vás většinou nejdřív vyhledá. Web pak doporučení buď potvrdí, nebo zpochybní.</p><p>Navíc odpoví na základní dotazy za vás a pomůže ve chvíli, kdy doporučení zrovna nechodí.</p>
 <h3>Nepřijde víc poptávek, ale horších?</h3><p>Tomu má web zabránit. Rozcestník se zeptá na situaci, rozsah a termín a orientační cena odradí ty, pro které to není. K vám se dostane poptávka s kontextem, ne jen „kolik to stojí?“.</p>
 <h3>Nezneužije konkurence, když ukážu ceny?</h3><p>Přesný ceník zveřejňovat nemusíte. Stačí rozpětí nebo cena „od“. Konkurence si vaše ceny zjistí jedním telefonátem, zákazník místo volání často odejde.</p><p>Cílem je, aby člověk věděl, do čeho jde, ne aby viděl vaši kalkulaci.</p>
@@ -1145,7 +1146,7 @@ function AuditSection() {
   return (
     <section id="audit-zdarma" className="relative overflow-hidden text-white scroll-mt-20" style={{ background: 'linear-gradient(135deg, rgba(6,78,59,.97), rgba(3,40,31,.99))' }}>
       <div aria-hidden="true" className="blob blob-b" style={{ width: 520, height: 520, right: '-10%', bottom: '-40%', background: 'radial-gradient(circle, rgba(4,120,87,.35), rgba(4,120,87,0) 70%)' }}></div>
-      <Reveal className="wrap relative py-12 sm:py-24 grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start">
+      <Reveal className="wrap relative py-10 sm:py-20 grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start">
         <div className="min-w-0">
           <h2 className="display text-[32px] sm:text-[46px] leading-[1.05]">Audit na míru pro Váš web zdarma</h2>
           <p className="mt-4 text-white/80 text-[17px] max-w-md">Podívám se na Váš současný web optikou moderního zákazníka. Na krátkém hovoru ukážu místa, kde ztrácíte poptávky nebo objednávky a rovnou navrhnu konkrétní směr na míru pro Váš byznys.</p>
@@ -1201,12 +1202,12 @@ function References() {
   }
   return (
     <section id="reference" className="border-t border-rule bg-paper">
-      <div className="wrap py-12 sm:py-28">
+      <div className="wrap py-10 sm:py-20">
         <Reveal>
           <h2 className="display text-[34px] sm:text-[50px] leading-[1.04] max-w-3xl">Weby, které jsme <span className="mark-word mark-late">postavili</span></h2>
           <p className="mt-4 text-stone text-[17px] sm:text-lg leading-relaxed max-w-2xl">Každý obor má jiného zákazníka, a proto i jinou cestu k poptávce. Vyberte ten, který je vám nejblíž.</p>
         </Reveal>
-        <Reveal className="mt-7 sm:mt-12 grid gap-5 lg:gap-12 lg:grid-cols-[264px_minmax(0,1fr)] lg:items-start">
+        <Reveal className="mt-6 sm:mt-9 grid gap-5 lg:gap-12 lg:grid-cols-[264px_minmax(0,1fr)] lg:items-start">
           <div role="group" aria-label="Reference podle oboru" className="ref-list relative -mx-5 px-5 lg:mx-0 lg:px-0 flex lg:block gap-2 overflow-x-auto lg:overflow-visible min-w-0">
             {groups.map(g => (
               <div key={g} className="contents lg:block lg:mb-7">
@@ -1252,7 +1253,7 @@ function References() {
             </ul>
           </article>
         </Reveal>
-        <Reveal className="mt-10 sm:mt-16">
+        <Reveal className="mt-8 sm:mt-10">
           <div className="rounded-[18px] bg-mist/60 border border-rule p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-5 md:gap-8">
             <p className="flex-1 text-[17px] leading-relaxed"><span className="font-bold">Váš obor tu zatím není?</span> <span className="text-stone">Další postupně přidáváme. V bezplatném auditu vám ukážu, jak by mohl vypadat web právě pro ten váš.</span></p>
             <button type="button" onClick={() => goTo('audit-zdarma', 'b-url')} className="tap shrink-0 min-h-[52px] px-6 rounded-[10px] bg-forest hover:bg-forestdeep text-white font-medium inline-flex items-center justify-center">Chci audit zdarma</button>
@@ -1312,7 +1313,7 @@ function BeforeAfter() {
   const [after, setAfter] = useState(true);
   return (
     <section id="pred-a-po" className="border-t border-rule">
-      <div className="wrap py-12 sm:py-28">
+      <div className="wrap py-10 sm:py-20">
         <h2 className="display text-[38px] sm:text-[54px] leading-[1.04] max-w-3xl">Před a Po</h2>
         <p className="mt-4 text-stone text-lg max-w-xl">Stejný podnik, stejní návštěvníci. Rozdíl je v tom, jestli je web nechá bloudit, nebo je plynule dovede k akci.</p>
         <div className="mt-10 mx-auto max-w-[280px] grid grid-cols-2 border border-rule rounded-[10px] p-1 bg-paper" role="tablist" aria-label="Přepnout Před a Po">
@@ -1327,14 +1328,14 @@ function BeforeAfter() {
           <div className="flex justify-start min-w-0"><StateCard kind="po" active={after} onClick={() => setAfter(true)} /></div>
         </Reveal>
 
-        <Reveal className="mt-8 sm:mt-16">
+        <Reveal className="mt-6 sm:mt-10">
           <div className="min-w-0">
             <div className="hidden sm:grid grid-cols-[170px_1fr_1fr] gap-6 pb-3 border-b border-ink text-[14px] font-medium">
               <span></span><span className={after ? 'text-faint' : ''}>Před</span><span className={after ? 'text-forest' : 'text-faint'}>Po</span>
             </div>
             <dl>
               {COMPARE.map(([k, b, a]) => (
-                <div key={k} className="grid gap-1.5 sm:grid-cols-[170px_1fr_1fr] sm:gap-6 py-3 sm:py-5 border-b border-rule">
+                <div key={k} className="grid gap-1.5 sm:grid-cols-[170px_1fr_1fr] sm:gap-6 py-3 sm:py-3.5 border-b border-rule">
                   <dt className="font-semibold">{k}</dt>
                   <dd className={(after ? 'hidden sm:flex' : 'flex') + ' gap-2.5 text-[16px] transition-colors ' + (after ? 'text-faint' : 'text-ink')}><Cross className="shrink-0 mt-1.5" /><span><span className="sm:hidden font-medium">Před: </span>{b}</span></dd>
                   <dd className={(after ? 'flex' : 'hidden sm:flex') + ' gap-2.5 text-[16px] transition-colors ' + (after ? 'text-ink' : 'text-faint')}><Tick className={'shrink-0 mt-1 ' + (after ? 'text-forest' : '')} /><span><span className="sm:hidden font-medium">Po: </span>{a}</span></dd>
@@ -1372,23 +1373,24 @@ const SERVICES = [
       ['Automatizace provozu', 'Poptávky rovnou do tabulky nebo CRM, automatické potvrzení, připomínky, faktury a navazující e-maily.'],
       ['Propojení nástrojů, které už používáte', 'Web, e-mail, kalendář, sklad a účetnictví spolu mluví, místo aby se data přepisovala ručně.'],
     ] },
-  { icon: 'grow', title: 'Růst a péče po spuštění', lead: 'Spuštěním to nekončí. Web dál ladíme pro vyšší konverze podle toho, jak se na něm lidé skutečně chovají.',
+  { icon: 'grow', title: 'Reklama a růst', lead: 'I dobrý web potřebuje návštěvníky. Pomůžeme je přivést a web pak podle dat dál ladíme.',
     items: [
-      ['Měření a ladění konverze', 'Vidíte, kde lidé odcházejí a kolik z nich se ozve. Podle dat pak upravujeme texty i cestu.'],
-      ['Vyhledávání a Google profil', 'Rychlý web, správná struktura a firemní profil, aby vás zákazníci našli ve chvíli, kdy hledají.'],
-      ['Návratovost zákazníků', 'Navazující e-maily, recenze a připomenutí, aby se spokojený zákazník vracel a doporučoval vás.'],
-      ['Správa a rozvoj', 'Úpravy, nové nabídky a sezónní kampaně bez čekání. Jeden kontakt, který web zná.'],
+      ['Pomoc s reklamou', 'Na sociálních sítích i ve vyhledávání. Pomůžeme ji připravit, spustit a navést na stránku, která z kliknutí udělá poptávku.'],
+      ['Reklamní materiály', 'Bannery, příspěvky, krátká videa a texty ve stejném stylu jako váš web.'],
+      ['Měření a ladění konverze', 'Vidíte, kde lidé odcházejí a kolik z nich se ozve.'],
+      ['Vyhledávání a Google profil', 'Aby vás zákazníci našli ve chvíli, kdy hledají.'],
+      ['Správa a návrat zákazníků', 'Úpravy, nové nabídky a navazující e‑maily.'],
     ] },
 ];
 function Services() {
   return (
     <section id="sluzby" className="border-t border-rule scroll-mt-20">
-      <div className="wrap py-12 sm:py-28">
+      <div className="wrap py-10 sm:py-20">
         <Reveal>
           <h2 className="display text-[34px] sm:text-[50px] leading-[1.04] max-w-3xl">Co konkrétně <span className="mark-word mark-late">řešíme</span></h2>
           <p className="mt-4 text-stone text-[17px] sm:text-lg leading-relaxed max-w-2xl">Vyšší konverze a více poptávek z webu je výsledek. Cesta k nim se skládá z konkrétních věcí na míru, které můžeme pro váš podnik udělat.</p>
         </Reveal>
-        <Reveal className="mt-8 sm:mt-12">
+        <Reveal className="mt-6 sm:mt-9">
           <div className="relative overflow-hidden rounded-[20px] p-6 sm:p-10 text-white grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12" style={{ background: 'linear-gradient(135deg, rgba(6,78,59,.97), rgba(4,120,87,.92))' }}>
             <div aria-hidden="true" className="absolute -right-24 -top-24 w-72 h-72 rounded-full" style={{ background: 'radial-gradient(circle, rgba(110,231,183,.35), rgba(110,231,183,0) 70%)' }}></div>
             <div className="relative min-w-0">
@@ -1476,12 +1478,12 @@ const PRICING = [
 function Pricing() {
   return (
     <section id="cenik" className="border-t border-rule scroll-mt-20">
-      <div className="wrap py-12 sm:py-28">
+      <div className="wrap py-10 sm:py-20">
         <Reveal>
           <h2 className="display text-[34px] sm:text-[50px] leading-[1.04] max-w-3xl">Kolik to <span className="mark-word mark-late">stojí</span></h2>
           <p className="mt-4 text-stone text-[17px] sm:text-lg leading-relaxed max-w-2xl">Tři úrovně spolupráce podle toho, kolik toho váš web potřebuje. Ceny jsou orientační. Přesnou částku vám řekneme po bezplatném auditu, kdy už víme, co u vás dává smysl.</p>
         </Reveal>
-        <div className="mt-8 sm:mt-12 grid gap-4 sm:gap-5 lg:grid-cols-3 lg:items-stretch">
+        <div className="mt-6 sm:mt-9 grid gap-4 sm:gap-5 lg:grid-cols-3 lg:items-stretch">
           {PRICING.map(p => (
             <Reveal key={p.name} className="h-full">
               <article className={'lift h-full rounded-[18px] p-5 sm:p-7 flex flex-col ' + (p.featured ? 'text-white' : 'bg-paper border border-rule')}
@@ -1527,7 +1529,7 @@ const PRINCIPLES = [
 function About() {
   return (
     <section id="filozofie" className="border-t border-rule bg-paper scroll-mt-20">
-      <div className="wrap py-12 sm:py-28 grid gap-8 lg:gap-16 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end">
+      <div className="wrap py-10 sm:py-20 grid gap-8 lg:gap-16 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end">
         <Reveal className="min-w-0">
           <h2 className="display text-[32px] sm:text-[50px] leading-[1.05]">Kdo za tím <span className="mark-word mark-late">stojí</span></h2>
           <p className="mt-5 text-[18px] sm:text-[21px] font-semibold tracking-[-0.01em] leading-snug">Jsem Kristian Müller, student vysoké školy, a při studiu podnikám.</p>
@@ -1567,13 +1569,13 @@ const DEMO = {"firm": "Fyzio Ukázka", "note": "Smyšlená fyzioterapie. Poradce
 function Konverze() {
   return (
     <section id="co-zvysuje-konverze" className="border-t border-rule bg-paper scroll-mt-20">
-      <div className="wrap py-12 sm:py-28">
+      <div className="wrap py-10 sm:py-20">
         <Reveal>
           <p className="text-[12px] sm:text-[13px] font-bold tracking-[0.14em] text-forest">NAŠE METODIKA</p>
           <h2 className="display mt-4 text-[34px] sm:text-[50px] leading-[1.04] max-w-3xl">Co reálně <span className="mark-word mark-late">zvyšuje konverze</span></h2>
           <p className="mt-4 text-stone text-[17px] sm:text-lg leading-relaxed max-w-2xl">Žádná kouzla. Pět konkrétních prvků, na kterých stavíme weby klientům. Každý odstraňuje jeden důvod, proč zákazník odejde bez poptávky.</p>
         </Reveal>
-        <div className="mt-8 sm:mt-12 grid gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-6">
+        <div className="mt-6 sm:mt-9 grid gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-6">
           {LEVERS.map((l, i) => (
             <Reveal key={l.title} className={'h-full ' + (i < 3 ? 'lg:col-span-2' : 'lg:col-span-3') + (i === LEVERS.length - 1 ? ' md:col-span-2' : '')}>
               <article className="lift h-full bg-ivory border border-rule rounded-[18px] px-5 pt-4 pb-2 md:p-7 flex flex-col">
@@ -1590,7 +1592,7 @@ function Konverze() {
           ))}
         </div>
 
-        <Reveal className="mt-8 sm:mt-20">
+        <Reveal className="mt-6 sm:mt-10">
           <div className="rounded-[20px] border border-rule bg-ivory p-5 sm:p-10">
             <h3 className="text-[24px] sm:text-[30px] font-bold tracking-[-0.03em] leading-tight max-w-2xl">Kde dnes firmám utíkají poptávky</h3>
             <p className="mt-3 text-stone text-[16px] sm:text-[17px] leading-relaxed max-w-2xl">Co se odehraje v hlavě zákazníka během necelé minuty na běžném firemním webu:</p>
@@ -1632,7 +1634,7 @@ function AiDemo() {
   useEffect(() => { const b = boxRef.current; if (b) b.scrollTop = b.scrollHeight; }, [log]);
   return (
     <section id="ukazka-ai-poradce" className="border-t border-rule scroll-mt-20">
-      <div className="wrap py-12 sm:py-28 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
+      <div className="wrap py-10 sm:py-20 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
         <Reveal className="min-w-0">
           <p className="text-[12px] sm:text-[13px] font-bold tracking-[0.14em] text-forest">VYZKOUŠEJTE SI NAŽIVO</p>
           <h2 className="display mt-4 text-[32px] sm:text-[46px] leading-[1.05]">Jak odpovídá AI poradce</h2>
@@ -1697,12 +1699,12 @@ function AiDemo() {
 function Proces() {
   return (
     <section id="jak-to-probiha" className="border-t border-rule scroll-mt-20">
-      <div className="wrap py-12 sm:py-28">
+      <div className="wrap py-10 sm:py-20">
         <Reveal>
           <h2 className="display text-[34px] sm:text-[50px] leading-[1.04] max-w-3xl">Jak to u nás <span className="mark-word mark-late">probíhá</span></h2>
           <p className="mt-4 text-stone text-[17px] sm:text-lg leading-relaxed max-w-2xl">Žádné měsíce schůzek ani desítky hodin vašeho času. Tři jasné kroky.</p>
         </Reveal>
-        <ol className="mt-8 sm:mt-12 grid gap-3 sm:gap-5 md:grid-cols-3">
+        <ol className="mt-6 sm:mt-9 grid gap-3 sm:gap-5 md:grid-cols-3">
           {STEPS.map(([t, d], i) => (
             <Reveal key={t} className="h-full">
               <li className="lift h-full bg-paper border border-rule rounded-[18px] p-5 md:p-7 list-none flex md:block gap-4">
@@ -1732,7 +1734,7 @@ const ASK = [
   { id: "navratnost", q: "Za jak dlouho se mi nový web vrátí?", k: "vrati navrat zaplat investic vyplat roi vydela", a: "Počítejte to obráceně: kolik zakázek navíc musí web přinést, aby se zaplatil? U dražších služeb to bývají jednotky.\n\nNapište mi třeba „z jedné zakázky mi zůstane 10 000 Kč“ a spočítám to pro vaši firmu.", go: [["Podívat se na ceny", "cenik"]], n: ["zaruka", "reklama", "cena"] },
   { id: "zaruka", q: "Zaručíte mi, že poptávek bude víc?", k: "zaruc zaruk garan slib jistot vysled", a: "Číslo vám neslíbíme a buďte opatrní u každého, kdo ho slíbí. Výsledek ovlivňuje i reklama, sezóna, ceny a konkurence.\n\nV rukou máme cestu zákazníka: srozumitelnou nabídku, snadnou poptávku, měření od prvního dne a úpravy podle toho, co data ukážou.", go: [["Jak spolupráce probíhá", "jak-to-probiha"]], n: ["mereni", "navratnost", "audit"] },
   { id: "neozvou", q: "Lidé na web chodí. Proč se neozvou?", k: "neozv neozyv chodi odchaz odejd navstev malo poptav konverz proc", a: "Nejčastěji narazí na jednu ze čtyř pochybností: jsem tu správně, kolik to asi bude stát, jak by to probíhalo a není jednodušší podívat se jinam?\n\nKterá z nich brzdí váš web, zjistíme v auditu. Rychlý odhad dostanete v rozcestníku.", go: [["Projít rozcestník", "rozcestnik"], ["Co zvyšuje konverze", "co-zvysuje-konverze"]], n: ["reklama", "audit", "cenik"] },
-  { id: "reklama", q: "Nestačí přidat peníze do reklamy?", k: "reklam rozpoc ppc ads kampan sklik facebook instagram meta", a: "Reklama lidi přivede, poptávku z nich udělá až web. Když se ze 100 návštěvníků ozve jeden, vyšší rozpočet zaplatí hlavně další odchody. Když se ozvou dva, máte dvakrát víc poptávek za stejné peníze.\n\nProto dává smysl nejdřív opravit web a teprve pak přidávat na reklamě.", go: [["Zjistit, kde web ztrácí", "audit-zdarma"]], n: ["neozvou", "navratnost", "mereni"] },
+  { id: "reklama", q: "Nestačí přidat peníze do reklamy?", k: "reklam banner propag marketing rozpoc ppc ads kampan sklik facebook instagram meta", a: "Reklama lidi přivede, poptávku z nich udělá až web. Když se ze 100 návštěvníků ozve jeden, vyšší rozpočet zaplatí hlavně další odchody. Když se ozvou dva, máte dvakrát víc poptávek za stejné peníze.\n\nProto dává smysl nejdřív opravit web a teprve pak přidávat na reklamě. S reklamou i materiály k ní vám pak rádi pomůžeme.", go: [["Zjistit, kde web ztrácí", "audit-zdarma"], ["S čím pomůžeme", "sluzby"]], n: ["neozvou", "navratnost", "mereni"] },
   { id: "doporuceni", q: "Žiju z doporučení. K čemu mi je lepší web?", k: "doporuc znam ustn stali", a: "I doporučený člověk si vás většinou nejdřív vyhledá. Web pak doporučení buď potvrdí, nebo zpochybní.\n\nNavíc odpoví na základní dotazy za vás a pomůže ve chvíli, kdy doporučení zrovna nechodí.", go: [["Vidět rozdíl před a po", "pred-a-po"]], n: ["kvalita", "navratnost", "cas"] },
   { id: "kvalita", q: "Nepřijde víc poptávek, ale horších?", k: "kvalit horsi spatn nekvalit levn zbytec zaplav nesmysl zvedav", a: "Tomu má web zabránit. Rozcestník se zeptá na situaci, rozsah a termín a orientační cena odradí ty, pro které to není. K vám se dostane poptávka s kontextem, ne jen „kolik to stojí?“.", go: [["Vyzkoušet rozcestník", "rozcestnik"]], n: ["cenik", "cas", "neozvou"] },
   { id: "cenik", q: "Nezneužije konkurence, když ukážu ceny?", k: "konkuren zverejn ukaz cenik cen kalkulac kalkulack rozpet", a: "Přesný ceník zveřejňovat nemusíte. Stačí rozpětí nebo cena „od“. Konkurence si vaše ceny zjistí jedním telefonátem, zákazník místo volání často odejde.\n\nCílem je, aby člověk věděl, do čeho jde, ne aby viděl vaši kalkulaci.", go: [["Co zvyšuje konverze", "co-zvysuje-konverze"]], n: ["kvalita", "neozvou", "cena"] },
