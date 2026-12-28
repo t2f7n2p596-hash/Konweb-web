@@ -10,12 +10,15 @@ Hotový statický web (HTML, CSS, JavaScript) a jeden PHP skript, který posíl�
 | `.htaccess` | https, www a přesměrování starých adres webu |
 | `img/`, `fonts/` | fotky a písma |
 
-## Nasazení (Active24)
+## Nasazení (Active24, nová platforma)
 
-1. Nahrajte obsah této větve do kořene webu, včetně skrytého `.htaccess`. `README.md` nahrávat nemusíte.
-2. Založte schránku `web@kopuvezu.cz` (odesílatel). Příjemce a odesílatel se mění nahoře v `poptavka.php`.
-3. Pošlete zkušební poptávku s fotkou.
-4. Kódy Google Analytics a Google Ads doplňte do `CONFIG` na začátku `app.js`. Bez nich se nic neměří a lišta cookies se neukáže.
+1. Ve FTP (`ftp.active24.cz`) založte vedle složky `web` složku `web-novy` a nahrajte do ní obsah této větve včetně skrytého `.htaccess`, bez `README.md`.
+2. Přejmenujte `web` na `web-stary` a `web-novy` na `web`. Návrat zpět je stejné přejmenování obráceně.
+3. PHP 8.2 nebo novější.
+4. Odesílatel v `poptavka.php` (`OD`) musí být schránka, která na hostingu existuje, jinak Active24 zprávu neodešle. Teď je to `napis@kopuvezu.cz`, stejně jako příjemce (`KOMU`).
+5. Pošlete zkušební poptávku s fotkou.
+
+Měření (Google Analytics, Google Ads, hovory z webu) je převzaté ze starého webu v `CONFIG` na začátku `app.js`. Spouští se jen na kopuvezu.cz a jen se souhlasem.
 
 Odkaz z reklamy může rovnou otevřít službu: `/?sluzba=kontejner` (dále `vykop`, `demolice`, `teren`, `sachty`, `stroj`, `jine`).
 
