@@ -51,7 +51,9 @@ Nový audit: zkopírujte `audity/sablona/` do `audity/<klient>/` a upravte jen o
 
 ## Logo a favicon
 
-Ikony jsou v kořeni repozitáře (`favicon.ico`, `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`, `android-chrome-192x192.png`, `android-chrome-512x512.png`, `site.webmanifest`) a jsou odkázané v `<head>` v `index.html`. Google ve výsledcích hledání zobrazuje favicon v kolečku vedle odkazu; jako logo firmy (strukturovaná data) je nastavena verze 512×512.
+Logo je K se šipkou. Na webu je jako komponenta `Logo` v `index.html` (hlavička a patička), podstránky používají `logo/konweb.svg`. Barvy: tmavá #0F1512 a zelená #047857 na světlém pozadí, bílá a žlutá #FFC94A na tmavém.
+
+Ikony jsou v kořeni repozitáře (`favicon.ico`, `favicon.svg`, `favicon-*.png`, `apple-touch-icon.png`, `android-chrome-*.png`, `site.webmanifest`). Po další výměně ikony zvyšte `?v=2` v `<head>` všech tří stránek, jinak prohlížeče ukážou starou. Google používá favicon ve výsledcích hledání, jako logo firmy bere verzi 512×512. Náhled při sdílení odkazu je `nahled.png` (1200×630).
 
 ## Právní stránky
 
