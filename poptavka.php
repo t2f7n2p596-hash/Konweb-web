@@ -1,6 +1,7 @@
 <?php
 /* Příjem poptávky z webu kopuvezu.cz a odeslání e-mailem (hosting s PHP, např. Active24). */
 const KOMU = 'napis@kopuvezu.cz';
+const KOPIE = '';                     // druhá schránka pro stejnou poptávku, doplňuje se až na hostingu
 const OD   = 'napis@kopuvezu.cz';    // musí to být schránka, která na hostingu opravdu existuje, jinak Active24 zprávu neodešle
 
 header('Content-Type: application/json; charset=utf-8');
@@ -46,4 +47,7 @@ $telo .= "--$b--\r\n";
 
 $hlav = 'From: kopuvezu.cz <' . OD . ">\r\n" . ($mail ? "Reply-To: $mail\r\n" : '') . "MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$b\"";
 $pred = '=?UTF-8?B?' . base64_encode(mb_substr('Poptávka: ' . $d['sluzba'] . ', ' . $d['misto'] . ', ' . $d['termin'], 0, 100)) . '?=';
-mail(KOMU, $pred, $telo, $hlav, '-f' . OD) ? konec(200, true) : konec(500, false, 'E-mail se nepodařilo odeslat.');
+// dvě samostatné zprávy: výpadek jedné schránky nezastaví druhou, poptávka projde, když odejde aspoň jedna
+$a = mail(KOMU, $pred, $telo, $hlav, '-f' . OD);
+$b2 = KOPIE !== '' && mail(KOPIE, $pred, $telo, $hlav, '-f' . OD);
+$a || $b2 ? konec(200, true) : konec(500, false, 'E-mail se nepodařilo odeslat.');

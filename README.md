@@ -15,7 +15,7 @@ Hotový statický web (HTML, CSS, JavaScript) a jeden PHP skript, který posíl�
 1. Ve FTP (`ftp.active24.cz`) založte vedle složky `web` složku `web-novy` a nahrajte do ní obsah této větve včetně skrytého `.htaccess`, bez `README.md`.
 2. Přejmenujte `web` na `web-stary` a `web-novy` na `web`. Návrat zpět je stejné přejmenování obráceně.
 3. PHP 8.2 nebo novější.
-4. Odesílatel v `poptavka.php` (`OD`) musí být schránka, která na hostingu existuje, jinak Active24 zprávu neodešle. Teď je to `napis@kopuvezu.cz`, stejně jako příjemce (`KOMU`).
+4. Odesílatel v `poptavka.php` (`OD`) musí být schránka, která na hostingu existuje, jinak Active24 zprávu neodešle. Teď je to `napis@kopuvezu.cz`, stejně jako příjemce (`KOMU`). Druhá adresa pro kopii (`KOPIE`) se doplňuje až na hostingu, aby nebyla ve veřejném repozitáři.
 5. Pošlete zkušební poptávku s fotkou.
 
 Měření (Google Analytics, Google Ads, hovory z webu) je převzaté ze starého webu v `CONFIG` na začátku `app.js`. Spouští se jen na kopuvezu.cz a jen se souhlasem.
