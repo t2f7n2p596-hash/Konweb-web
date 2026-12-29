@@ -8,6 +8,7 @@ Hotový statický web (HTML, CSS, JavaScript) a jeden PHP skript, který posíl�
 | `app.js` | rozcestník, kalkulačka, fotogalerie, asistent, měření |
 | `poptavka.php` | příjem poptávky a odeslání e-mailem včetně fotek |
 | `.htaccess` | https, www a přesměrování starých adres webu |
+| `robots.txt`, `sitemap.xml` | podklady pro vyhledávače (po větší změně webu upravit datum v `sitemap.xml`) |
 | `img/`, `fonts/` | fotky a písma |
 
 ## Nasazení (Active24, nová platforma)
