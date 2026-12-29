@@ -22,7 +22,8 @@ function gtag(){ window.dataLayer.push(arguments); }
 let measuring = false;
 const track = (name, data = {}) => {
   if (!measuring) return;
-  gtag('event', {poptavka:'submit_lead_form', telefon:'telefon_click', email:'email_click'}[name] || name, data);   // názvy jako na starém webu
+  /* send_to: jen do Analytics; bez něj by se každá událost poslala i do Google Ads pod štítkem hovorů */
+  if (CONFIG.ga4) gtag('event', {poptavka:'submit_lead_form', telefon:'telefon_click', email:'email_click'}[name] || name, {...data, send_to: CONFIG.ga4});   // názvy jako na starém webu
   const label = {poptavka: CONFIG.adsForm, telefon: CONFIG.adsCall}[name];
   if (CONFIG.ads && label) gtag('event', 'conversion', {send_to: CONFIG.ads + '/' + label});
 };
