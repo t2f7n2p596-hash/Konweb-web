@@ -51,17 +51,14 @@ input:focus,textarea:focus{border-color:var(--pink);outline:0}
 .top .wrap{display:flex;align-items:center;gap:26px;height:72px}
 .logo{display:flex;align-items:center;gap:10px;font:900 23px/1 Archivo,sans-serif;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .logo img{width:67px;height:40px}.logo b{color:var(--pink)}
-.nav{display:flex;gap:22px;margin-left:auto}.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 0;white-space:nowrap}.nav a:hover{color:var(--pink)}
-.ring{padding:0 20px 0 8px;min-height:50px;text-align:left;white-space:nowrap}
+.ring{margin-left:auto;padding:0 20px 0 8px;min-height:50px;text-align:left;white-space:nowrap}
 .ring i{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--pink);display:grid;place-items:center}.ring i svg{width:18px;height:18px}
 .ring small{display:block;font-size:11.5px;font-weight:600;margin-bottom:2px}
-@media(max-width:960px){.nav{display:none}.ring{margin-left:auto}}
 @media(max-width:420px){.top .wrap{gap:10px;height:66px;padding:0 14px}.logo{font-size:18px;gap:7px}.logo img{width:47px;height:28px}.ring{font-size:15px;padding-right:14px;gap:8px;min-height:46px}.ring i{width:32px;height:32px}}
 @media(max-width:350px){.logo{font-size:16px;gap:5px}.logo img{width:37px;height:22px}}
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#uvod"><img src="img/logo.svg" alt="" width="67" height="40"><span>kopuvezu<b>.cz</b></span></a>
-  <nav class="nav" aria-label="Hlavní menu"><a href="#sluzby">Služby</a><a href="#cenik">Technika a ceník</a><a href="#galerie">Fotogalerie</a><a href="#kontakt">Kontakt</a></nav>
   <a class="btn pri ring js-call" href="tel:+420733291774" data-place="hlavicka" aria-label="Zavolat 733 291 774, nonstop"><i><svg><use href="#tel"/></svg></i><span><small>Volejte nonstop</small>733 291 774</span></a>
 </div></header>
 
@@ -194,8 +191,8 @@ input[type=range]{padding:0;border:0;height:32px;accent-color:var(--pink);backgr
     <article class="m"><img src="img/rypadlo-22t.jpg" alt="Kolové rypadlo O&amp;K MH6" width="800" height="600" loading="lazy"><h3>Kolové rypadlo 22 t</h3><p>Velké výkopy, komunikace a demolice.</p><p class="pr">od 1 600 Kč <small>za hodinu bez&nbsp;DPH</small></p></article>
     <article class="m"><img src="img/nakladac.jpg" alt="Smykový pásový nakladač JCB Robot" width="800" height="600" loading="lazy"><h3>Smykový pásový nakladač 6 t</h3><p>Srovnání terénu a nakládka.</p><p class="pr">1 000 Kč <small>za hodinu bez&nbsp;DPH</small></p></article>
     <article class="m"><img src="img/unc750.jpg" alt="Modrý kolový nakladač UNC 750" width="800" height="600" loading="lazy"><h3>Kolový nakladač UNC 750</h3><p>Nakládka a přesun zeminy a suti.</p><p class="pr">800 Kč <small>za hodinu bez&nbsp;DPH</small></p></article>
-    <article class="m"><img src="img/tatra.jpg" alt="Oranžová nákladní Tatra 815 se sklápěcí korbou" width="800" height="600" loading="lazy"><h3>Nákladní Tatra 815</h3><p>Odvoz zeminy a suti, dovoz materiálu.</p><p class="pr">1 100 Kč <small>za hodinu <span style="white-space:nowrap">nebo 55 Kč/km</span> bez&nbsp;DPH</small></p></article>
-    <article class="m two"><img src="img/kontejnery.jpg" alt="Kontejnerový vůz skládá kontejner" width="900" height="675" loading="lazy"><div><h3>Kontejnerové vozy</h3><div class="kt"><b>Kontejner 3 m³, nosnost 5 t</b><p class="pr">890 Kč <small>za hodinu <span style="white-space:nowrap">nebo 39 Kč/km</span> bez&nbsp;DPH</small></p></div><div class="kt"><b>Kontejner 5 m³, nosnost 8 t</b><p class="pr">990 Kč <small>za hodinu <span style="white-space:nowrap">nebo 45 Kč/km</span> bez&nbsp;DPH</small></p></div><div class="kt"><b>Hydraulická ruka</b><p>Dosah 6 m, nosnost 1 t. Cenu řekneme podle zakázky.</p></div></div></article>
+    <article class="m"><img src="img/tatra.jpg" alt="Oranžová nákladní Tatra 815 se sklápěcí korbou" width="800" height="600" loading="lazy"><h3>Nákladní Tatra 815</h3><p>Odvoz zeminy a suti, dovoz materiálu.</p><p class="pr">1 100 Kč <small>za hodinu</small><br>nebo 55 Kč <small>za km bez&nbsp;DPH</small></p></article>
+    <article class="m two"><img src="img/kontejnery.jpg" alt="Kontejnerový vůz skládá kontejner" width="900" height="675" loading="lazy"><div><h3>Kontejnerové vozy</h3><div class="kt"><b>Kontejner 3 m³, nosnost 5 t</b><p class="pr">890 Kč <small>za hodinu</small><br>nebo 39 Kč <small>za km bez&nbsp;DPH</small></p></div><div class="kt"><b>Kontejner 5 m³, nosnost 8 t</b><p class="pr">990 Kč <small>za hodinu</small><br>nebo 45 Kč <small>za km bez&nbsp;DPH</small></p></div><div class="kt"><b>Hydraulická ruka</b><p>Dosah 6 m, nosnost 1 t. Cenu řekneme podle zakázky.</p></div></div></article>
   </div>
   <p style="margin-top:26px;color:var(--mut)">K dispozici máme i demoliční kladivo, kartáč na čištění komunikací, hutnicí techniku, pažení a lešení.</p>
   <div class="calc" id="kalkulacka">
