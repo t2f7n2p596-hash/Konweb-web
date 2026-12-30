@@ -194,14 +194,15 @@ input[type=range]{padding:0;border:0;height:32px;accent-color:var(--pink);backgr
     <article class="m"><img src="img/rypadlo-22t.jpg" alt="Kolové rypadlo O&amp;K MH6" width="800" height="600" loading="lazy"><h3>Kolové rypadlo 22 t</h3><p>Velké výkopy, komunikace a demolice.</p><p class="pr">od 1 600 Kč <small>za hodinu bez&nbsp;DPH</small></p></article>
     <article class="m"><img src="img/nakladac.jpg" alt="Smykový pásový nakladač JCB Robot" width="800" height="600" loading="lazy"><h3>Smykový pásový nakladač 6 t</h3><p>Srovnání terénu a nakládka.</p><p class="pr">1 000 Kč <small>za hodinu bez&nbsp;DPH</small></p></article>
     <article class="m"><img src="img/unc750.jpg" alt="Modrý kolový nakladač UNC 750" width="800" height="600" loading="lazy"><h3>Kolový nakladač UNC 750</h3><p>Nakládka a přesun zeminy a suti.</p><p class="pr">800 Kč <small>za hodinu bez&nbsp;DPH</small></p></article>
-    <article class="m"><img src="img/tatra.jpg" alt="Oranžová nákladní Tatra 815 se sklápěcí korbou" width="800" height="600" loading="lazy"><h3>Nákladní Tatra 815</h3><p>Odvoz zeminy a suti, dovoz materiálu.</p><p class="pr">1 100 Kč <small>za hodinu <span style="white-space:nowrap">+ 55 Kč/km</span> bez&nbsp;DPH</small></p></article>
-    <article class="m two"><img src="img/kontejnery.jpg" alt="Kontejnerový vůz skládá kontejner" width="900" height="675" loading="lazy"><div><h3>Kontejnerové vozy</h3><div class="kt"><b>Kontejner 3 m³, nosnost 5 t</b><p class="pr">890 Kč <small>za hodinu <span style="white-space:nowrap">+ 39 Kč/km</span> bez&nbsp;DPH</small></p></div><div class="kt"><b>Kontejner 5 m³, nosnost 8 t</b><p class="pr">990 Kč <small>za hodinu <span style="white-space:nowrap">+ 45 Kč/km</span> bez&nbsp;DPH</small></p></div><div class="kt"><b>Hydraulická ruka</b><p>Dosah 6 m, nosnost 1 t. Cenu řekneme podle zakázky.</p></div></div></article>
+    <article class="m"><img src="img/tatra.jpg" alt="Oranžová nákladní Tatra 815 se sklápěcí korbou" width="800" height="600" loading="lazy"><h3>Nákladní Tatra 815</h3><p>Odvoz zeminy a suti, dovoz materiálu.</p><p class="pr">1 100 Kč <small>za hodinu <span style="white-space:nowrap">nebo 55 Kč/km</span> bez&nbsp;DPH</small></p></article>
+    <article class="m two"><img src="img/kontejnery.jpg" alt="Kontejnerový vůz skládá kontejner" width="900" height="675" loading="lazy"><div><h3>Kontejnerové vozy</h3><div class="kt"><b>Kontejner 3 m³, nosnost 5 t</b><p class="pr">890 Kč <small>za hodinu <span style="white-space:nowrap">nebo 39 Kč/km</span> bez&nbsp;DPH</small></p></div><div class="kt"><b>Kontejner 5 m³, nosnost 8 t</b><p class="pr">990 Kč <small>za hodinu <span style="white-space:nowrap">nebo 45 Kč/km</span> bez&nbsp;DPH</small></p></div><div class="kt"><b>Hydraulická ruka</b><p>Dosah 6 m, nosnost 1 t. Cenu řekneme podle zakázky.</p></div></div></article>
   </div>
   <p style="margin-top:26px;color:var(--mut)">K dispozici máme i demoliční kladivo, kartáč na čištění komunikací, hutnicí techniku, pažení a lešení.</p>
   <div class="calc" id="kalkulacka">
     <div class="cl"><h3 style="font-size:25px">Spočítejte si orientační cenu</h3><div class="pick" id="pick" role="group" aria-label="Stroj"></div>
-      <div class="rng"><label for="hrs"><span>Hodiny práce</span><output id="hrsO"></output></label><input type="range" id="hrs" min="1" max="60" value="8"></div>
-      <div class="rng" id="kmR"><label for="km"><span>Ujeté kilometry</span><output id="kmO"></output></label><input type="range" id="km" min="0" max="200" step="5" value="30"></div></div>
+      <div class="pick" id="uct" role="group" aria-label="Jak se auto účtuje" hidden><button type="button" data-u="h">Práce na stavbě (hodiny)</button><button type="button" data-u="km">Jízda s nákladem (km)</button></div>
+      <div class="rng" id="hrsR"><label for="hrs"><span>Hodiny práce</span><output id="hrsO"></output></label><input type="range" id="hrs" min="1" max="60" value="8"></div>
+      <div class="rng" id="kmR"><label for="km"><span>Ujeté kilometry</span><output id="kmO"></output></label><input type="range" id="km" min="5" max="200" step="5" value="30"></div></div>
     <div class="cr" aria-live="polite"><p>Orientačně, bez&nbsp;DPH</p><p class="big" id="res"></p><p id="how"></p><p class="n" id="note"></p><button class="btn" id="calcGo">Poptat s tímto výpočtem</button></div>
   </div>
 </div></section>
@@ -330,6 +331,6 @@ dialog{border:0;border-radius:22px;max-width:620px;width:calc(100% - 32px);paddi
 <p class="fine">Platí od 28. 12. 2026</p><button class="btn pri" type="button" data-zavrit>Zavřít</button></dialog>
 <div class="ck" id="ck" role="region" aria-label="Souhlas s cookies" hidden><p>Můžeme měřit návštěvnost a účinnost reklamy? Pomůže nám to web zlepšovat, funguje ale i bez toho. <button type="button" class="lk" data-gdpr>Více o cookies</button></p><div class="row"><button class="btn secd" data-ck="0">Odmítnout</button><button class="btn secd" data-ck="1">Povolit</button></div></div>
 
-<script src="app.js?v=20261229a"></script>
+<script src="app.js?v=20261230a"></script>
 </body>
 </html>

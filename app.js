@@ -74,7 +74,7 @@ const SVC = {
   demolice:{t:'Demolice', d:'stavby, zídky, plochy', q:'Co se bude bourat?', o:[['Zídka nebo betonová plocha','bouráme kladivem',['r3','r6']],['Kůlna, garáž, menší stavba','včetně odvozu suti',['r6']],['Celý dům nebo objekt','cenu určíme individuálně',['r22']],['Něco jiného','popíšete to v poptávce',['r3','r6','r22']]]},
   teren:{t:'Terénní úpravy', d:'zahrada, svah, příjezd', q:'Co potřebujete upravit?', o:[['Srovnání zahrady nebo pozemku','do roviny',['unc','nak','r6']],['Svah nebo kaskády','modelace terénu',['r6']],['Příjezd, parkovací stání','výkop, podklad, hutnění',['nak','r6']],['Něco jiného','popíšete to v poptávce',['nak','r3','r6']]]},
   sachty:{t:'Čistička, nádrž, jímka', d:'prodej i montáž na klíč', q:'Co chcete osadit?', o:[['Čistička odpadních vod','prodej a montáž na klíč',['r6']],['Nádrž na dešťovou vodu','prodej a montáž na klíč',['r6']],['Jímka, žumpa nebo septik','dodávka a osazení',['r6']],['Kanalizační či vodoměrná šachta','',['r3','r6']],['Studna a skruže','',['r6']],['Něco jiného','popíšete to v poptávce',['r6']]]},
-  stroj:{t:'Stroj s obsluhou', d:'na hodiny, kam potřebujete', q:'Jaký stroj potřebujete?', o:[['Rypadlo do 3 t','od 900 Kč za hodinu bez\u00a0DPH',['r3']],['Rypadlo do 6 t','od 1 000 Kč za hodinu bez\u00a0DPH',['r6']],['Kolové rypadlo 22 t','od 1 600 Kč za hodinu bez\u00a0DPH',['r22']],['Smykový pásový nakladač','1 000 Kč za hodinu bez\u00a0DPH',['nak']],['Kolový nakladač UNC 750','800 Kč za hodinu bez\u00a0DPH',['unc']],['Nákladní Tatra 815','1 100 Kč za hodinu + 55 Kč/km bez\u00a0DPH',['tat']],['Vozidlo s hydraulickou rukou','cena podle zakázky',[]],['Nevím, poraďte mi','vybereme podle práce',['r3','r6','r22','nak','unc']]]},
+  stroj:{t:'Stroj s obsluhou', d:'na hodiny, kam potřebujete', q:'Jaký stroj potřebujete?', o:[['Rypadlo do 3 t','od 900 Kč za hodinu bez\u00a0DPH',['r3']],['Rypadlo do 6 t','od 1 000 Kč za hodinu bez\u00a0DPH',['r6']],['Kolové rypadlo 22 t','od 1 600 Kč za hodinu bez\u00a0DPH',['r22']],['Smykový pásový nakladač','1 000 Kč za hodinu bez\u00a0DPH',['nak']],['Kolový nakladač UNC 750','800 Kč za hodinu bez\u00a0DPH',['unc']],['Nákladní Tatra 815','1 100 Kč za hodinu nebo 55 Kč/km bez\u00a0DPH',['tat']],['Vozidlo s hydraulickou rukou','cena podle zakázky',[]],['Nevím, poraďte mi','vybereme podle práce',['r3','r6','r22','nak','unc']]]},
   jine:{t:'Pronájem a materiál', d:'lešení, písek, vrata…', q:'O co máte zájem?', o:[['Lešení, zábrany, lávky','pronájem',[]],['Hutnicí technika','pronájem',[]],['Štěrk, písek, hlína, kompost, uhlí','prodej a doprava',[]],['Brikety a pelety','prodej a doprava',[]],['Vrata a dveře Hörmann','prodej a montáž',[]],['Něco jiného','popíšete to v poptávce',[]]]}
 };
 const KDE = ['Praha','Benešov a okolí','Jinde ve Středočeském kraji','Jiný kraj'];
@@ -85,7 +85,7 @@ const empty = () => ({step:0, svc:null, opt:null, kde:null, kdy:null, calc:null,
 let st = empty(), files = [];
 const box = $('poptavka');
 const pressed = b => `aria-pressed="${!!b}"`;
-const sazba = k => { const m = M[k]; return `<div class="rate"><span>${m.t}</span><strong>${m.od ? 'od ' : ''}${kc(m.h)}/h${m.km ? ` + ${m.km} Kč/km` : ''}</strong></div>`; };
+const sazba = k => { const m = M[k]; return `<div class="rate"><span>${m.t}</span><strong>${m.od ? 'od ' : ''}${kc(m.h)}/h${m.km ? ` nebo ${m.km} Kč/km` : ''}</strong></div>`; };
 const head = () => `<div class="g-top"><div class="bars" aria-hidden="true">${[0,1,2,3].map(i => `<i class="${i <= st.step ? 'on' : ''}"></i>`).join('')}</div><span>Krok ${st.step + 1} ze 4</span></div>`
   + (st.step ? `<div class="chips">${[[0, SVC[st.svc].t], st.step > 1 && [1, SVC[st.svc].o[st.opt][0]], st.step > 2 && [2, KDE[st.kde] + ', ' + KDY[st.kdy].toLowerCase()]].filter(Boolean).map(([s, t]) => `<button type="button" data-step="${s}">${t}</button>`).join('')}</div>` : '');
 const Q = (t, h) => `<p class="g-q" tabindex="-1">${t}</p>${h ? `<p class="g-h">${h}</p>` : ''}`;
@@ -226,37 +226,40 @@ $('st').addEventListener('click', e => { if (e.target.id === 'lbI' && matchMedia
 gallery();
 
 /* ---------- kalkulačka ---------- */
-let mk = 'r6';
+/* auta (mají km): buď hodiny na stavbě, nebo kilometry s nákladem, sazby se nikdy nesčítají */
+let mk = 'r6', poKm = false;
 function calc(){
-  const m = M[mk], h = +$('hrs').value, km = +$('km').value, hod = h === 1 ? 'hodina' : h < 5 ? 'hodiny' : 'hodin';
+  const m = M[mk], jede = !!m.km && poKm, h = +$('hrs').value, km = +$('km').value, hod = h === 1 ? 'hodina' : h < 5 ? 'hodiny' : 'hodin';
   $('pick').innerHTML = Object.entries(M).map(([k, x]) => `<button type="button" data-m="${k}" ${pressed(k === mk)}>${x.s}</button>`).join('');
-  $('hrsO').textContent = `${h} ${hod}`; $('kmO').textContent = km + ' km'; $('kmR').hidden = !m.km;
-  const text = `${h} h × ${kc(m.h)}${m.km ? ` + ${km} km × ${m.km} Kč` : ''}`, total = (m.od ? 'od ' : '') + kc(h * m.h + (m.km ? km * m.km : 0));
+  $('uct').hidden = !m.km; $('uct').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.u === 'km') === jede));
+  $('hrsO').textContent = `${h} ${hod}`; $('kmO').textContent = km + ' km'; $('hrsR').hidden = jede; $('kmR').hidden = !jede;
+  const text = jede ? `${km} km × ${m.km} Kč` : `${h} h × ${kc(m.h)}`, total = (m.od ? 'od ' : '') + kc(jede ? km * m.km : h * m.h);
   $('res').textContent = total; $('how').textContent = text;
-  $('note').textContent = (m.km ? 'Bez poplatku za uložení odpadu a ceny materiálu. ' : 'Bez dopravy stroje na místo, tu upřesníme podle adresy. ');
+  $('note').textContent = m.km ? 'Bez poplatku za uložení odpadu a ceny materiálu. ' : 'Bez dopravy stroje na místo, tu upřesníme podle adresy. ';
   $('calcGo').onclick = () => openGuide(mk in PORADI ? 'stroj' : 'kontejner', PORADI[mk] ?? null, `${m.t}, ${text} = ${total} bez\u00a0DPH`);
 }
 $('pick').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b){ mk = b.dataset.m; calc(); $('pick').querySelector(`[data-m=${mk}]`).focus(); } });
+$('uct').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (b){ poKm = b.dataset.u === 'km'; calc(); } });
 $('hrs').oninput = $('km').oninput = calc;
 
 /* ---------- asistent ----------
    q dotaz (bez q se jen pozná z psaného textu) · k klíčová slova · a odpověď · n navazující dotazy (id)
-   go tlačítka [popisek, cíl]: poptat:služba:volba | calc:stroj:hodiny:km | foto:skupina | koho:záložka | #sekce | tel */
+   go tlačítka [popisek, cíl]: poptat:služba:volba | calc:stroj:hodiny nebo calc:auto:km:kilometry | foto:skupina | koho:záložka | #sekce | tel */
 const FAQ = [
   {id:'zaklady', q:'Na kolik mě vyjde výkop základů?', k:'zaklad desk pasy vykop kopat vykopat plot garaz altan', a:'Na základy obvykle stačí pásové rypadlo do 6 t, sazba je od 1 000 Kč za hodinu. Osm hodin práce tak vyjde od 8 000 Kč bez dopravy stroje a odvozu zeminy.\n\nPřesnou cenu určí rozměry, terén a přístup.', go:[['Spočítat v kalkulačce','calc:r6:8'],['Poptat výkop základů','poptat:vykop:1']], n:['zemina','vjezd','priprava']},
-  {id:'kontejner', q:'Jaký kontejner potřebuji na suť?', k:'kontejner sut odpad velikost kub nosnost rekonstrukc koupeln vyvoz', a:'Máme dvě velikosti kontejnerů:\n• 3 m³ s nosností 5 t: 890 Kč za hodinu + 39 Kč za km\n• 5 m³ s nosností 8 t: 990 Kč za hodinu + 45 Kč za km\n\nSuť je těžká, proto nerozhoduje jen objem, ale i váha. Napište, co bouráte, a s velikostí vám poradíme. Na větší množství máme i vůz s nosností 12 t.', go:[['Spočítat cenu odvozu','calc:k5:3:30'],['Objednat kontejner','poptat:kontejner:0']], n:['zemina','demolice','doprava']},
+  {id:'kontejner', q:'Jaký kontejner potřebuji na suť?', k:'kontejner sut odpad velikost kub nosnost rekonstrukc koupeln vyvoz', a:'Máme dvě velikosti kontejnerů:\n• 3 m³ s nosností 5 t: 890 Kč za hodinu nebo 39 Kč za km\n• 5 m³ s nosností 8 t: 990 Kč za hodinu nebo 45 Kč za km\n\nHodinová sazba platí, když auto pracuje na stavbě. Když jezdí s nákladem, počítají se jen kilometry.\n\nSuť je těžká, proto nerozhoduje jen objem, ale i váha. Napište, co bouráte, a s velikostí vám poradíme. Na větší množství máme i vůz s nosností 12 t.', go:[['Spočítat cenu odvozu','calc:k5:km:30'],['Objednat kontejner','poptat:kontejner:0']], n:['zemina','demolice','doprava']},
   {id:'vjezd', q:'Dostanete se s bagrem na moji zahradu?', k:'dostane vejde vjezd uzk maly mala prujezd pristup branka zahrad', a:'Na stísněná místa máme pásové rypadlo do 3 t, od 900 Kč za hodinu. Kam se nedostane ani to, tam kopeme ručně.\n\nNejjistější je přiložit k poptávce fotku vjezdu a napsat jeho šířku.', go:[['Poslat fotku vjezdu','poptat:vykop'],['Ukázat stroje','#cenik']], n:['zaklady','pripojka','teren']},
   {id:'pripojka', q:'Uděláte výkop pro přípojku?', k:'pripojk ryh kanaliz vodovod plyn elektr site potrub protlak kabel', a:'Ano, kopeme rýhy pro vodu, kanalizaci, elektřinu i plyn a uložíme potrubí. Pod cestou nebo chodníkem umíme neřízený protlak od 50 mm, takže se povrch nemusí rozkopat.', go:[['Poptat přípojku','poptat:vykop:0'],['Podívat se na výkopy','foto:vykopy']], n:['priprava','zaklady','sachta']},
   {id:'demolice', q:'Zbouráte starou garáž a odvezete suť?', k:'demolic boura zbour garaz kulna stodol zid kladiv objekt barak', a:'Ano. Stavbu zbouráme, suť naložíme do vlastních kontejnerů a zlikvidujeme. Vy nemusíte shánět další firmu.\n\nCena záleží na velikosti a materiálu stavby, pomůže fotka.', go:[['Poptat demolici','poptat:demolice:1'],['Podívat se na odvoz','foto:doprava']], n:['kontejner','teren','termin']},
   {id:'havarie', q:'Prasklo mi potrubí, přijedete hned?', k:'havari praskl tece vytek zaplav propad nonstop noci vikend svatek pohotovost urgent ihned', a:'Hlavně hned zavolejte, pohotovost máme 24 hodin denně, i o svátcích. Po telefonu se hned dozvíte, kdy můžeme být u vás.\n\nPokud to jde, zavřete zatím hlavní uzávěr vody.', go:[['Zavolat 733 291 774','tel']], n:['termin','kam']},
   {id:'bazen', q:'Uděláte jen výkop, nebo celý bazén?', k:'bazen', a:'Obojí. Vykopeme jámu a odvezeme zeminu, nebo bazén uděláme celý na klíč od výkopu po dokončení. V poptávce jen napište, co z toho chcete, a rozměry bazénu.', go:[['Poptat bazén','poptat:vykop:2'],['Spočítat výkop','calc:r6:8']], n:['zemina','vjezd','termin']},
   {id:'sachta', q:'Uděláte čističku nebo nádrž na klíč?', k:'jimk septik cistick nadrz sacht zump studn skruz destov cov', a:'Ano. Čističky odpadních vod a nádrže na dešťovou vodu prodáváme a děláme na klíč: výkop, dovoz i osazení.\n\nDodáme a osadíme také jímky, septiky, šachty a skruže do studny.', go:[['Vybrat, co osadit','poptat:sachty'],['Podívat se na výkopy','foto:vykopy']], n:['pripojka','vjezd','zemina']},
-  {id:'zemina', q:'Co bude s vykopanou zeminou?', k:'zemin hlin vykopk odvez odvoz skladk likvid', a:'Necháme ji na pozemku na zásyp a srovnání terénu, nebo ji odvezeme a zlikvidujeme. Odvoz stojí podle velikosti kontejneru 890 nebo 990 Kč za hodinu plus kilometry. Větší množství odveze Tatra za 1 100 Kč za hodinu + 55 Kč za km.', go:[['Spočítat cenu odvozu','calc:k8:4:30'],['Poptat odvoz zeminy','poptat:kontejner:1']], n:['kontejner','teren','zaklady']},
+  {id:'zemina', q:'Co bude s vykopanou zeminou?', k:'zemin hlin vykopk odvez odvoz skladk likvid', a:'Necháme ji na pozemku na zásyp a srovnání terénu, nebo ji odvezeme a zlikvidujeme. Odvoz počítáme za kilometry: kontejner 39 nebo 45 Kč za km podle velikosti, na větší množství Tatra za 55 Kč za km. Když auto pracuje přímo na stavbě, platí místo toho hodinová sazba 890 až 1 100 Kč.', go:[['Spočítat cenu odvozu','calc:k8:km:30'],['Poptat odvoz zeminy','poptat:kontejner:1']], n:['kontejner','teren','zaklady']},
   {id:'teren', q:'Srovnáte mi svažitý pozemek?', k:'teren srovna svah svazit kaskad pozemek zahrad prijezd parkova rovin', a:'Ano, do roviny i do kaskád, a připravíme také příjezd nebo parkovací stání. Pracujeme s nakladačem za 800 nebo 1 000 Kč za hodinu, případně s rypadlem od 1 000 Kč za hodinu.', go:[['Poptat úpravu terénu','poptat:teren'],['Spočítat v kalkulačce','calc:nak:8']], n:['zemina','material','vjezd']},
-  {id:'doprava', q:'Kolik stojí doprava ke mně?', k:'doprav kilometr km dovoz prijezd cesta', a:'U kontejnerů je to 39 nebo 45 Kč za kilometr podle velikosti, u Tatry 55 Kč za kilometr. U rypadel a nakladačů dopravu upřesníme podle adresy, stačí nám obec.', go:[['Zadat místo a poptat','poptat:'],['Spočítat kontejner s dopravou','calc:k5:3:30']], n:['kam','kontejner','bagr']},
+  {id:'doprava', q:'Kolik stojí doprava ke mně?', k:'doprav kilometr km dovoz prijezd cesta', a:'U kontejnerů je to 39 nebo 45 Kč za kilometr podle velikosti, u Tatry 55 Kč za kilometr. Hodinová sazba se k tomu nepřičítá. U rypadel a nakladačů dopravu upřesníme podle adresy, stačí nám obec.', go:[['Zadat místo a poptat','poptat:'],['Spočítat kontejner s dopravou','calc:k5:km:30']], n:['kam','kontejner','bagr']},
   {id:'termin', q:'Kdy byste mohli začít?', k:'kdy termin zacit rychle brzy volno pristi tyden mesic dlouho cekat', a:'Termín domluvíte přímo s majitelem podle toho, kde je zrovna technika. V poptávce zvolte „Co nejdřív“, „Do měsíce“ nebo „Zatím plánuji“ a ozve se vám. Když to spěchá, volejte.', go:[['Poslat poptávku s termínem','poptat:'],['Zavolat','tel']], n:['priprava','postup','havarie']},
   {id:'priprava', q:'Co si mám připravit před poptávkou?', k:'pripravit potreba potrebujete vedet podklad vytyc sit informac', a:'Nejvíc pomůže:\n• přibližné rozměry výkopu nebo množství suti\n• šířka vjezdu a jak se k místu dostat\n• kudy vedou sítě: voda, plyn, elektřina, kanalizace\n• fotka místa a obec\n\nCo nevíte, dořešíme po telefonu.', go:[['Vyplnit poptávku','poptat:']], n:['postup','vjezd','termin']},
-  {id:'bagr', q:'Kolik stojí bagr s obsluhou?', k:'bagr rypadl hodin sazb cenik nakladac obsluh stroj tatr unc', a:'Sazby za hodinu:\n• rypadlo do 3 t: od 900 Kč\n• rypadlo do 6 t: od 1 000 Kč\n• kolové rypadlo 22 t: od 1 600 Kč\n• smykový pásový nakladač: 1 000 Kč\n• kolový nakladač UNC 750: 800 Kč\n• nákladní Tatra 815: 1 100 Kč + 55 Kč/km\n\nNapište mi třeba „malý bagr na 5 hodin“ a spočítám to.', go:[['Otevřít kalkulačku','calc:r6:8'],['Poptat stroj','poptat:stroj']], n:['doprava','vjezd','zaklady']},
+  {id:'bagr', q:'Kolik stojí bagr s obsluhou?', k:'bagr rypadl hodin sazb cenik nakladac obsluh stroj tatr unc', a:'Sazby za hodinu:\n• rypadlo do 3 t: od 900 Kč\n• rypadlo do 6 t: od 1 000 Kč\n• kolové rypadlo 22 t: od 1 600 Kč\n• smykový pásový nakladač: 1 000 Kč\n• kolový nakladač UNC 750: 800 Kč\n• nákladní Tatra 815: 1 100 Kč nebo 55 Kč/km\n\nNapište mi třeba „malý bagr na 5 hodin“ a spočítám to.', go:[['Otevřít kalkulačku','calc:r6:8'],['Poptat stroj','poptat:stroj']], n:['doprava','vjezd','zaklady']},
   {id:'ukazky', q:'Mohu vidět vaši práci?', k:'videt fotk fotograf galeri ukazk referenc prace zakazk zkusenost', a:'Ano, v galerii jsou fotky našich strojů přímo ze zakázek: výkopy, odvozy, opravy ulic i technika. V oboru jsme přes 10 let.', go:[['Otevřít fotogalerii','foto:']], n:['kdo','postup','firmy']},
   {id:'firmy', q:'Pracujete i pro firmy a obce?', k:'firm obec obce mest stavebn subdodav chodnik osvetlen hrist zastavk dlazb obrubnik', a:'Ano. Firmám děláme kompletní zemní práce, pažení i ukládání šachet a potrubí. Obcím chodníky, parkoviště, veřejné osvětlení, hřiště a opravy sítí.', go:[['Co děláme pro firmy','koho:1'],['Co děláme pro obce','koho:2']], n:['ukazky','kdo','kam']},
   {id:'kam', q:'Kam až jezdíte?', k:'kam jezdi kraj praha praze benesov stredocesk jihocesk vysocin pardubick hradec oblast okoli daleko', a:'Sídlíme v Praze a u Benešova. Jezdíme po Středočeském, Jihočeském, Královéhradeckém a Pardubickém kraji a na Vysočinu. Jinam po domluvě.', go:[['Zadat místo a poptat','poptat:']], n:['doprava','termin']},
@@ -293,21 +296,24 @@ function jump(to){
   const [w, a, b, c] = to.split(':'); assistant(false); track('asistent_odkaz', {cil:to});
   if (w === 'poptat') return openGuide(a, b ? +b : null);
   let el = null;
-  if (w === 'calc'){ mk = a; $('hrs').value = b; if (c) $('km').value = c; calc(); el = $('kalkulacka'); }
+  if (w === 'calc'){ mk = a; poKm = b === 'km'; $(poKm ? 'km' : 'hrs').value = poKm ? c : b; calc(); el = $('kalkulacka'); }
   else if (w === 'foto'){ gf = a; all = false; gallery(); el = $('galerie'); }
   else if (w === 'koho'){ tab(+a); el = $('pro-koho'); }
   else el = $(w.slice(1));
   el.scrollIntoView({behavior:'smooth', block:w === 'calc' ? 'center' : 'start'});
   if (w === 'calc' || w === '#postup'){ el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); }
 }
-/* „malý bagr na 5 hodin“ nebo „kontejner na 3 hodiny a 20 km“ rovnou spočítá */
+/* „malý bagr na 5 hodin“ nebo „kontejner na 20 km“ rovnou spočítá */
 function count(t){
   const h = +((t.match(/(\d+(?:[.,]\d+)?)\s*(h\b|hod)/) || [])[1] || '').replace(',', '.'), km = +(t.match(/(\d+)\s*(km|kilomet)/) || [])[1] || 0;
-  if (!h || h > 60 || km > 200) return null;
+  if ((!h && !km) || h > 60 || km > 200) return null;
   const big = /velk|vets/.test(t), kont = /kontejner|odvoz|odvez|sut/.test(t);
   if (!kont && !/bagr|rypadl|nakladac|stroj|tatr|\bunc/.test(t)) return null;
   const m = /tatr/.test(t) ? 'tat' : /\bunc|kolov\w* naklad|modr\w* naklad/.test(t) ? 'unc' : kont ? (big || /\b8\s*t/.test(t) ? 'k8' : 'k5') : /nakladac/.test(t) ? 'nak' : big || /\b22\b|kolov/.test(t) ? 'r22' : /mal[yaeo]|mini|\b3\s*t/.test(t) ? 'r3' : 'r6', x = M[m];
-  return {a:`${x.t}: ${String(h).replace('.', ',')} h × ${kc(x.h)}${x.km ? ` + ${km} km × ${x.km} Kč` : ''}\n\nOrientačně ${x.od ? 'od ' : ''}${kc(h * x.h + (x.km ? km * x.km : 0))}. ${x.km ? (km ? 'Bez poplatku za uložení odpadu.' : 'Kilometry přidáte v kalkulačce.') : 'Dopravu stroje upřesníme podle adresy.'}`, go:[['Upravit v kalkulačce', `calc:${m}:${Math.ceil(h)}:${km}`], ['Poptat', m in PORADI ? 'poptat:stroj:' + PORADI[m] : 'poptat:kontejner']]};
+  const jede = x.km && km; if (!jede && !h) return null;
+  const hod = h ? `${String(h).replace('.', ',')} h × ${x.od ? 'od ' : ''}${kc(x.h)} = ${x.od ? 'od ' : ''}${kc(h * x.h)}` : '', jizda = jede ? `${km} km × ${x.km} Kč = ${kc(km * x.km)}` : '';
+  const vysledek = hod && jizda ? `• na hodiny na stavbě: ${hod}\n• jízda s nákladem: ${jizda}\n\nPlatí vždy jen jedno z toho, sazby se nesčítají.` : hod || jizda;
+  return {a:`${x.t}, orientačně bez\u00a0DPH:\n${vysledek}\n\n${x.km ? 'Bez poplatku za uložení odpadu.' : 'Dopravu stroje upřesníme podle adresy.'}`, go:[['Upravit v kalkulačce', jede ? `calc:${m}:km:${km}` : `calc:${m}:${Math.ceil(h)}`], ['Poptat', m in PORADI ? 'poptat:stroj:' + PORADI[m] : 'poptat:kontejner']]};
 }
 const assistant = on => { $('as').hidden = !on; $('fab').hidden = on; if (on){ track('asistent_otevren'); if (matchMedia('(hover:hover)').matches) $('ai').focus({preventScroll:true}); } };
 $('asX').onclick = () => { assistant(false); $('fab').focus({preventScroll:true}); };
