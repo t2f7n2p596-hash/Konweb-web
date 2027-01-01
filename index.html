@@ -434,19 +434,22 @@ function validate(f) {
   return e;
 }
 
-/* Kam chodí poptávky z formulářů (FormSubmit, bez backendu). */
-const FORMSUBMIT_KEY = 'aeac95289ccdc6b74c401c0b06a93a54';
-const LEAD_ENDPOINT = 'https://formsubmit.co/ajax/' + FORMSUBMIT_KEY;
+/* Poptávky přijímá worker/index.js a posílá je na e-mail přes Cloudflare. */
+const LEAD_ENDPOINT = '/api/poptavka';
 
 /* short = nejdřív jen adresa webu, kontakt až v druhém kroku */
 function AuditForm({ summary, details, short, onRestart, p = 'a' }) {
   const [form, setForm] = useState({ url: '', email: '', phone: '' });
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [trap, setTrap] = useState('');
   const [ask, setAsk] = useState(!short);
   const set = k => e => { setForm({ ...form, [k]: e.target.value }); if (errors[k]) setErrors({ ...errors, [k]: undefined }); };
-  function submit(ev) {
+  async function submit(ev) {
     ev.preventDefault();
+    if (sending) return;
     const e = validate(form);
     if (!ask) {
       setErrors(e.url ? { url: e.url } : {});
@@ -461,26 +464,31 @@ function AuditForm({ summary, details, short, onRestart, p = 'a' }) {
 
     const siteClean = form.url.trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
 
-    const fd = new FormData();
-    fd.append('_subject', 'KonWeb: nová žádost o audit (' + siteClean + ')');
-    fd.append('_template', 'table');
-    fd.append('_captcha', 'false');
-    fd.append('Web', siteClean);
-    fd.append('E-mail', form.email.trim());
-    fd.append('Telefon', form.phone.trim());
-    fd.append('Odkud', p === 'a' ? 'Výsledek rozcestníku' : 'Sekce Audit na míru');
-    if (summary) fd.append('Doporučený směr', summary);
-    Object.entries(details || { 'Odpovědi v rozcestníku': '—' }).forEach(([k, v]) => fd.append(k, v));
-    fd.append('_replyto', form.email.trim());
-
-    setSent(true);
-
-    fetch(LEAD_ENDPOINT, {
-      method: 'POST',
-      headers: { Accept: 'application/json' },
-      body: fd,
-      keepalive: true
-    }).catch(() => {});
+    /* „Odesláno“ ukážeme, až když server potvrdí, že e-mail opravdu odešel. */
+    setSending(true);
+    setFailed(false);
+    try {
+      const res = await fetch(LEAD_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          web: siteClean,
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          source: p === 'a' ? 'Výsledek rozcestníku' : 'Sekce Audit na míru',
+          summary: summary || '',
+          details: details || {},
+          kontrola: trap
+        })
+      });
+      const out = await res.json();
+      if (!res.ok || !out.ok) throw new Error('HTTP ' + res.status);
+      setSent(true);
+    } catch (err) {
+      setFailed(true);
+    } finally {
+      setSending(false);
+    }
   }
   if (sent) {
     const site = form.url.trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -528,8 +536,10 @@ function AuditForm({ summary, details, short, onRestart, p = 'a' }) {
           <Err k="phone" />
         </div>
       </div>
-      <button type="submit" className="group w-full min-h-[60px] rounded-[10px] bg-forest hover:bg-forestdeep text-white font-medium text-[17px] px-5 flex items-center justify-center gap-3 transition-colors">
-        {short ? 'Domluvit audit zdarma' : 'Domluvit bezplatný audit a 15minutový hovor'} <Arrow className="transition-transform group-hover:translate-x-1" />
+      <input type="text" name="kontrola" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={e => setTrap(e.target.value)} style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+      {failed && <p role="alert" className="text-[15px] text-alert leading-relaxed">Poptávku se nepodařilo odeslat. Zkuste to prosím znovu, nebo zavolejte na <a href="tel:+420703301622" className="underline underline-offset-2 whitespace-nowrap">+420 703 301 622</a>.</p>}
+      <button type="submit" disabled={sending} className="disabled:opacity-60 group w-full min-h-[60px] rounded-[10px] bg-forest hover:bg-forestdeep text-white font-medium text-[17px] px-5 flex items-center justify-center gap-3 transition-colors">
+        {sending ? 'Odesílám…' : short ? 'Domluvit audit zdarma' : 'Domluvit bezplatný audit a 15minutový hovor'} <Arrow className="transition-transform group-hover:translate-x-1" />
       </button>
       {!short && <p className="text-[15px] text-stone leading-relaxed">Bez závazků a prodejního tlaku. Web projdeme ještě před hovorem a ukážeme konkrétní místa, kde vám utíkají poptávky.</p>}
       <p className="text-[13px] text-stone leading-relaxed">Odesláním souhlasíte se <a href="/zasady-ochrany-osobnich-udaju/" className="underline underline-offset-2 hover:text-forest">Zásadami zpracování osobních údajů</a> a berete na vědomí <a href="/obchodni-podminky/" className="underline underline-offset-2 hover:text-forest">Obchodní podmínky</a>.</p>

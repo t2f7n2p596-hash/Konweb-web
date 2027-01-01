@@ -1,6 +1,6 @@
 # KonWeb – web
 
-Celý web je jeden soubor `index.html` (React 18 + Tailwind přes CDN, font Manrope z Google Fonts). Nepotřebuje žádný build ani server, stačí ho nahrát na libovolný statický hosting.
+Celý web je jeden soubor `index.html` (React 18 + Tailwind přes CDN, font Manrope z Google Fonts). Nepotřebuje žádný build. Běží jako Cloudflare Worker se statickými soubory; odesílání poptávek funguje jen na Cloudflare.
 
 ## Spuštění na vlastní doméně (Cloudflare Pages)
 
@@ -8,14 +8,15 @@ Celý web je jeden soubor `index.html` (React 18 + Tailwind přes CDN, font Manr
 2. Buď **Upload assets** (nahrajete složku s `index.html`), nebo **Connect to Git** (vyberete GitHub repozitář s tímto souborem; build command nechte prázdný, output directory `/`).
 3. Po nasazení v projektu otevřete **Custom domains** → **Set up a custom domain** a zadejte svou doménu. Pokud je doména u Cloudflare, DNS se nastaví samo; jinak Cloudflare ukáže záznam (CNAME), který přidáte u registrátora.
 
-Funguje stejně i na Netlify, Vercelu nebo běžném webhostingu (nahrát `index.html` do kořene webu).
+Samotný web poběží i na jiném hostingu, ale formuláře by tam potřebovaly vlastní odesílání.
 
 ## Formuláře
 
-Poptávky z obou formulářů chodí přes službu FormSubmit na e-mail nastavený v konstantě `LEAD_EMAIL` v `index.html`.
+Poptávky z obou formulářů jdou na `/api/poptavka`. Přijme je `worker/index.js` a pošle e-mailem přes Cloudflare Email Service (zdarma, protože se posílá na ověřenou adresu). Nastavení je ve `wrangler.jsonc`.
 
-- Po nasazení odešlete jednu zkušební poptávku. FormSubmit pošle aktivační e-mail, ten potvrďte (zkontrolujte i spam). Teprve pak začnou poptávky chodit.
-- Změna e-mailu: upravte řádek `const LEAD_EMAIL = '...'`.
+- V Cloudflare musí být doména `konweb.cz` zapnutá v Email Service a cílová adresa ověřená v Destination addresses.
+- Změna e-mailu: nejdřív novou adresu ověřte v Cloudflare, pak ji přepište ve `worker/index.js` (`LEAD_TO`) i ve `wrangler.jsonc` (`destination_address`).
+- Když odeslání selže, návštěvník uvidí chybu s telefonem a důvod je v Cloudflare v záložce Logs u Workeru `konweb-web`.
 
 ## Úpravy textů
 
